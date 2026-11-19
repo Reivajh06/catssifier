@@ -1,0 +1,6 @@
+#Consider installing the required version given your cuda version (can be checked using nvcc --version) if you have it
+
+numpy
+torch
+torchaudio
+torchaudio
