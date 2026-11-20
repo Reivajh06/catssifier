@@ -15,8 +15,4 @@ if __name__ == "__main__":
     catssifier = Catssifier()
     catssifier.criterion()
     catssifier.optimizer()
-    catssifier.add_layer(Conv())
-    catssifier.add_layer(Conv())
-
-
 
