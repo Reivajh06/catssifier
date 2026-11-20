@@ -43,4 +43,5 @@ def prepare_dataset(training_size=64, test_size=64):
         print(f"[DATASET]: Training shape {images.shape}")
         break
 
+    print("==========================")
     return train_loaded, test_loaded
