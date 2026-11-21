@@ -1,6 +1,6 @@
-from collections import abc
+from abc import ABC
 
-class Layer(abc):
+class Layer(ABC):
 
     def apply(self, x):
         raise NotImplemented

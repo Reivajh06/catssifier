@@ -1,8 +1,7 @@
-from typing import Callable, Any
-
 from torch import nn
 from torch import optim
-import torch
+from torch.nn.modules.loss import _Loss
+from torch.optim import Optimizer
 
 from reivajh06.layers.layer import Layer
 
@@ -11,15 +10,15 @@ class Catssifier(nn.Module):
 
     def __init__(self):
         super(Catssifier, self).__init__()
-        self._optimizer = None
-        self._criterion:Callable = None
+        self._optimizer:type[Optimizer] = None
+        self._criterion:type[_Loss] = None
         self._layers:list[Layer] = []
 
-    def optimizer(self, optimizer=optim.Adagrad):
+    def optimizer(self, optimizer:type[Optimizer]=optim.Adagrad):
         self._optimizer = optimizer
         return self
 
-    def criterion(self, criterion=nn.CrossEntropyLoss):
+    def criterion(self, criterion:type[_Loss]=nn.CrossEntropyLoss):
         self._criterion = criterion
         return self
 
@@ -44,6 +43,7 @@ class Catssifier(nn.Module):
 
         for epoch in range(n_epochs):
             running_loss = 0.0
+
             for images, labels in train_loader:
                 self._optimizer.zero_grad()
                 outputs = self(images)
