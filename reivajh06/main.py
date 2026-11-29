@@ -1,20 +1,17 @@
 import torch
-from torch import nn
 
-from catssifier import Catssifier
-from dataset import prepare_dataset
+from reivajh06.catssifier import Catssifier
+from reivajh06.dataset import prepare_dataset
 from reivajh06.conv import Conv
 from reivajh06.pool import Pool
-import torch.optim as optim
+from reivajh06.visualize import visualize
+from reivajh06.model_evaluation import train, test
 
 if __name__ == "__main__":
-
-    if torch.cuda.is_available():
-        torch.device("cuda")
-        print("Set pytorch to cuda\n")
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     print("==== Preparing dataset ====")
-    train, test = prepare_dataset()
+    train_loader, test_loader = prepare_dataset(256)
 
     model = (
         Catssifier()
@@ -31,8 +28,8 @@ if __name__ == "__main__":
         .linear(64 * 16 * 16, 128)
         .relu()
         .linear(128, 37)
-    )
+    ).to(device)
 
-    model.fit(train, nn.CrossEntropyLoss, optim.Adam)
-
-
+    visualize(model)
+    train(model, train_loader, epochs=15)
+    test(model, test_loader)
