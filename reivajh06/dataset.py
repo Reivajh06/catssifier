@@ -2,6 +2,8 @@ from mpmath.identification import transforms
 from torch.utils.data import Subset, DataLoader
 from torchvision.datasets import OxfordIIITPet
 from torchvision.transforms import transforms
+from torch.utils.data import Subset, DataLoader, default_collate
+
 
 def prepare_dataset(training_size=64, test_size=64):
     transform = transforms.Compose([transforms.Resize((128, 128)), transforms.ToTensor(), transforms.Normalize((0.5,),(0.5,))])
@@ -32,8 +34,8 @@ def prepare_dataset(training_size=64, test_size=64):
     test_cats = Subset(test, test_cat_indices)
     print("[DATASET]: Filtered dog images")
 
-    train_loaded = DataLoader(train_cats, batch_size=training_size, shuffle=True)
-    test_loaded = DataLoader(test_cats, batch_size=test_size, shuffle=True)
+    train_loaded = DataLoader(train_cats, batch_size=training_size, shuffle=True, collate_fn=keep_breed)
+    test_loaded = DataLoader(test_cats, batch_size=test_size, shuffle=False, collate_fn=keep_breed)
 
     print("[DATASET]: Prepared training and test batches")
     print(f"[DATASET]: Number of training images {training_size}")
@@ -45,3 +47,7 @@ def prepare_dataset(training_size=64, test_size=64):
 
     print("==========================")
     return train_loaded, test_loaded
+
+def keep_breed(batch):
+    images, (breeds, _) = default_collate(batch)
+    return images, breeds
