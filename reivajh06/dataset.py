@@ -5,7 +5,35 @@ from torchvision.transforms import transforms
 
 
 def prepare_dataset(training_size=64, test_size=64, skip_dogs=True):
-    transform = transforms.Compose([transforms.Resize((128, 128)), transforms.ToTensor(), transforms.Normalize((0.5,),(0.5,))])
+    transform = transforms.Compose([
+        transforms.RandomResizedCrop(
+            (128, 128),
+            scale=(0.75, 1.0),
+            ratio=(0.85, 1.15)
+        ),
+
+        transforms.RandomHorizontalFlip(p=0.5),
+        transforms.RandomRotation(15),
+
+        transforms.ColorJitter(
+            brightness=0.2,
+            contrast=0.2,
+            saturation=0.1,
+            hue=0.02
+        ),
+
+        transforms.ToTensor(),
+
+        transforms.Normalize(
+            (0.5, 0.5, 0.5),
+            (0.5, 0.5, 0.5)
+        ),
+
+        transforms.RandomErasing(
+            p=0.15,
+            scale=(0.02, 0.10)
+        )
+    ])
 
     train_val = OxfordIIITPet(
         root="../datasets",

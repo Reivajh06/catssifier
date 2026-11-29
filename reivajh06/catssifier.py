@@ -1,5 +1,6 @@
 from multiprocessing.pool import Pool
 
+import torch
 from torch import nn
 
 from reivajh06.conv import Conv
@@ -48,6 +49,14 @@ class Catssifier(nn.Module):
 
     def relu(self):
         self._net.append(nn.ReLU())
+        return self
+
+    def dropout(self, p=0.5):
+        self._net.append(nn.Dropout(p))
+        return self
+
+    def global_avgpool(self):
+        self._net.append(nn.AdaptiveAvgPool2d(1))
         return self
 
     def flatten(self):
