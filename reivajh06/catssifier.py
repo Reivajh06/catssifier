@@ -1,57 +1,52 @@
-from torch import nn
-from torch import optim
-from torch.nn.modules.loss import _Loss
-from torch.optim import Optimizer
+from multiprocessing.pool import Pool
 
-from reivajh06.layers.layer import Layer
+from torch import nn
+
+from reivajh06.conv import Conv
+from reivajh06.pool import Pool
 
 
 class Catssifier(nn.Module):
 
     def __init__(self):
         super(Catssifier, self).__init__()
-        self._optimizer:type[Optimizer] = None
-        self._criterion:type[_Loss] = None
-        self._layers:list[Layer] = []
+        self._net = nn.Sequential()
 
-    def optimizer(self, optimizer:type[Optimizer]=optim.Adagrad):
-        self._optimizer = optimizer
+    def conv(self, type:Conv, in_channels, out_channels, kernel_size, stride, padding):
+        if not isinstance(type, Conv):
+            raise TypeError("Type parameter must be an instance of Conv class")
+
+        self._net.append(
+            type.value(
+                in_channels,
+                out_channels,
+                kernel_size,
+                stride,
+                padding
+            )
+        )
+
         return self
 
-    def criterion(self, criterion:type[_Loss]=nn.CrossEntropyLoss):
-        self._criterion = criterion
+    def maxpool(self, type: Pool, kernel_size, stride, padding):
+        if not isinstance(type, Pool):
+            raise TypeError("Type parameter must be an instance of Pool class")
+
+        self._net.append(
+            type.value(
+                kernel_size,
+                stride,
+                padding
+            )
+        )
+
         return self
 
-    def add_layer(self, layer:Layer):
-        self._layers.append(layer)
+    def linear(self, in_features, out_features):
+        self._net.append(nn.Linear(in_features, out_features))
+        return self
 
-    def forward(self, x, verbose=False):
-        try:
-            for layer in self._layers:
-                x = layer.apply(x)
+    def relu(self):
+        self._net.append(nn.ReLU())
+        return self
 
-                if verbose:
-                    print(x.shape)
-
-        except:
-            print("ERROR")
-
-        return x
-
-    def train(self, n_epochs, train_loader, verbose=False):
-        print("[MODEL]: Training")
-
-        for epoch in range(n_epochs):
-            running_loss = 0.0
-
-            for images, labels in train_loader:
-                self._optimizer.zero_grad()
-                outputs = self(images)
-                loss = self._criterion(outputs, labels)
-                loss.backward()
-                self._optimizer.step()
-
-                running_loss += loss.item()
-            print(f'[MODEL]: Epoch {epoch + 1}, Loss: {running_loss / len(train_loader)}')
-
-        print("[MODEL]: Finish training")
