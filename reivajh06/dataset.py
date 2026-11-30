@@ -5,7 +5,7 @@ from torchvision.transforms import transforms
 
 
 def prepare_dataset(training_size=64, test_size=64, skip_dogs=True):
-    transform = transforms.Compose([
+    train_transform = transforms.Compose([
         transforms.RandomResizedCrop(
             (128, 128),
             scale=(0.75, 1.0),
@@ -35,12 +35,14 @@ def prepare_dataset(training_size=64, test_size=64, skip_dogs=True):
         )
     ])
 
+    test_transform = transforms.Compose([transforms.Resize((128, 128)), transforms.ToTensor(), transforms.Normalize((0.5,), (0.5,))])
+
     train_val = OxfordIIITPet(
         root="../datasets",
         split="trainval",
         target_types=("category", "binary-category"),
         download=True,
-        transform=transform
+        transform=train_transform
     )
 
     test_val = OxfordIIITPet(
@@ -48,13 +50,10 @@ def prepare_dataset(training_size=64, test_size=64, skip_dogs=True):
         split="test",
         target_types=("category", "binary-category"),
         download=False,
-        transform=transform
+        transform=test_transform
     )
 
     print("[DATASET]: Downloaded dataset and normalized images")
-
-    #Cat label is defined as 0
-    train, test = None, None
 
     if skip_dogs:
         train_val_cat_indices = [i for i in range(len(train_val)) if train_val[i][1][1] == 0]
