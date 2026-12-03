@@ -87,5 +87,9 @@ class Catssifier(nn.Module):
         self._net.append(nn.Flatten())
         return self
 
+    def dropout(self, probability=0.2):
+        self._net.append(nn.Dropout(probability))
+        return self
+
     def forward(self, x):
         return self._net(x)
