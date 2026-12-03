@@ -8,9 +8,9 @@ class Catssifier(nn.Module):
         super(Catssifier, self).__init__()
         self._net = nn.Sequential()
 
-    def conv_block(self, conv_hyperparameters:ConvHyperparameters, activation_function:ActivationFunction, maxpool_hyperparameters:MaxPoolHyperparameters):
+    def conv_block(self, conv_hyperparameters:ConvHyperparameters, function:ActivationFunction, maxpool_hyperparameters:MaxPoolHyperparameters):
         self.conv_hyperparameters(conv_hyperparameters)
-        activation_function.value()
+        self.activation_function(function.value)
         self.maxpool_hyperparameters(maxpool_hyperparameters)
         return self
 
@@ -45,12 +45,12 @@ class Catssifier(nn.Module):
 
         return self
 
-    def conv(self, type:ConvType, in_channels, out_channels, kernel_size, stride, padding):
-        if not isinstance(type, ConvType):
+    def conv(self, conv_type:ConvType, in_channels, out_channels, kernel_size, stride, padding):
+        if not isinstance(conv_type, ConvType):
             raise TypeError("Type parameter must be an instance of ConvType class")
 
         self._net.append(
-            type.value(
+            conv_type.value(
                 in_channels,
                 out_channels,
                 kernel_size,
@@ -61,12 +61,12 @@ class Catssifier(nn.Module):
 
         return self
 
-    def maxpool(self, type:PoolType, kernel_size, stride, padding):
-        if not isinstance(type, PoolType):
+    def maxpool(self, pool_type:PoolType, kernel_size, stride, padding):
+        if not isinstance(pool_type, PoolType):
             raise TypeError("Type parameter must be an instance of PoolType class")
 
         self._net.append(
-            type.value(
+            pool_type.value(
                 kernel_size,
                 stride,
                 padding
@@ -79,16 +79,8 @@ class Catssifier(nn.Module):
         self._net.append(nn.Linear(in_features, out_features))
         return self
 
-    def relu(self):
-        self._net.append(nn.ReLU())
-        return self
-
-    def dropout(self, p=0.5):
-        self._net.append(nn.Dropout(p))
-        return self
-
-    def global_avgpool(self):
-        self._net.append(nn.AdaptiveAvgPool2d(1))
+    def activation_function(self, function=nn.ReLU):
+        self._net.append(function())
         return self
 
     def flatten(self):
