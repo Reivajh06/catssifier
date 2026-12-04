@@ -1,16 +1,29 @@
+from sympy.core import parameters
+
 from reivajh06.hyperparameters import *
 from reivajh06.layer_types import *
 
 
 class Catssifier(nn.Module):
 
-    def __init__(self):
+    def __init__(self, name="Catssifier Convolutional Network"):
         super(Catssifier, self).__init__()
         self._net = nn.Sequential()
+        self._name = name
+        self._architecture = dict()
+        self._architecture["name"] = self._name
+        self._architecture["layers"] = list()
+
+    def name(self, name):
+        self._name = name
+        self._architecture["name"] = self._name
+
+    def get_name(self):
+        return self._name
 
     def conv_block(self, conv_hyperparameters:ConvHyperparameters, function:ActivationFunction, maxpool_hyperparameters:MaxPoolHyperparameters):
         self.conv_hyperparameters(conv_hyperparameters)
-        self.activation_function(function.value)
+        self.activation_function(function)
         self.maxpool_hyperparameters(maxpool_hyperparameters)
         return self
 
@@ -19,14 +32,13 @@ class Catssifier(nn.Module):
         if not isinstance(hyperparameters, ConvHyperparameters):
             raise TypeError("Type parameter must be an instance of ConvHyperparameters class")
 
-        self._net.append(
-            hyperparameters.type.value(
-                hyperparameters.in_channels,
-                hyperparameters.out_channels,
-                hyperparameters.kernel_size,
-                hyperparameters.stride,
-                hyperparameters.padding
-            )
+        self.conv(
+            hyperparameters.type,
+            hyperparameters.in_channels,
+            hyperparameters.out_channels,
+            hyperparameters.kernel_size,
+            hyperparameters.stride,
+            hyperparameters.padding
         )
 
         return self
@@ -35,12 +47,12 @@ class Catssifier(nn.Module):
         if not isinstance(hyperparameters, MaxPoolHyperparameters):
             raise TypeError("Type parameter must be an instance of MaxPoolHyperparameters class")
 
-        self._net.append(
-            hyperparameters.type.value(
-                hyperparameters.kernel_size,
-                hyperparameters.stride,
-                hyperparameters.padding
-            )
+
+        self.maxpool(
+            hyperparameters.type,
+            hyperparameters.kernel_size,
+            hyperparameters.stride,
+            hyperparameters.padding
         )
 
         return self
@@ -59,6 +71,14 @@ class Catssifier(nn.Module):
             )
         )
 
+        self._register_layer(
+            type=conv_type.name,
+            in_channels=in_channels,
+            out_channels=out_channels,
+            kernel_size=kernel_size,
+            stride=stride,
+            padding=padding
+        )
         return self
 
     def maxpool(self, pool_type:PoolType, kernel_size, stride, padding):
@@ -73,6 +93,12 @@ class Catssifier(nn.Module):
             )
         )
 
+        self._register_layer(
+            type=pool_type.name,
+            kernel_size=kernel_size,
+            stride=stride,
+            padding=padding
+        )
         return self
 
     def linear(self, in_features, out_features):
@@ -85,19 +111,45 @@ class Catssifier(nn.Module):
         every convolutional layer the channels are increased
         """
         self._net.append(nn.Linear(in_features, out_features))
+        self._register_layer(
+            type="linear",
+            in_features=in_features,
+            out_features=out_features
+        )
         return self
 
-    def activation_function(self, function=nn.ReLU):
-        self._net.append(function())
+    def activation_function(self, function_type=ActivationFunction.ReLU):
+        self._net.append(function_type.value())
+        self._register_layer(
+            type=function_type.name,
+        )
         return self
 
     def flatten(self):
         self._net.append(nn.Flatten())
+        self._register_layer(
+            type="flatten"
+        )
         return self
 
     def dropout(self, probability=0.2):
         self._net.append(nn.Dropout(probability))
+        self._register_layer(
+            type="dropout",
+            p=probability
+        )
         return self
 
     def forward(self, x):
         return self._net(x)
+
+    def _register_layer(self, **kwargs):
+        layer = dict()
+
+        for spec, value in kwargs.items():
+            layer[spec] = value
+
+        self._architecture["layers"].append(layer)
+
+    def architecture(self):
+        return self._architecture

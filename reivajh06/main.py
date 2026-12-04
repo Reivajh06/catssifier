@@ -5,12 +5,13 @@ from reivajh06.dataset import *
 from reivajh06.layer_types import ConvType
 from reivajh06.visualization.visualize import *
 from reivajh06.model_evaluation import *
+from reivajh06.model_saving import *
 
 if __name__ == "__main__":
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     print("==== Preparing dataset ====")
-    train_loader, test_loader = prepare_breed_dataset()
+    #train_loader, test_loader = prepare_breed_dataset()
 
     model = (
         Catssifier()
@@ -46,6 +47,7 @@ if __name__ == "__main__":
         .linear(32, 12)
     ).to(device)
 
+    save_model(model, save_parameters=True)
     visualize(model)
     train(model, train_loader, epochs=20, learning_rate=0.001)
     test(model, test_loader)
