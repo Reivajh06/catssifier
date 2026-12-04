@@ -29,9 +29,6 @@ class Catssifier(nn.Module):
 
 
     def conv_hyperparameters(self, hyperparameters:ConvHyperparameters):
-        if not isinstance(hyperparameters, ConvHyperparameters):
-            raise TypeError("Type parameter must be an instance of ConvHyperparameters class")
-
         self.conv(
             hyperparameters.type,
             hyperparameters.in_channels,
@@ -44,10 +41,6 @@ class Catssifier(nn.Module):
         return self
 
     def maxpool_hyperparameters(self, hyperparameters:MaxPoolHyperparameters):
-        if not isinstance(hyperparameters, MaxPoolHyperparameters):
-            raise TypeError("Type parameter must be an instance of MaxPoolHyperparameters class")
-
-
         self.maxpool(
             hyperparameters.type,
             hyperparameters.kernel_size,
@@ -58,9 +51,6 @@ class Catssifier(nn.Module):
         return self
 
     def conv(self, conv_type:ConvType, in_channels, out_channels, kernel_size, stride, padding):
-        if not isinstance(conv_type, ConvType):
-            raise TypeError("Type parameter must be an instance of ConvType class")
-
         self._net.append(
             conv_type.value(
                 in_channels,
@@ -82,9 +72,6 @@ class Catssifier(nn.Module):
         return self
 
     def maxpool(self, pool_type:PoolType, kernel_size, stride, padding):
-        if not isinstance(pool_type, PoolType):
-            raise TypeError("Type parameter must be an instance of PoolType class")
-
         self._net.append(
             pool_type.value(
                 kernel_size,

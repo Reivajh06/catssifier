@@ -116,7 +116,7 @@ def plot_curves(history, output_dir):
 
 
 def plot_confusion_matrix(targets, predictions, class_names, save_path):
-    """Use original class IDs, including predictions outside the cat-only subset."""
+    """Label target and prediction IDs using the dataset's class mapping."""
     class_ids = sorted(set(targets) | set(predictions))
     positions = {class_id: i for i, class_id in enumerate(class_ids)}
     counts = np.zeros((len(class_ids), len(class_ids)), dtype=int)
@@ -133,7 +133,7 @@ def plot_confusion_matrix(targets, predictions, class_names, save_path):
     ax.set_xticks(ticks, names, rotation=60, ha="right", fontsize=9)
     ax.set_yticks(ticks, [f"{name} (n={total})" for name, total in zip(names, totals[:, 0])], fontsize=9)
     for row, column in np.ndindex(counts.shape):
-        # Zero-support rows can occur when a dog class is predicted for a cat.
+        # A predicted class may have no actual samples in this test split.
         label = f"{percentages[row, column]:.0f}%\n({counts[row, column]})" if totals[row, 0] else "—"
         ax.text(column, row, label, ha="center", va="center", fontsize=7,
                 color="white" if percentages[row, column] > 50 else "black")
