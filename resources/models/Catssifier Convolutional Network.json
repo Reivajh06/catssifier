@@ -87,6 +87,40 @@
       "padding": 0
     },
     {
+      "type": "D2",
+      "in_channels": 256,
+      "out_channels": 512,
+      "kernel_size": 3,
+      "stride": 1,
+      "padding": 1
+    },
+    {
+      "type": "ReLU"
+    },
+    {
+      "type": "D2",
+      "kernel_size": 2,
+      "stride": 2,
+      "padding": 0
+    },
+    {
+      "type": "D2",
+      "in_channels": 512,
+      "out_channels": 1024,
+      "kernel_size": 3,
+      "stride": 1,
+      "padding": 1
+    },
+    {
+      "type": "ReLU"
+    },
+    {
+      "type": "D2",
+      "kernel_size": 2,
+      "stride": 2,
+      "padding": 0
+    },
+    {
       "type": "flatten"
     },
     {
@@ -95,7 +129,7 @@
     },
     {
       "type": "linear",
-      "in_features": 4096,
+      "in_features": 1024,
       "out_features": 32
     },
     {
