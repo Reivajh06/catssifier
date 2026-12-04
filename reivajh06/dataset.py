@@ -26,11 +26,11 @@ _train_transform = transforms.Compose([
 _test_transform = transforms.Compose(
     [transforms.Resize((128, 128)), transforms.ToTensor(), transforms.Normalize((0.5,), (0.5,))])
 
-def prepare_dataset(training_size=64, test_size=64, skip_dogs=True):
+def prepare_species_dataset(training_size=64, test_size=64):
     train_data = OxfordIIITPet(
         root="../datasets",
         split="trainval",
-        target_types=("category", "binary-category"),
+        target_types="binary-category",
         download=True,
         transform=_train_transform
     )
@@ -38,26 +38,15 @@ def prepare_dataset(training_size=64, test_size=64, skip_dogs=True):
     test_data = OxfordIIITPet(
         root="../datasets",
         split="test",
-        target_types=("category", "binary-category"),
+        target_types="binary-category",
         download=False,
         transform=_test_transform
     )
 
     print("[DATASET]: Downloaded dataset and normalized images")
 
-    if skip_dogs:
-        train_val_cat_indices = [i for i in range(len(train_data)) if train_data[i][1][1] == 0]
-        test_cat_indices = [i for i in range(len(test_data)) if test_data[i][1][1] == 0]
-
-        train = Subset(train_data, train_val_cat_indices)
-        test = Subset(test_data, test_cat_indices)
-        print("[DATASET]: Filtered dog images")
-
-    else:
-        train, test = train_data, test_data
-
-    train_loaded = DataLoader(train, batch_size=training_size, shuffle=True, collate_fn=keep_breed)
-    test_loaded = DataLoader(test, batch_size=test_size, shuffle=False, collate_fn=keep_breed)
+    train_loaded = DataLoader(train_data, batch_size=training_size, shuffle=True)
+    test_loaded = DataLoader(test_data, batch_size=test_size, shuffle=False)
 
     print("[DATASET]: Prepared training and test_data batches")
     print(f"[DATASET]: Train batch size {training_size}")
@@ -70,7 +59,7 @@ def prepare_dataset(training_size=64, test_size=64, skip_dogs=True):
     print("==========================")
     return train_loaded, test_loaded
 
-def prepare_breed_dataset(breed:Literal["cat", "dog"]="cat", training_size=64, test_size=64):
+def prepare_breed_dataset(species:Literal["cat", "dog"]= "cat", training_size=64, test_size=64):
     train_data = OxfordIIITPet(
         root="../datasets",
         split="trainval",
@@ -87,12 +76,12 @@ def prepare_breed_dataset(breed:Literal["cat", "dog"]="cat", training_size=64, t
         transform=_test_transform
     )
 
-    train_data_indices = [i for i in range(len(train_data)) if train_data[i][1][1] == (0 if breed == "cat" else 1)]
-    test_cat_indices = [i for i in range(len(test_data)) if test_data[i][1][1] == (0 if breed == "cat" else 1)]
+    train_data_indices = [i for i in range(len(train_data)) if train_data[i][1][1] == (0 if species == "cat" else 1)]
+    test_cat_indices = [i for i in range(len(test_data)) if test_data[i][1][1] == (0 if species == "cat" else 1)]
 
     train = Subset(train_data, train_data_indices)
     test = Subset(test_data, test_cat_indices)
-    print(f"[DATASET]: Filtered {"dog" if breed == "cat" else "cat"} images")
+    print(f"[DATASET]: Filtered {"dog" if species == "cat" else "cat"} images")
 
     train_loaded = DataLoader(train, batch_size=training_size, shuffle=True, collate_fn=keep_breed)
     test_loaded = DataLoader(test, batch_size=test_size, shuffle=False, collate_fn=keep_breed)

@@ -76,6 +76,14 @@ class Catssifier(nn.Module):
         return self
 
     def linear(self, in_features, out_features):
+        """
+        General function to keep in mind:
+        Linear takes in_features which are based on the input image shape:
+        3 * 128 * 128
+
+        which is channel * width * height. For every max pool executed the dimensions of the images are reduces and for
+        every convolutional layer the channels are increased
+        """
         self._net.append(nn.Linear(in_features, out_features))
         return self
 
