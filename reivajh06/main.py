@@ -10,7 +10,7 @@ if __name__ == "__main__":
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     print("==== Preparing dataset ====")
-    train_loader, test_loader = prepare_species_dataset(training_size=256, test_size=256)
+    train_loader, test_loader = prepare_breed_dataset()
 
     model = (
         Catssifier()
@@ -34,13 +34,19 @@ if __name__ == "__main__":
             ActivationFunction.ReLU,
             MaxPoolHyperparameters(PoolType.D2, 2, 2, 0)
         )
+        .conv_block(
+            ConvHyperparameters(ConvType.D2, 128, 256, 3, 1, 1),
+            ActivationFunction.ReLU,
+            MaxPoolHyperparameters(PoolType.D2, 2, 2, 0)
+        )
         .flatten()
-        .linear(128 * 8 * 8, 32)
+        .dropout(0.5)
+        .linear(256 * 4 * 4, 32)
         .activation_function()
-        .linear(32, 2)
+        .linear(32, 12)
     ).to(device)
 
     visualize(model)
-    train(model, train_loader, epochs=10)
+    train(model, train_loader, epochs=20, learning_rate=0.001)
     test(model, test_loader)
     #train_and_plot(model, train_loader, test_loader, epochs=20)

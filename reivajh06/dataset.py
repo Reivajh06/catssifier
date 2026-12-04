@@ -79,6 +79,11 @@ def prepare_breed_dataset(species:Literal["cat", "dog"]= "cat", training_size=64
     train_data_indices = [i for i in range(len(train_data)) if train_data[i][1][1] == (0 if species == "cat" else 1)]
     test_cat_indices = [i for i in range(len(test_data)) if test_data[i][1][1] == (0 if species == "cat" else 1)]
 
+    breed_labels = sorted({train_data._labels[i] for i in train_data_indices})
+    breed_to_idx = {label: index for index, label in enumerate(breed_labels)}
+    train_data.transforms.target_transform = lambda target: (breed_to_idx[target[0]], target[1])
+    test_data.transforms.target_transform = train_data.transforms.target_transform
+
     train = Subset(train_data, train_data_indices)
     test = Subset(test_data, test_cat_indices)
     print(f"[DATASET]: Filtered {"dog" if species == "cat" else "cat"} images")
