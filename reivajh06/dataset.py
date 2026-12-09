@@ -1,5 +1,7 @@
 from typing import Literal
 
+import torchvision
+from reivajh06.visualization.dataset_images import show_images
 from torch.utils.data import Subset, DataLoader, default_collate
 from torchvision.datasets import OxfordIIITPet
 from torchvision.transforms import transforms
@@ -56,10 +58,12 @@ def prepare_species_dataset(training_size=64, test_size=64):
         print(f"[DATASET]: Training shape {images.shape}")
         break
 
+    return train_loaded, test_loaded
+
     print("==========================")
     return train_loaded, test_loaded
 
-def prepare_breed_dataset(species:Literal["cat", "dog"]= "cat", training_size=64, test_size=64):
+def prepare_breed_dataset(species:Literal["cat", "dog"]= "cat", training_size=64, test_size=64, view=False):
     train_data = OxfordIIITPet(
         root="../datasets",
         split="trainval",
@@ -105,6 +109,13 @@ def prepare_breed_dataset(species:Literal["cat", "dog"]= "cat", training_size=64
         break
 
     print("==========================")
+
+    if view:
+        inputs, classes = next(iter(train_loaded))
+        out = torchvision.utils.make_grid(inputs)
+        class_names = train_loaded.dataset.dataset.classes
+        show_images(out, title=[class_names[label.item()] for label in classes])
+
     return train_loaded, test_loaded
 
 

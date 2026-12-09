@@ -1,10 +1,31 @@
-from sympy.core import parameters
+from torchvision import models
+from torchvision.models import ResNet18_Weights, ResNet34_Weights
 
-from reivajh06.hyperparameters import *
-from reivajh06.layer_types import *
+from reivajh06.model.hyperparameters import *
+from reivajh06.model.layer_types import *
 
 
 class Catssifier(nn.Module):
+
+    @classmethod
+    def from_resnet18(cls, out_labels, device="cpu"):
+        resnet = models.resnet18(weights=ResNet18_Weights.DEFAULT)
+        in_features = resnet.fc.in_features
+
+        resnet.requires_grad_(False)
+
+        resnet.fc = nn.Linear(in_features, out_labels)
+        resnet.to(device)
+        return resnet
+
+    @classmethod
+    def from_resnet34(cls, out_labels, device="cpu"):
+        resnet = models.resnet34(weights=ResNet34_Weights.DEFAULT)
+        in_features = resnet.fc.in_features
+        resnet.fc = nn.Linear(in_features, out_labels)
+        resnet.to(device)
+        return resnet
+
 
     def __init__(self, name="Catssifier Convolutional Network"):
         super(Catssifier, self).__init__()

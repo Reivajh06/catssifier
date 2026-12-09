@@ -3,24 +3,38 @@ import os
 
 import torch
 
-from reivajh06.catssifier import Catssifier
-from layer_types import *
+from reivajh06.model.catssifier import Catssifier
+from reivajh06.model.layer_types import *
 
-def save_model_architecture(model:Catssifier, parent_directory="../resources/models"):
+def save_model_architecture(model:Catssifier, name=None, parent_directory="../resources/models"):
     architecture = model.architecture()
     json_model = json.dumps(architecture, indent=2)
 
     if not os.path.exists(parent_directory):
         os.makedirs(parent_directory)
 
-    with open(parent_directory + "/" + model.get_name() + ".json", mode='w') as fw:
+    filename = model.get_name() if not name else name
+
+    with open(parent_directory + "/" + filename + ".json", mode='w') as fw:
         fw.write(json_model)
 
-    print(f"[INFO]: MODEL ARCHITECTURE OF {model.get_name()} SAVED TO {parent_directory + model.get_name() + ".json"}")
+    print(f"[INFO]: MODEL ARCHITECTURE OF {model.get_name()} SAVED TO {parent_directory + filename + ".json"}")
 
 def save_model_parameters(model:Catssifier, parent_directory="../resources/models/"):
     torch.save(model.state_dict(), parent_directory + model.get_name() + ".pt")
     print(f"[INFO]: MODEL PARAMETERS OF {model.get_name()} SAVED TO {parent_directory + model.get_name() + ".pt"}")
+
+def load_model_parameters(model:Catssifier, path, device="cpu"):
+    model.to(device)
+    model.load_state_dict(
+        torch.load(
+            path,
+            map_location=device,
+            weigths_only=True
+        )
+    )
+
+    return model
 
 def load_model(path):
     model = Catssifier()

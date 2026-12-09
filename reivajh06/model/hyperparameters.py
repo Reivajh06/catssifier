@@ -1,4 +1,4 @@
-from reivajh06.layer_types import ConvType, PoolType
+from reivajh06.model.layer_types import ConvType, PoolType
 
 class ConvHyperparameters:
 

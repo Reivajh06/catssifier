@@ -1,21 +1,17 @@
-from reivajh06.hyperparameters import *
-from reivajh06.layer_types import *
-from reivajh06.catssifier import Catssifier
-from reivajh06.dataset import *
-from reivajh06.layer_types import ConvType
+from reivajh06.model.hyperparameters import *
 from reivajh06.visualization.visualize import *
-from reivajh06.model_evaluation import *
 from reivajh06.model_saving import *
+from reivajh06.dataset import *
+from reivajh06.model_evaluation import *
 
 if __name__ == "__main__":
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     print("==== Preparing dataset ====")
-    #train_loader, test_loader = prepare_breed_dataset()
+    train_loader, test_loader = prepare_species_dataset()
 
     model = (
         Catssifier()
-
        .conv_block(
             ConvHyperparameters(ConvType.Conv_d2, 3, 16, 3, 1, 1),
             ActivationFunction.ReLU,
@@ -58,13 +54,9 @@ if __name__ == "__main__":
         .linear(32, 12)
     ).to(device)
 
-    save_model_architecture(model)
-
-    loaded_model = load_model("../resources/models/Catssifier Convolutional Network.json")
-    print(loaded_model.architecture())
-
     visualize(model)
-    #train(model, train_loader, epochs=50, learning_rate=0.001)
-    #test(model, test_loader)
+    resnet = Catssifier.from_resnet34(37, device)
+    #train(resnet, train_loader, epochs=20, learning_rate=0.001)
+    #test(resnet, test_loader)
     save_model_parameters(model)
-    train_and_plot(model, train_loader, test_loader, epochs=20)
+    train_and_plot(resnet, train_loader, test_loader, epochs=10)
