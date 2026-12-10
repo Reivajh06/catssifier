@@ -2,78 +2,78 @@
   "history": [
     {
       "epoch": 1,
-      "train_loss": 0.664353859813317,
-      "train_accuracy": 79.00815217391305,
-      "val_loss": 0.3642698591170104,
-      "val_accuracy": 86.27717391304348
+      "train_loss": 0.7355555658755095,
+      "train_accuracy": 72.11277173913044,
+      "val_loss": 0.3384325322897538,
+      "val_accuracy": 85.05434782608695
     },
     {
       "epoch": 2,
-      "train_loss": 0.24074985556628392,
-      "train_accuracy": 89.74184782608695,
-      "val_loss": 0.23649509704631308,
-      "val_accuracy": 90.08152173913044
+      "train_loss": 0.30548517891894217,
+      "train_accuracy": 86.95652173913044,
+      "val_loss": 0.30505013530669006,
+      "val_accuracy": 85.59782608695652
     },
     {
       "epoch": 3,
-      "train_loss": 0.1626129247572111,
-      "train_accuracy": 92.83288043478261,
-      "val_loss": 0.17932211186574853,
-      "val_accuracy": 91.16847826086956
-    },
-    {
-      "epoch": 4,
-      "train_loss": 0.1224605566619531,
-      "train_accuracy": 95.21059782608695,
-      "val_loss": 0.2298571817252947,
-      "val_accuracy": 91.9836956521739
-    },
-    {
-      "epoch": 5,
-      "train_loss": 0.11095922820917938,
-      "train_accuracy": 95.68614130434783,
-      "val_loss": 0.29007483435713727,
-      "val_accuracy": 89.40217391304348
-    },
-    {
-      "epoch": 6,
-      "train_loss": 0.10277311151604289,
-      "train_accuracy": 96.0258152173913,
-      "val_loss": 0.131052502228514,
-      "val_accuracy": 95.1086956521739
-    },
-    {
-      "epoch": 7,
-      "train_loss": 0.08083197122196788,
-      "train_accuracy": 96.84103260869566,
-      "val_loss": 0.18411907974792563,
-      "val_accuracy": 93.34239130434783
-    },
-    {
-      "epoch": 8,
-      "train_loss": 0.09963695964087611,
-      "train_accuracy": 96.46739130434783,
-      "val_loss": 0.25958496688500693,
+      "train_loss": 0.261893539648989,
+      "train_accuracy": 88.96059782608695,
+      "val_loss": 0.2567403115656065,
       "val_accuracy": 90.21739130434783
     },
     {
+      "epoch": 4,
+      "train_loss": 0.24522961676120758,
+      "train_accuracy": 89.60597826086956,
+      "val_loss": 0.24867936580077463,
+      "val_accuracy": 88.8586956521739
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.23333715550277545,
+      "train_accuracy": 90.11548913043478,
+      "val_loss": 0.2091790126717609,
+      "val_accuracy": 91.84782608695652
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.21121913453807,
+      "train_accuracy": 91.40625,
+      "val_loss": 0.22893630356892294,
+      "val_accuracy": 90.21739130434783
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.20640342666403108,
+      "train_accuracy": 91.37228260869566,
+      "val_loss": 0.20402317008246545,
+      "val_accuracy": 91.16847826086956
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.21137926743730254,
+      "train_accuracy": 90.72690217391305,
+      "val_loss": 0.2128542538570321,
+      "val_accuracy": 91.03260869565217
+    },
+    {
       "epoch": 9,
-      "train_loss": 0.080213304568568,
-      "train_accuracy": 96.9429347826087,
-      "val_loss": 0.13768065413055214,
-      "val_accuracy": 94.42934782608695
+      "train_loss": 0.1920700194719045,
+      "train_accuracy": 91.77989130434783,
+      "val_loss": 0.1912284985832546,
+      "val_accuracy": 91.9836956521739
     },
     {
       "epoch": 10,
-      "train_loss": 0.08473561896497141,
-      "train_accuracy": 96.70516304347827,
-      "val_loss": 0.17893453071946683,
-      "val_accuracy": 93.07065217391305
+      "train_loss": 0.1884153501495071,
+      "train_accuracy": 91.94972826086956,
+      "val_loss": 0.19853616991768713,
+      "val_accuracy": 90.89673913043478
     }
   ],
   "test": {
-    "loss": 0.1829773307244633,
-    "accuracy": 93.10438811665304,
+    "loss": 0.17389794294492658,
+    "accuracy": 93.21340964840556,
     "sample_count": 3669,
     "confusion_matrix": {
       "class_ids": [
@@ -81,17 +81,17 @@
         1
       ],
       "class_names": [
-        "Abyssinian",
-        "American Bulldog"
+        "cat",
+        "dog"
       ],
       "counts": [
         [
-          1099,
-          84
+          1033,
+          150
         ],
         [
-          169,
-          2317
+          99,
+          2387
         ]
       ]
     }

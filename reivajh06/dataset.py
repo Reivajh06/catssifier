@@ -46,6 +46,8 @@ def prepare_species_dataset(training_size=64, test_size=64):
     )
 
     print("[DATASET]: Downloaded dataset and normalized images")
+    train_data.classes = ["cat", "dog"]
+    test_data.classes = ["cat", "dog"]
 
     train_loaded = DataLoader(train_data, batch_size=training_size, shuffle=True)
     test_loaded = DataLoader(test_data, batch_size=test_size, shuffle=False)
@@ -57,8 +59,6 @@ def prepare_species_dataset(training_size=64, test_size=64):
     for images, labels in train_loaded:
         print(f"[DATASET]: Training shape {images.shape}")
         break
-
-    return train_loaded, test_loaded
 
     print("==========================")
     return train_loaded, test_loaded

@@ -8,23 +8,38 @@ from reivajh06.model.layer_types import *
 class Catssifier(nn.Module):
 
     @classmethod
-    def from_resnet18(cls, out_labels, device="cpu"):
+    def from_resnet18(cls, out_labels, name="Catssifier Network from Resnet18", freeze=True, device="cpu"):
+        catssifier = Catssifier(name)
         resnet = models.resnet18(weights=ResNet18_Weights.DEFAULT)
         in_features = resnet.fc.in_features
 
-        resnet.requires_grad_(False)
+        for layer in list(resnet.children())[:-1]:
+            catssifier.add_layer(layer)
 
-        resnet.fc = nn.Linear(in_features, out_labels)
-        resnet.to(device)
-        return resnet
+        if freeze: catssifier.requires_grad_(False)
+
+        catssifier.flatten()
+        catssifier.linear(in_features, out_labels)
+        catssifier.to(device)
+
+        return catssifier
 
     @classmethod
-    def from_resnet34(cls, out_labels, device="cpu"):
+    def from_resnet34(cls, out_labels, name="Catssifier Network from Resnet34", freeze=True, device="cpu"):
+        catssifier = Catssifier(name)
         resnet = models.resnet34(weights=ResNet34_Weights.DEFAULT)
         in_features = resnet.fc.in_features
-        resnet.fc = nn.Linear(in_features, out_labels)
-        resnet.to(device)
-        return resnet
+
+        for layer in list(resnet.children())[:-1]:
+            catssifier.add_layer(layer)
+
+        if freeze: catssifier.requires_grad_(False)
+
+        catssifier.flatten()
+        catssifier.linear(in_features, out_labels)
+        catssifier.to(device)
+
+        return catssifier
 
 
     def __init__(self, name="Catssifier Convolutional Network"):
@@ -145,6 +160,13 @@ class Catssifier(nn.Module):
         self._register_layer(
             type="dropout",
             p=probability
+        )
+        return self
+
+    def add_layer(self, layer:nn.Module):
+        self._net.append(layer)
+        self._register_layer(
+            type=layer._get_name(),
         )
         return self
 

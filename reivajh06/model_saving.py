@@ -30,7 +30,7 @@ def load_model_parameters(model:Catssifier, path, device="cpu"):
         torch.load(
             path,
             map_location=device,
-            weigths_only=True
+            weights_only=True
         )
     )
 
