@@ -8,7 +8,8 @@ if __name__ == "__main__":
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     print("==== Preparing dataset ====")
-    train_loader, test_loader = prepare_species_dataset()
+
+    train_loader, test_loader = prepare_breed_dataset()
 
     model = (
         Catssifier()
@@ -54,9 +55,8 @@ if __name__ == "__main__":
         .linear(32, 12)
     ).to(device)
 
+
     visualize(model)
-    resnet = Catssifier.from_resnet34(37, device)
-    #train(resnet, train_loader, epochs=20, learning_rate=0.001)
-    #test(resnet, test_loader)
-    save_model_parameters(model)
+    resnet = Catssifier.from_resnet34(12, device=device)
+    save_model(resnet)
     train_and_plot(resnet, train_loader, test_loader, epochs=10)

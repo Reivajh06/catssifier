@@ -1,3 +1,4 @@
+import torch
 from torchvision import models
 from torchvision.models import ResNet18_Weights, ResNet34_Weights
 
@@ -9,7 +10,7 @@ class Catssifier(nn.Module):
 
     @classmethod
     def from_resnet18(cls, out_labels, name="Catssifier Network from Resnet18", freeze=True, device="cpu"):
-        catssifier = Catssifier(name)
+        catssifier = cls(name)
         resnet = models.resnet18(weights=ResNet18_Weights.DEFAULT)
         in_features = resnet.fc.in_features
 
@@ -22,11 +23,17 @@ class Catssifier(nn.Module):
         catssifier.linear(in_features, out_labels)
         catssifier.to(device)
 
+        catssifier._architecture["base"] = "resnet18"
+        catssifier._architecture["freeze"] = freeze
+        catssifier._architecture["device"] = device
+        catssifier._architecture["out_labels"] = out_labels
+
         return catssifier
 
     @classmethod
-    def from_resnet34(cls, out_labels, name="Catssifier Network from Resnet34", freeze=True, device="cpu"):
-        catssifier = Catssifier(name)
+    def from_resnet34(cls, out_labels, name="Catssifier Network from Resnet34", freeze=True, device=torch.device("cpu")):
+        catssifier = cls(name)
+        catssifier._architecture["base"] = "resnet34"
         resnet = models.resnet34(weights=ResNet34_Weights.DEFAULT)
         in_features = resnet.fc.in_features
 
@@ -35,12 +42,16 @@ class Catssifier(nn.Module):
 
         if freeze: catssifier.requires_grad_(False)
 
-        catssifier.flatten()
-        catssifier.linear(in_features, out_labels)
+        catssifier.add_layer(nn.Flatten())
+        catssifier.add_layer(nn.Linear(in_features, out_labels))
         catssifier.to(device)
 
-        return catssifier
+        catssifier._architecture["base"] = "resnet18"
+        catssifier._architecture["freeze"] = freeze
+        catssifier._architecture["device"] = device.type
+        catssifier._architecture["out_labels"] = out_labels
 
+        return catssifier
 
     def __init__(self, name="Catssifier Convolutional Network"):
         super(Catssifier, self).__init__()
@@ -165,9 +176,6 @@ class Catssifier(nn.Module):
 
     def add_layer(self, layer:nn.Module):
         self._net.append(layer)
-        self._register_layer(
-            type=layer._get_name(),
-        )
         return self
 
     def forward(self, x):
