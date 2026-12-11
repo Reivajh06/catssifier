@@ -1,3 +1,5 @@
+from typing import Union, Literal
+
 import torch
 from torchvision import models
 from torchvision.models import ResNet18_Weights, ResNet34_Weights
@@ -9,9 +11,14 @@ from reivajh06.model.layer_types import *
 class Catssifier(nn.Module):
 
     @classmethod
-    def from_resnet18(cls, out_labels, name="Catssifier Network from Resnet18", freeze=True, device="cpu"):
+    def from_resnet(cls, resnet_type:Literal["resnet18", "resnet34"], out_labels, name="Resnet Catssifier", freeze=True, device:Union[str | torch.device]=torch.device("cpu")):
+        if resnet_type != "resnet18" and resnet_type != "resnet34":
+            raise NameError(f"Resnet model {resnet_type} is not supported. Supported models are resnet18 and resnet34")
+
         catssifier = cls(name)
-        resnet = models.resnet18(weights=ResNet18_Weights.DEFAULT)
+        resnet = models.resnet18(weights=ResNet18_Weights.DEFAULT) \
+            if resnet_type == "resnet18"\
+            else models.resnet34(weights=ResNet34_Weights.DEFAULT)
         in_features = resnet.fc.in_features
 
         for layer in list(resnet.children())[:-1]:
@@ -23,43 +30,21 @@ class Catssifier(nn.Module):
         catssifier.linear(in_features, out_labels)
         catssifier.to(device)
 
-        catssifier._architecture["base"] = "resnet18"
+        catssifier._architecture["base"] = resnet_type
         catssifier._architecture["freeze"] = freeze
-        catssifier._architecture["device"] = device
+        catssifier._architecture["device"] = device.type if isinstance(device, torch.device) else device
         catssifier._architecture["out_labels"] = out_labels
 
         return catssifier
 
-    @classmethod
-    def from_resnet34(cls, out_labels, name="Catssifier Network from Resnet34", freeze=True, device=torch.device("cpu")):
-        catssifier = cls(name)
-        catssifier._architecture["base"] = "resnet34"
-        resnet = models.resnet34(weights=ResNet34_Weights.DEFAULT)
-        in_features = resnet.fc.in_features
-
-        for layer in list(resnet.children())[:-1]:
-            catssifier.add_layer(layer)
-
-        if freeze: catssifier.requires_grad_(False)
-
-        catssifier.add_layer(nn.Flatten())
-        catssifier.add_layer(nn.Linear(in_features, out_labels))
-        catssifier.to(device)
-
-        catssifier._architecture["base"] = "resnet18"
-        catssifier._architecture["freeze"] = freeze
-        catssifier._architecture["device"] = device.type
-        catssifier._architecture["out_labels"] = out_labels
-
-        return catssifier
-
-    def __init__(self, name="Catssifier Convolutional Network"):
+    def __init__(self, name="Catssifier"):
         super(Catssifier, self).__init__()
         self._net = nn.Sequential()
         self._name = name
         self._architecture = dict()
         self._architecture["name"] = self._name
         self._architecture["layers"] = list()
+        self._architecture["classes"] = None
 
     def name(self, name):
         self._name = name
@@ -67,6 +52,13 @@ class Catssifier(nn.Module):
 
     def get_name(self):
         return self._name
+
+    def classes(self, class_names):
+        self._architecture["classes"] = list(class_names) if class_names is not None else None
+        return self
+
+    def get_classes(self):
+        return self._architecture.get("classes")
 
     def conv_block(self, conv_hyperparameters:ConvHyperparameters, function:ActivationFunction, maxpool_hyperparameters:MaxPoolHyperparameters):
         self.conv_hyperparameters(conv_hyperparameters)

@@ -64,6 +64,8 @@ def prepare_species_dataset(training_size=64, test_size=64):
     return train_loaded, test_loaded
 
 def prepare_breed_dataset(species:Literal["cat", "dog"]= "cat", training_size=64, test_size=64, view=False):
+    print("==== Preparing dataset ====")
+
     train_data = OxfordIIITPet(
         root="../datasets",
         split="trainval",
