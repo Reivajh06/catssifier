@@ -13,7 +13,19 @@ from torch.utils.data import ConcatDataset, DataLoader, Subset, random_split
 from reivajh06 import model_evaluation
 
 COLORS = {"Conv": 34, "MaxPool": 31, "Linear": 32}  # blue, red, green
-TRAIN_COLOR, VALIDATION_COLOR = "#2a78d6", "#eb6834"
+TRAIN_COLOR, VALIDATION_COLOR = "#4c9be8", "#f0913f"
+SUCCESS_COLOR, ERROR_COLOR = "#4cc27e", "#e8657a"
+BENCHMARK_BACKGROUND = "#14171f"
+BENCHMARK_SURFACE = "#1c202b"
+BENCHMARK_HEADER = "#242938"
+BENCHMARK_ROWS = ("#1b1f2a", "#212634")
+BENCHMARK_BORDER = "#2e3547"
+BENCHMARK_TEXT = "#e8ecf4"
+BENCHMARK_MUTED = "#9aa4b8"
+BENCHMARK_ACCENTS = ("#4c9be8", "#f0913f", "#4cc27e", "#b783e8", "#e8657a")
+CONFUSION_CMAP = matplotlib.colors.LinearSegmentedColormap.from_list(
+    "catssifier_blues", ["#1c202b", "#203a5c", "#2d6cb5", "#4c9be8", "#8ec5ff"]
+)
 DEFAULT_REPORT_DIR = Path(__file__).resolve().parents[2] / "resources" / "training"
 
 
@@ -127,7 +139,7 @@ def _class_name(class_names, class_id):
 def _save(fig, output_dir, filename):
     save_path = Path(output_dir) / filename
     save_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(save_path, dpi=150, bbox_inches="tight")
+    fig.savefig(save_path, dpi=150, bbox_inches="tight", pad_inches=0.22, facecolor=fig.get_facecolor())
     plt.close(fig)
     print(f"[PLOT]: Saved {save_path.resolve()}")
     return save_path
@@ -137,6 +149,17 @@ def _prefixed(title, prefix):
     return f"{prefix} - {title}" if prefix else title
 
 
+def _style_axes(ax):
+    ax.set_facecolor(BENCHMARK_SURFACE)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.spines["left"].set_color(BENCHMARK_BORDER)
+    ax.spines["bottom"].set_color(BENCHMARK_BORDER)
+    ax.tick_params(colors=BENCHMARK_MUTED, labelsize=9.5)
+    ax.xaxis.label.set_color(BENCHMARK_TEXT)
+    ax.yaxis.label.set_color(BENCHMARK_TEXT)
+
+
 def plot_curves(history, output_dir, title_prefix=None):
     """Save epoch loss and accuracy curves. Validation series are plotted when present."""
     if not history:
@@ -144,19 +167,72 @@ def plot_curves(history, output_dir, title_prefix=None):
     epochs = [row["epoch"] for row in history]
     for metric, ylabel in (("loss", "Loss per image"), ("accuracy", "Accuracy (%)")):
         has_val = all(f"val_{metric}" in row and row[f"val_{metric}"] is not None for row in history)
-        fig, ax = plt.subplots(figsize=(8, 5))
-        ax.plot(epochs, [row[f"train_{metric}"] for row in history], label="Training (augmented)", color=TRAIN_COLOR)
+        train_vals = [row[f"train_{metric}"] for row in history]
+        val_vals = [row[f"val_{metric}"] for row in history] if has_val else None
+
+        fig, ax = plt.subplots(figsize=(8.6, 5.2), facecolor=BENCHMARK_BACKGROUND, layout="constrained")
+        _style_axes(ax)
+
+        ax.plot(
+            epochs, train_vals,
+            label="Training (augmented)", color=TRAIN_COLOR, linewidth=2.3,
+            marker="o", markersize=4.8, markeredgecolor=BENCHMARK_SURFACE, markeredgewidth=0.9,
+        )
+        ax.fill_between(epochs, train_vals, color=TRAIN_COLOR, alpha=0.09)
+
         if has_val:
-            ax.plot(epochs, [row[f"val_{metric}"] for row in history], label="Validation", color=VALIDATION_COLOR)
-            base_title = f"Training and validation {metric}"
+            ax.plot(
+                epochs, val_vals,
+                label="Validation", color=VALIDATION_COLOR, linewidth=2.3,
+                marker="o", markersize=4.8, markeredgecolor=BENCHMARK_SURFACE, markeredgewidth=0.9,
+            )
+            ax.fill_between(epochs, val_vals, color=VALIDATION_COLOR, alpha=0.09)
+            base_title = f"Training & Validation {metric.title()}"
+            target_vals, target_color, target_tag = val_vals, VALIDATION_COLOR, "Val"
         else:
-            base_title = f"Training {metric}"
-        ax.set(xlabel="Epoch", ylabel=ylabel, title=_prefixed(base_title, title_prefix))
+            base_title = f"Training {metric.title()}"
+            target_vals, target_color, target_tag = train_vals, TRAIN_COLOR, "Train"
+
+        # Highlight best epoch point
+        best_idx = int(np.argmin(target_vals) if metric == "loss" else np.argmax(target_vals))
+        best_epoch, best_val = epochs[best_idx], target_vals[best_idx]
+        ax.scatter([best_epoch], [best_val], s=95, facecolor=BENCHMARK_SURFACE,
+                   edgecolor=target_color, linewidth=2.2, zorder=6)
+        badge = f"Best {target_tag}: {best_val:.3f} (ep {best_epoch})" if metric == "loss" \
+            else f"Best {target_tag}: {best_val:.2f}% (ep {best_epoch})"
+        y_offset = 14 if metric == "loss" else -18
+        badge_ha = "left" if best_idx == 0 else ("right" if best_idx == len(epochs) - 1 else "center")
+        ax.annotate(
+            badge,
+            xy=(best_epoch, best_val),
+            xytext=(0, y_offset),
+            textcoords="offset points",
+            ha=badge_ha,
+            va="bottom" if y_offset > 0 else "top",
+            fontsize=8.5,
+            weight="bold",
+            color=BENCHMARK_TEXT,
+            bbox=dict(boxstyle="round,pad=0.32", facecolor=BENCHMARK_HEADER, edgecolor=target_color, linewidth=1.0),
+            zorder=7,
+        )
+
+        ax.set_xlabel("Epoch", fontsize=10, weight="bold", labelpad=8)
+        ax.set_ylabel(ylabel, fontsize=10, weight="bold", labelpad=8)
+        if title_prefix:
+            ax.set_title(title_prefix, fontsize=9.5, color=BENCHMARK_MUTED, pad=8)
+            fig.suptitle(base_title, fontsize=13.5, weight="bold", color=BENCHMARK_TEXT)
+        else:
+            ax.set_title(base_title, fontsize=13, weight="bold", color=BENCHMARK_TEXT, pad=12)
+
         if metric == "accuracy":
-            ax.set_ylim(0, 100)
+            ax.set_ylim(0, 104)
+        else:
+            ax.set_ylim(bottom=0)
         ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
-        ax.grid(alpha=0.25)
-        ax.legend()
+        ax.grid(color=BENCHMARK_BORDER, linestyle="--", linewidth=0.8, alpha=0.55)
+        legend = ax.legend(frameon=True, facecolor=BENCHMARK_HEADER, edgecolor=BENCHMARK_BORDER, fontsize=9.2)
+        for text in legend.get_texts():
+            text.set_color(BENCHMARK_TEXT)
         _save(fig, output_dir, f"{metric}_curves.png")
 
 
@@ -173,26 +249,70 @@ def plot_confusion_matrix(targets, predictions, class_names, save_path, title=No
     percentages = np.divide(100.0 * counts, totals, out=np.zeros_like(counts, dtype=float), where=totals != 0)
     names = [_class_name(class_names, class_id) for class_id in class_ids]
 
-    side = max(8, 0.65 * len(class_ids))
-    fig, ax = plt.subplots(figsize=(side, side))
-    heatmap = ax.imshow(percentages, cmap="Blues", vmin=0, vmax=100)
-    ticks = range(len(class_ids))
-    ax.set_xticks(ticks, names, rotation=60, ha="right", fontsize=9)
-    ax.set_yticks(ticks, [f"{name} (n={total})" for name, total in zip(names, totals[:, 0])], fontsize=9)
+    n_classes = len(class_ids)
+    side = max(7.2, 0.72 * n_classes + 1.8)
+    fig, ax = plt.subplots(figsize=(side, side * 0.94), facecolor=BENCHMARK_BACKGROUND, layout="constrained")
+    ax.set_facecolor(BENCHMARK_SURFACE)
+
+    heatmap = ax.imshow(percentages, cmap=CONFUSION_CMAP, vmin=0, vmax=100, aspect="equal")
+    ticks = np.arange(n_classes)
+    ax.set_xticks(ticks, names, rotation=45, ha="right", fontsize=9, color=BENCHMARK_TEXT)
+    ax.set_yticks(ticks, [f"{name} (n={total})" for name, total in zip(names, totals[:, 0])],
+                  fontsize=9, color=BENCHMARK_TEXT)
+
+    # Crisp tile separators between cells
+    ax.set_xticks(np.arange(-0.5, n_classes, 1), minor=True)
+    ax.set_yticks(np.arange(-0.5, n_classes, 1), minor=True)
+    ax.grid(which="minor", color=BENCHMARK_BACKGROUND, linestyle="-", linewidth=1.6)
+    ax.tick_params(which="minor", bottom=False, left=False)
+    ax.tick_params(which="major", colors=BENCHMARK_MUTED, length=4)
+    for spine in ax.spines.values():
+        spine.set_color(BENCHMARK_BORDER)
+        spine.set_linewidth(1.2)
+
+    cell_fontsize = 8.5 if n_classes <= 6 else (7.6 if n_classes <= 14 else 6.6)
     for row, column in np.ndindex(counts.shape):
-        # A predicted class may have no actual samples in this test split.
-        label = f"{percentages[row, column]:.0f}%\n({counts[row, column]})" if totals[row, 0] else "—"
-        ax.text(column, row, label, ha="center", va="center", fontsize=7,
-                color="white" if percentages[row, column] > 50 else "black")
-    ax.set(
-        xlabel="Predicted class",
-        ylabel="Actual class",
-        title=title or "Final test confusion matrix\nRow percentages; counts in parentheses",
-    )
-    fig.colorbar(heatmap, ax=ax, label="Percentage of actual class", fraction=0.046, pad=0.04)
+        pct = percentages[row, column]
+        cnt = counts[row, column]
+        if not totals[row, 0]:
+            label, color, weight = "—", BENCHMARK_MUTED, "normal"
+        elif cnt == 0:
+            label, color, weight = "0%\n(0)", "#566075", "normal"
+        else:
+            label = f"{pct:.0f}%\n({cnt})"
+            color = BENCHMARK_BACKGROUND if pct >= 70 else BENCHMARK_TEXT
+            weight = "bold" if row == column or pct >= 25 else "normal"
+        ax.text(column, row, label, ha="center", va="center", fontsize=cell_fontsize, color=color, weight=weight)
+
+    ax.set_xlabel("Predicted class", fontsize=10.5, weight="bold", color=BENCHMARK_TEXT, labelpad=10)
+    ax.set_ylabel("Actual class", fontsize=10.5, weight="bold", color=BENCHMARK_TEXT, labelpad=10)
+
+    raw_title = title or "Final Test Confusion Matrix\nRow percentages; counts in parentheses"
+    lines = raw_title.split("\n", 1)
+    if len(lines) == 2:
+        fig.suptitle(lines[0], fontsize=13, weight="bold", color=BENCHMARK_TEXT)
+        ax.set_title(lines[1], fontsize=9.2, color=BENCHMARK_MUTED, pad=10)
+    else:
+        ax.set_title(lines[0], fontsize=13, weight="bold", color=BENCHMARK_TEXT, pad=12)
+
+    cbar = fig.colorbar(heatmap, ax=ax, fraction=0.044, pad=0.04)
+    cbar.set_label("Percentage of actual class (%)", color=BENCHMARK_TEXT, fontsize=9.5, weight="bold", labelpad=8)
+    cbar.ax.tick_params(colors=BENCHMARK_MUTED, labelsize=8.8)
+    cbar.outline.set_edgecolor(BENCHMARK_BORDER)
+    cbar.outline.set_linewidth(1.0)
+
     save_path = Path(save_path)
     _save(fig, save_path.parent, save_path.name)
     return {"class_ids": class_ids, "class_names": names, "counts": counts.tolist()}
+
+
+def _frame_image_ax(ax, border_color=BENCHMARK_BORDER, linewidth=1.2):
+    ax.set_xticks([])
+    ax.set_yticks([])
+    for spine in ax.spines.values():
+        spine.set_visible(True)
+        spine.set_color(border_color)
+        spine.set_linewidth(linewidth)
 
 
 def plot_dataset_samples(loader, output_dir=DEFAULT_REPORT_DIR, filename="dataset_samples.png", per_label=10,
@@ -212,29 +332,46 @@ def plot_dataset_samples(loader, output_dir=DEFAULT_REPORT_DIR, filename="datase
             break
 
     label_ids = sorted(samples)
-    fig, axes = plt.subplots(len(label_ids), per_label, figsize=(per_label * 1.6, len(label_ids) * 1.9),
-                             squeeze=False, layout="constrained")
-    for row, label_id in enumerate(label_ids):
+    names = [_class_name(class_names, lid) for lid in label_ids]
+    max_name_len = max(len(n) for n in names)
+    label_margin = max(1.4, min(3.2, 0.11 * max_name_len + 0.5))
+
+    fig, axes = plt.subplots(
+        len(label_ids), per_label,
+        figsize=(per_label * 1.45 + label_margin, len(label_ids) * 1.55 + 0.8),
+        squeeze=False,
+        facecolor=BENCHMARK_BACKGROUND,
+        layout="constrained",
+    )
+    for row, (label_id, name) in enumerate(zip(label_ids, names)):
         for column, ax in enumerate(axes[row]):
-            ax.axis("off")
+            ax.set_facecolor(BENCHMARK_BACKGROUND)
             if column < len(samples[label_id]):
                 ax.imshow(_to_image(samples[label_id][column]))
-                ax.set_title(_class_name(class_names, label_id), fontsize=8)
+                _frame_image_ax(ax, BENCHMARK_BORDER, linewidth=1.1)
+            else:
+                ax.axis("off")
+        axes[row][0].set_ylabel(
+            name, rotation=0, ha="right", va="center",
+            fontsize=9.5, weight="bold", color=BENCHMARK_TEXT, labelpad=12,
+        )
+
     if title:
-        fig.suptitle(title, fontsize=12, weight="bold")
+        fig.suptitle(title, fontsize=14, weight="bold", color=BENCHMARK_TEXT)
     return _save(fig, output_dir, filename)
 
 
 def plot_loaders_samples(train_loader, test_loader, output_dir=DEFAULT_REPORT_DIR, per_label=10, seed=42,
                          title_prefix=None):
     """Save sample grids for both train and test loaders of a classification run."""
+    formatted_prefix = _format_classification_title(title_prefix) if title_prefix else None
     train_path = plot_dataset_samples(
         train_loader,
         output_dir=output_dir,
         filename="train_samples.png",
         per_label=per_label,
         seed=seed,
-        title=_prefixed("Train loader samples", title_prefix),
+        title=_prefixed("Train Loader Samples (Augmented)", formatted_prefix),
     )
     test_path = plot_dataset_samples(
         test_loader,
@@ -242,7 +379,7 @@ def plot_loaders_samples(train_loader, test_loader, output_dir=DEFAULT_REPORT_DI
         filename="test_samples.png",
         per_label=per_label,
         seed=seed,
-        title=_prefixed("Test loader samples", title_prefix),
+        title=_prefixed("Test Loader Samples", formatted_prefix),
     )
     return train_path, test_path
 
@@ -277,22 +414,39 @@ def plot_mistakes(model, loader, output_dir=DEFAULT_REPORT_DIR, filename="test_m
 
     columns = min(columns, len(picked))
     rows = -(-len(picked) // columns)
-    fig, axes = plt.subplots(rows, columns, figsize=(columns * 2.6, rows * 3.0), squeeze=False, layout="constrained")
+    fig, axes = plt.subplots(
+        rows, columns,
+        figsize=(columns * 2.55, rows * 2.95 + 0.9),
+        squeeze=False,
+        facecolor=BENCHMARK_BACKGROUND,
+        layout="constrained",
+    )
     for ax in axes.flat:
+        ax.set_facecolor(BENCHMARK_BACKGROUND)
         ax.axis("off")
+
     for ax, (image, label, prediction) in zip(axes.flat, picked):
+        ax.set_axis_on()
         ax.imshow(_to_image(image))
-        ax.set_title(f"Predicted: {_class_name(class_names, prediction)}\nActual: {_class_name(class_names, label)}",
-                     fontsize=9)
-    fig.suptitle(_prefixed(f"{len(picked)} of {seen} misclassified test images", title_prefix))
+        _frame_image_ax(ax, border_color=_mix(ERROR_COLOR, BENCHMARK_BORDER, 0.65), linewidth=1.6)
+        ax.set_title(
+            f"Pred: {_class_name(class_names, prediction)}",
+            fontsize=9.2, weight="bold", color=ERROR_COLOR, pad=6,
+        )
+        ax.set_xlabel(
+            f"Actual: {_class_name(class_names, label)}",
+            fontsize=9.0, weight="bold", color=SUCCESS_COLOR, labelpad=6,
+        )
+
+    subtitle = f"Showing {len(picked)} of {seen} misclassified test images"
+    if title_prefix:
+        fig.suptitle(f"{title_prefix}\n", fontsize=13, weight="bold", color=BENCHMARK_TEXT)
+        fig.text(0.5, 0.955, subtitle, ha="center", va="top", fontsize=9.5, color=BENCHMARK_MUTED)
+    else:
+        fig.suptitle(subtitle, fontsize=13, weight="bold", color=BENCHMARK_TEXT)
+
     _save(fig, output_dir, filename)
     return seen
-
-
-BENCHMARK_COLUMNS = (("name", "Name"), ("model", "Model"), ("version", "Version"),
-                     ("epochs", "Epochs"), ("accuracy", "Accuracy (%)"))
-BENCHMARK_BACKGROUND, BENCHMARK_ROWS, BENCHMARK_TEXT = "#16181d", ("#23262e", "#2b2f38"), "#e6e8ec"
-BENCHMARK_ACCENTS = ("#4c9be8", "#f0913f", "#4cc27e", "#b783e8", "#e8657a")
 
 
 def _mix(color, other, amount):
@@ -300,39 +454,239 @@ def _mix(color, other, amount):
                  for a, b in zip(matplotlib.colors.to_rgb(color), matplotlib.colors.to_rgb(other)))
 
 
-def _active_benchmark_columns(results):
-    active = tuple((key, title) for key, title in BENCHMARK_COLUMNS if any(key in row for row in results))
-    return active or BENCHMARK_COLUMNS
+def _safe_filename(name):
+    return "".join(ch if ch.isalnum() or ch in ("-", "_") else "_" for ch in str(name).strip()) or "benchmark"
 
 
-def _benchmark_table(ax, title, results, accent, columns):
+def _format_classification_title(name):
+    return str(name).replace("_", " ").upper()
+
+
+def _model_label(row):
+    name = str(row.get("name") or row.get("model") or "Model")
+    version = row.get("version")
+    if version and str(version) not in name:
+        return f"{name} ({version})"
+    return name
+
+
+def _pivot_classification_rows(results):
+    """Pivot flat run rows into (model_labels, sorted_epochs, matrix[model][epoch])."""
+    epochs_set = set()
+    models_order = []
+    matrix = {}
+    for row in results:
+        label = _model_label(row)
+        if label not in matrix:
+            models_order.append(label)
+            matrix[label] = {}
+        epoch = row.get("epochs")
+        epochs_set.add(epoch)
+        matrix[label][epoch] = row.get("accuracy")
+
+    epochs = sorted(
+        epochs_set,
+        key=lambda value: (value is None, value if isinstance(value, (int, float)) else str(value)),
+    )
+    return models_order, epochs, matrix
+
+
+def _table_column_widths(models, epochs):
+    model_chars = max(len("Model"), *(len(m) for m in models))
+    model_width = max(2.6, min(6.2, 0.125 * model_chars + 0.7))
+    epoch_headers = [f"{e} Epochs" if e is not None else "Accuracy" for e in epochs]
+    epoch_widths = [max(1.35, 0.115 * max(len(h), 7) + 0.45) for h in epoch_headers]
+    best_width = 1.45
+    return [model_width, *epoch_widths, best_width], ["Model", *epoch_headers, "Best"]
+
+
+def _draw_classification_table(ax, classification, results, accent):
+    models, epochs, matrix = _pivot_classification_rows(results)
+    col_widths, headers = _table_column_widths(models, epochs)
+    total_width = sum(col_widths)
+
+    banner_h = 0.95
+    header_h = 0.65
+    row_h = 0.62
+    legend_h = 0.48
+    total_height = banner_h + header_h + len(models) * row_h + legend_h
+
+    ax.set_xlim(0, total_width)
+    ax.set_ylim(0, total_height)
     ax.axis("off")
-    cells = [[f"{row[key]:.2f}" if key == "accuracy" and isinstance(row.get(key), (int, float))
-              else str(row.get(key, "")) for key, _ in columns]
-             for row in results]
-    best = max(range(len(results)), key=lambda i: results[i]["accuracy"])
-    table = ax.table(cellText=cells, colLabels=[col_title for _, col_title in columns], bbox=[0, 0, 1, 1],
-                     cellLoc="center")
-    table.auto_set_font_size(False)
-    table.set_fontsize(10)
-    table.auto_set_column_width(range(len(columns)))
-    for (row, _), cell in table.get_celld().items():
-        cell.PAD = 0.3
-        cell.set_edgecolor(BENCHMARK_BACKGROUND)
-        cell.set_linewidth(1.5)
-        if row == 0:
-            cell.set_facecolor(accent)
-            cell.set_text_props(color=BENCHMARK_BACKGROUND, weight="bold")
-        elif row - 1 == best:
-            cell.set_facecolor(_mix(accent, BENCHMARK_BACKGROUND, 0.35))
-            cell.set_text_props(color="white", weight="bold")
-        else:
-            cell.set_facecolor(BENCHMARK_ROWS[row % 2])
-            cell.set_text_props(color=BENCHMARK_TEXT)
-    ax.set_title(title, weight="bold", fontsize=12, color=accent, loc="left", pad=8)
+
+    # Find per-model bests and overall table best
+    row_bests = {}
+    overall_best = None
+    for model in models:
+        valid = [acc for acc in matrix[model].values() if isinstance(acc, (int, float))]
+        best_val = max(valid) if valid else None
+        row_bests[model] = best_val
+        if best_val is not None and (overall_best is None or best_val > overall_best):
+            overall_best = best_val
+
+    # Outer table frame (excluding legend)
+    table_bottom = legend_h
+    table_height = banner_h + header_h + len(models) * row_h
+
+    # 1. Spanning classification banner
+    banner_y = total_height - banner_h
+    ax.add_patch(matplotlib.patches.Rectangle(
+        (0, banner_y), total_width, banner_h,
+        facecolor=_mix(accent, BENCHMARK_BACKGROUND, 0.24),
+        edgecolor=BENCHMARK_BORDER, linewidth=1.2,
+    ))
+    # Top accent stripe
+    ax.add_patch(matplotlib.patches.Rectangle(
+        (0, total_height - 0.09), total_width, 0.09,
+        facecolor=accent, edgecolor="none",
+    ))
+    ax.text(
+        total_width / 2, banner_y + banner_h * 0.56,
+        _format_classification_title(classification),
+        ha="center", va="center", fontsize=13, weight="bold", color=BENCHMARK_TEXT,
+    )
+    ax.text(
+        total_width / 2, banner_y + banner_h * 0.20,
+        "Test Accuracy (%) by Epochs",
+        ha="center", va="center", fontsize=8.5, color=BENCHMARK_MUTED,
+    )
+
+    # 2. Column header row
+    header_y = banner_y - header_h
+    x = 0.0
+    for col_idx, (width, title) in enumerate(zip(col_widths, headers)):
+        is_best_col = col_idx == len(col_widths) - 1
+        bg = _mix(accent, BENCHMARK_HEADER, 0.18) if is_best_col else BENCHMARK_HEADER
+        ax.add_patch(matplotlib.patches.Rectangle(
+            (x, header_y), width, header_h,
+            facecolor=bg, edgecolor=BENCHMARK_BORDER, linewidth=1.0,
+        ))
+        ax.text(
+            x + (0.22 if col_idx == 0 else width / 2),
+            header_y + header_h / 2,
+            title,
+            ha="left" if col_idx == 0 else "center",
+            va="center",
+            fontsize=10,
+            weight="bold",
+            color=accent if is_best_col else BENCHMARK_TEXT,
+        )
+        x += width
+
+    # 3. Data rows (one per model)
+    best_cell_bg = _mix(accent, BENCHMARK_BACKGROUND, 0.46)
+    row_best_bg = _mix(accent, BENCHMARK_BACKGROUND, 0.20)
+    for row_idx, model in enumerate(models):
+        y = header_y - (row_idx + 1) * row_h
+        base_bg = BENCHMARK_ROWS[row_idx % 2]
+        row_best = row_bests[model]
+        is_overall_row = overall_best is not None and row_best == overall_best
+
+        x = 0.0
+        # Model name cell
+        model_bg = _mix(accent, base_bg, 0.14) if is_overall_row else base_bg
+        ax.add_patch(matplotlib.patches.Rectangle(
+            (x, y), col_widths[0], row_h,
+            facecolor=model_bg, edgecolor=BENCHMARK_BORDER, linewidth=0.9,
+        ))
+        ax.text(
+            x + 0.22, y + row_h / 2, model,
+            ha="left", va="center", fontsize=9.8,
+            weight="bold" if is_overall_row else "normal",
+            color="white" if is_overall_row else BENCHMARK_TEXT,
+        )
+        x += col_widths[0]
+
+        # Epoch accuracy cells
+        for epoch_idx, epoch in enumerate(epochs):
+            width = col_widths[epoch_idx + 1]
+            acc = matrix[model].get(epoch)
+            is_overall_cell = isinstance(acc, (int, float)) and overall_best is not None and acc == overall_best
+            is_row_best = isinstance(acc, (int, float)) and row_best is not None and acc == row_best
+
+            if is_overall_cell:
+                cell_bg, text_color, weight = best_cell_bg, "white", "bold"
+            elif is_row_best:
+                cell_bg, text_color, weight = row_best_bg, BENCHMARK_TEXT, "bold"
+            else:
+                cell_bg, text_color, weight = base_bg, BENCHMARK_TEXT if acc is not None else BENCHMARK_MUTED, "normal"
+
+            ax.add_patch(matplotlib.patches.Rectangle(
+                (x, y), width, row_h,
+                facecolor=cell_bg,
+                edgecolor=accent if is_overall_cell else BENCHMARK_BORDER,
+                linewidth=1.6 if is_overall_cell else 0.9,
+                zorder=3 if is_overall_cell else 2,
+            ))
+            text = f"{acc:.2f}%" if isinstance(acc, (int, float)) else "—"
+            ax.text(
+                x + width / 2, y + row_h / 2, text,
+                ha="center", va="center", fontsize=9.8, weight=weight, color=text_color, zorder=4,
+            )
+            x += width
+
+        # Best summary cell
+        best_w = col_widths[-1]
+        best_col_bg = best_cell_bg if is_overall_row else _mix(accent, base_bg, 0.12)
+        ax.add_patch(matplotlib.patches.Rectangle(
+            (x, y), best_w, row_h,
+            facecolor=best_col_bg,
+            edgecolor=accent if is_overall_row else BENCHMARK_BORDER,
+            linewidth=1.4 if is_overall_row else 0.9,
+            zorder=3 if is_overall_row else 2,
+        ))
+        best_text = f"{row_best:.2f}%" if isinstance(row_best, (int, float)) else "—"
+        ax.text(
+            x + best_w / 2, y + row_h / 2, best_text,
+            ha="center", va="center", fontsize=9.8,
+            weight="bold",
+            color="white" if is_overall_row else accent,
+            zorder=4,
+        )
+
+    # Crisp outer border around the table
+    ax.add_patch(matplotlib.patches.Rectangle(
+        (0, table_bottom), total_width, table_height,
+        facecolor="none", edgecolor=BENCHMARK_BORDER, linewidth=1.4, zorder=5,
+    ))
+
+    # 4. Subtle legend below the table
+    ly = legend_h * 0.42
+    swatch_w, swatch_h = 0.22, 0.20
+    ax.add_patch(matplotlib.patches.Rectangle(
+        (0.05, ly - swatch_h / 2), swatch_w, swatch_h,
+        facecolor=best_cell_bg, edgecolor=accent, linewidth=1.2,
+    ))
+    ax.text(0.35, ly, "Best in table", ha="left", va="center", fontsize=8, color=BENCHMARK_MUTED)
+    offset = min(total_width * 0.42, 2.2)
+    ax.add_patch(matplotlib.patches.Rectangle(
+        (offset, ly - swatch_h / 2), swatch_w, swatch_h,
+        facecolor=row_best_bg, edgecolor=BENCHMARK_BORDER, linewidth=0.9,
+    ))
+    ax.text(offset + 0.30, ly, "Best for model", ha="left", va="center", fontsize=8, color=BENCHMARK_MUTED)
+
+    return total_width, total_height
 
 
-def plot_benchmark(results, output_dir=DEFAULT_REPORT_DIR, filename="benchmark.png"):
+def plot_classification_table(classification, results, output_dir=DEFAULT_REPORT_DIR, filename=None, accent=None):
+    """Save a standalone pivoted benchmark table PNG for a single classification."""
+    if not results:
+        raise ValueError("No benchmark results to plot")
+    accent = accent or BENCHMARK_ACCENTS[0]
+    models, epochs, _ = _pivot_classification_rows(results)
+    col_widths, _ = _table_column_widths(models, epochs)
+    fig_w = max(6.5, sum(col_widths) * 0.92 + 0.8)
+    fig_h = max(2.6, (0.95 + 0.65 + len(models) * 0.62 + 0.48) * 0.62 + 0.6)
+
+    fig, ax = plt.subplots(figsize=(fig_w, fig_h), facecolor=BENCHMARK_BACKGROUND, layout="constrained")
+    _draw_classification_table(ax, classification, results, accent)
+    out_name = filename or f"{_safe_filename(classification)}_benchmark.png"
+    return _save(fig, output_dir, out_name)
+
+
+def plot_benchmark(results, output_dir=DEFAULT_REPORT_DIR, filename="benchmark.png", save_per_classification=True):
+    """Save a combined benchmark summary table and (optionally) one table PNG per classification."""
     if not results:
         raise ValueError("No benchmark results to plot")
     groups = {}
@@ -340,17 +694,47 @@ def plot_benchmark(results, output_dir=DEFAULT_REPORT_DIR, filename="benchmark.p
         group = row.get("mode", row.get("classification", "Benchmark"))
         groups.setdefault(group, []).append(row)
 
-    columns = _active_benchmark_columns(results)
-    sizes = [len(rows) + 1 for rows in groups.values()]
-    widest = sum(max(len(title), *(len(f"{row.get(key, '')}") for row in results)) for key, title in columns)
-    fig, axes = plt.subplots(len(groups), 1, figsize=(max(10, 0.14 * widest), 0.42 * sum(sizes) + 0.8 * len(groups)),
-                             gridspec_kw={"height_ratios": sizes}, squeeze=False, facecolor=BENCHMARK_BACKGROUND,
-                             layout="constrained")
-    fig.get_layout_engine().set(h_pad=0.25)
+    output_dir = Path(output_dir)
+    group_dims = []
+    for group_rows in groups.values():
+        models, epochs, _ = _pivot_classification_rows(group_rows)
+        col_widths, _ = _table_column_widths(models, epochs)
+        group_dims.append((sum(col_widths), 0.95 + 0.65 + len(models) * 0.62 + 0.48))
+
+    max_w = max(w for w, _ in group_dims)
+    heights = [h for _, h in group_dims]
+    fig_w = max(7.0, max_w * 0.92 + 0.8)
+    fig_h = max(3.2, sum(heights) * 0.62 + 0.55 * len(groups) + 0.9)
+
+    fig, axes = plt.subplots(
+        len(groups), 1,
+        figsize=(fig_w, fig_h),
+        gridspec_kw={"height_ratios": heights},
+        squeeze=False,
+        facecolor=BENCHMARK_BACKGROUND,
+        layout="constrained",
+    )
+    fig.get_layout_engine().set(h_pad=0.30)
     for index, (ax, (mode, rows)) in enumerate(zip(axes[:, 0], groups.items())):
-        _benchmark_table(ax, str(mode), rows, BENCHMARK_ACCENTS[index % len(BENCHMARK_ACCENTS)], columns)
-    fig.suptitle("Benchmark results", weight="bold", fontsize=15, color=BENCHMARK_TEXT)
-    return _save(fig, output_dir, filename)
+        accent = BENCHMARK_ACCENTS[index % len(BENCHMARK_ACCENTS)]
+        _draw_classification_table(ax, mode, rows, accent)
+    fig.suptitle("Benchmark Results", weight="bold", fontsize=15, color=BENCHMARK_TEXT)
+    combined_path = _save(fig, output_dir, filename)
+
+    if save_per_classification:
+        for index, (mode, rows) in enumerate(groups.items()):
+            accent = BENCHMARK_ACCENTS[index % len(BENCHMARK_ACCENTS)]
+            safe_name = _safe_filename(mode)
+            target_dir = output_dir / safe_name if (output_dir / safe_name).is_dir() else output_dir
+            plot_classification_table(
+                mode,
+                rows,
+                output_dir=target_dir,
+                filename=f"{safe_name}_benchmark.png",
+                accent=accent,
+            )
+
+    return combined_path
 
 
 class RunVisualizer:
