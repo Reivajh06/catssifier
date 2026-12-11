@@ -32,21 +32,21 @@ def _output_labels(architecture):
     linear_layers = [layer for layer in architecture.get("layers") if layer.get("type") == "linear"]
     return linear_layers[-1].get("out_features") if linear_layers else None
 
-def save_model(model:Catssifier, parent_directory="../temp/models"):
-    parent = Path(parent_directory) / model.get_name()
+def save_model(model:Catssifier, parent_dir="../temp/models"):
+    parent = Path(parent_dir) / model.get_name()
 
     save_model_architecture(model, model.get_name(), parent)
     save_model_parameters(model, model.get_name(), parent)
     print(f"[INFO]: MODEL {model.get_name()} DETAILS SAVED ON {parent}")
 
-def load_model(directory_name, parent_directory="../temp/models", device="cpu"):
-    model = load_model_architecture(directory_name + ".json", Path(parent_directory) / directory_name, device)
-    model = load_model_parameters(model, directory_name + ".pt", Path(parent_directory) / directory_name, device)
+def load_model(dir_name, parent_dir="../temp/models", device="cpu"):
+    model = load_model_architecture(dir_name + ".json", Path(parent_dir) / dir_name, device)
+    model = load_model_parameters(model, dir_name + ".pt", Path(parent_dir) / dir_name, device)
 
-    print(f"[INFO]: MODEL {model.get_name()} LOADED FROM {Path(parent_directory) / directory_name} directory")
+    print(f"[INFO]: MODEL {model.get_name()} LOADED FROM {Path(parent_dir) / dir_name} dir")
     return model
 
-def save_model_architecture(model:Catssifier, filename=None, parent_directory="../temp/models"):
+def save_model_architecture(model:Catssifier, filename=None, parent_dir="../temp/models"):
     architecture = model.architecture()
     classes = model.get_classes()
 
@@ -55,18 +55,18 @@ def save_model_architecture(model:Catssifier, filename=None, parent_directory=".
 
     json_model = json.dumps(architecture, indent=2)
 
-    if not os.path.exists(Path(parent_directory)):
-        os.makedirs(parent_directory)
+    if not os.path.exists(Path(parent_dir)):
+        os.makedirs(parent_dir)
 
     filename = model.get_name() if not filename else filename
 
-    with open(Path(parent_directory) / f"{filename}.json", mode='w') as fw:
+    with open(Path(parent_dir) / f"{filename}.json", mode='w') as fw:
         fw.write(json_model)
 
-    print(f"[INFO]: MODEL ARCHITECTURE OF {model.get_name()} SAVED TO {Path(parent_directory) / f"{filename}.json"}")
+    print(f"[INFO]: MODEL ARCHITECTURE OF {model.get_name()} SAVED TO {Path(parent_dir) / f"{filename}.json"}")
 
-def load_model_architecture(filename, parent_directory="../temp/models", device="cpu"):
-    model_config: dict = json.load(open(Path(parent_directory) / filename))
+def load_model_architecture(filename, parent_dir="../temp/models", device="cpu"):
+    model_config: dict = json.load(open(Path(parent_dir) / filename))
 
     if model_config.get("base") is not None:
         return _from_transfer_learning(model_config, device)
@@ -115,21 +115,21 @@ def load_model_architecture(filename, parent_directory="../temp/models", device=
 
     return model.classes(model_config.get("classes"))
 
-def save_model_parameters(model:Catssifier, filename=None, parent_directory="../temp/models"):
+def save_model_parameters(model:Catssifier, filename=None, parent_dir="../temp/models"):
     filename = model.get_name() if not filename else filename
 
-    if not os.path.exists(Path(parent_directory)):
-        os.makedirs(Path(parent_directory))
+    if not os.path.exists(Path(parent_dir)):
+        os.makedirs(Path(parent_dir))
 
-    torch.save(model.state_dict(), Path(parent_directory) / f"{filename}.pt")
-    print(f"[INFO]: MODEL PARAMETERS OF {model.get_name()} SAVED TO {Path(parent_directory) / f"{filename}.pt"}")
+    torch.save(model.state_dict(), Path(parent_dir) / f"{filename}.pt")
+    print(f"[INFO]: MODEL PARAMETERS OF {model.get_name()} SAVED TO {Path(parent_dir) / f"{filename}.pt"}")
 
-def load_model_parameters(model:Catssifier, filename, parent_directory="../temp/models", device="cpu"):
+def load_model_parameters(model:Catssifier, filename, parent_dir="../temp/models", device="cpu"):
     model.to(device)
 
     model.load_state_dict(
         torch.load(
-            Path(parent_directory) / filename,
+            Path(parent_dir) / filename,
             map_location=device,
             weights_only=True
         )

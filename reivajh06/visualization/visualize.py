@@ -23,12 +23,29 @@ def _base_dataset(dataset):
     return dataset
 
 
+def _get_class_names(loader, model=None, class_names=None):
+    if class_names is not None:
+        return list(class_names)
+    if loader is not None:
+        names = getattr(_base_dataset(loader.dataset), "classes", None)
+        if names is not None:
+            return list(names)
+    if model is not None and hasattr(model, "get_classes"):
+        names = model.get_classes()
+        if names is not None:
+            return list(names)
+    return None
+
+
 def _with_transform(dataset, transform):
     """Copy the dataset wrappers so validation never changes training transforms."""
     if isinstance(dataset, Subset):
         return Subset(_with_transform(dataset.dataset, transform), dataset.indices)
     if isinstance(dataset, ConcatDataset):
-        return ConcatDataset([_with_transform(part, transform) for part in dataset.datasets])
+        copied = ConcatDataset([_with_transform(part, transform) for part in dataset.datasets])
+        if hasattr(dataset, "classes"):
+            copied.classes = dataset.classes
+        return copied
     dataset = copy(dataset)
     if hasattr(dataset, "transform"):
         dataset.transform = transform
@@ -38,7 +55,7 @@ def _with_transform(dataset, transform):
 def split_validation(train_loader, test_loader, fraction=0.2, seed=42):
     """Reserve training images for validation, using the test image transform.
 
-    Intended for the standard batched DataLoaders returned by prepare_dataset().
+    Intended for the standard batched DataLoaders returned by prepare_*_dataset().
     The test images themselves are never used in this split.
     """
     if not 0 < fraction < 1:
@@ -99,57 +116,6 @@ def evaluate_validation(model, loader, criterion):
     return metrics["loss_sum"] / metrics["total"], 100 * metrics["correct"] / metrics["total"]
 
 
-def plot_curves(history, output_dir):
-    """Save complete epoch histories once training has finished."""
-    output_dir = Path(output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
-    epochs = [row["epoch"] for row in history]
-    for metric, ylabel in (("loss", "Loss per image"), ("accuracy", "Accuracy (%)")):
-        fig, ax = plt.subplots(figsize=(8, 5))
-        ax.plot(epochs, [row[f"train_{metric}"] for row in history], label="Training (augmented)", color=TRAIN_COLOR)
-        ax.plot(epochs, [row[f"val_{metric}"] for row in history], label="Validation", color=VALIDATION_COLOR)
-        ax.set(xlabel="Epoch", ylabel=ylabel, title=f"Training and validation {metric}")
-        if metric == "accuracy":
-            ax.set_ylim(0, 100)
-        ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
-        ax.grid(alpha=0.25)
-        ax.legend()
-        fig.savefig(output_dir / f"{metric}_curves.png", dpi=150, bbox_inches="tight")
-        plt.close(fig)
-
-
-def plot_confusion_matrix(targets, predictions, class_names, save_path):
-    """Label target and prediction IDs using the dataset's class mapping."""
-    class_ids = sorted(set(targets) | set(predictions))
-    positions = {class_id: i for i, class_id in enumerate(class_ids)}
-    counts = np.zeros((len(class_ids), len(class_ids)), dtype=int)
-    for target, prediction in zip(targets, predictions):
-        counts[positions[target], positions[prediction]] += 1
-    totals = counts.sum(axis=1, keepdims=True)
-    percentages = np.divide(100.0 * counts, totals, out=np.zeros_like(counts, dtype=float), where=totals != 0)
-    names = [str(class_names[class_id]) if class_names is not None else str(class_id) for class_id in class_ids]
-
-    side = max(8, 0.65 * len(class_ids))
-    fig, ax = plt.subplots(figsize=(side, side))
-    heatmap = ax.imshow(percentages, cmap="Blues", vmin=0, vmax=100)
-    ticks = range(len(class_ids))
-    ax.set_xticks(ticks, names, rotation=60, ha="right", fontsize=9)
-    ax.set_yticks(ticks, [f"{name} (n={total})" for name, total in zip(names, totals[:, 0])], fontsize=9)
-    for row, column in np.ndindex(counts.shape):
-        # A predicted class may have no actual samples in this test split.
-        label = f"{percentages[row, column]:.0f}%\n({counts[row, column]})" if totals[row, 0] else "—"
-        ax.text(column, row, label, ha="center", va="center", fontsize=7,
-                color="white" if percentages[row, column] > 50 else "black")
-    ax.set(xlabel="Predicted breed", ylabel="Actual breed",
-           title="Final test confusion matrix\nRow percentages; counts in parentheses")
-    fig.colorbar(heatmap, ax=ax, label="Percentage of actual breed", fraction=0.046, pad=0.04)
-    save_path = Path(save_path)
-    save_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(save_path, dpi=150, bbox_inches="tight")
-    plt.close(fig)
-    return {"class_ids": class_ids, "class_names": names, "counts": counts.tolist()}
-
-
 def _to_image(tensor):
     return (tensor.detach().cpu().permute(1, 2, 0).numpy() * 0.5 + 0.5).clip(0, 1)
 
@@ -164,13 +130,80 @@ def _save(fig, output_dir, filename):
     fig.savefig(save_path, dpi=150, bbox_inches="tight")
     plt.close(fig)
     print(f"[PLOT]: Saved {save_path.resolve()}")
+    return save_path
 
 
-def plot_dataset_samples(loader, output_dir=DEFAULT_REPORT_DIR, filename="dataset_samples.png", per_label=10, seed=None):
+def _prefixed(title, prefix):
+    return f"{prefix} - {title}" if prefix else title
+
+
+def plot_curves(history, output_dir, title_prefix=None):
+    """Save epoch loss and accuracy curves. Validation series are plotted when present."""
+    if not history:
+        raise ValueError("Training history is empty")
+    epochs = [row["epoch"] for row in history]
+    for metric, ylabel in (("loss", "Loss per image"), ("accuracy", "Accuracy (%)")):
+        has_val = all(f"val_{metric}" in row and row[f"val_{metric}"] is not None for row in history)
+        fig, ax = plt.subplots(figsize=(8, 5))
+        ax.plot(epochs, [row[f"train_{metric}"] for row in history], label="Training (augmented)", color=TRAIN_COLOR)
+        if has_val:
+            ax.plot(epochs, [row[f"val_{metric}"] for row in history], label="Validation", color=VALIDATION_COLOR)
+            base_title = f"Training and validation {metric}"
+        else:
+            base_title = f"Training {metric}"
+        ax.set(xlabel="Epoch", ylabel=ylabel, title=_prefixed(base_title, title_prefix))
+        if metric == "accuracy":
+            ax.set_ylim(0, 100)
+        ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
+        ax.grid(alpha=0.25)
+        ax.legend()
+        _save(fig, output_dir, f"{metric}_curves.png")
+
+
+def plot_confusion_matrix(targets, predictions, class_names, save_path, title=None):
+    """Label target and prediction IDs using the dataset's class mapping."""
+    if not targets:
+        raise ValueError("No targets provided for confusion matrix")
+    class_ids = sorted(set(targets) | set(predictions))
+    positions = {class_id: i for i, class_id in enumerate(class_ids)}
+    counts = np.zeros((len(class_ids), len(class_ids)), dtype=int)
+    for target, prediction in zip(targets, predictions):
+        counts[positions[target], positions[prediction]] += 1
+    totals = counts.sum(axis=1, keepdims=True)
+    percentages = np.divide(100.0 * counts, totals, out=np.zeros_like(counts, dtype=float), where=totals != 0)
+    names = [_class_name(class_names, class_id) for class_id in class_ids]
+
+    side = max(8, 0.65 * len(class_ids))
+    fig, ax = plt.subplots(figsize=(side, side))
+    heatmap = ax.imshow(percentages, cmap="Blues", vmin=0, vmax=100)
+    ticks = range(len(class_ids))
+    ax.set_xticks(ticks, names, rotation=60, ha="right", fontsize=9)
+    ax.set_yticks(ticks, [f"{name} (n={total})" for name, total in zip(names, totals[:, 0])], fontsize=9)
+    for row, column in np.ndindex(counts.shape):
+        # A predicted class may have no actual samples in this test split.
+        label = f"{percentages[row, column]:.0f}%\n({counts[row, column]})" if totals[row, 0] else "—"
+        ax.text(column, row, label, ha="center", va="center", fontsize=7,
+                color="white" if percentages[row, column] > 50 else "black")
+    ax.set(
+        xlabel="Predicted class",
+        ylabel="Actual class",
+        title=title or "Final test confusion matrix\nRow percentages; counts in parentheses",
+    )
+    fig.colorbar(heatmap, ax=ax, label="Percentage of actual class", fraction=0.046, pad=0.04)
+    save_path = Path(save_path)
+    _save(fig, save_path.parent, save_path.name)
+    return {"class_ids": class_ids, "class_names": names, "counts": counts.tolist()}
+
+
+def plot_dataset_samples(loader, output_dir=DEFAULT_REPORT_DIR, filename="dataset_samples.png", per_label=10,
+                         seed=None, title=None):
     dataset = loader.dataset
-    class_names = getattr(_base_dataset(dataset), "classes", None)
+    if len(dataset) == 0:
+        raise ValueError("The loader contains no samples")
+    class_names = _get_class_names(loader)
     samples = {}
-    for index in torch.randperm(len(dataset), generator=torch.Generator().manual_seed(seed) if seed is not None else None).tolist():
+    generator = torch.Generator().manual_seed(seed) if seed is not None else None
+    for index in torch.randperm(len(dataset), generator=generator).tolist():
         images, labels = loader.collate_fn([dataset[index]])
         bucket = samples.setdefault(int(labels[0]), [])
         if len(bucket) < per_label:
@@ -187,12 +220,36 @@ def plot_dataset_samples(loader, output_dir=DEFAULT_REPORT_DIR, filename="datase
             if column < len(samples[label_id]):
                 ax.imshow(_to_image(samples[label_id][column]))
                 ax.set_title(_class_name(class_names, label_id), fontsize=8)
-    _save(fig, output_dir, filename)
+    if title:
+        fig.suptitle(title, fontsize=12, weight="bold")
+    return _save(fig, output_dir, filename)
+
+
+def plot_loaders_samples(train_loader, test_loader, output_dir=DEFAULT_REPORT_DIR, per_label=10, seed=42,
+                         title_prefix=None):
+    """Save sample grids for both train and test loaders of a classification run."""
+    train_path = plot_dataset_samples(
+        train_loader,
+        output_dir=output_dir,
+        filename="train_samples.png",
+        per_label=per_label,
+        seed=seed,
+        title=_prefixed("Train loader samples", title_prefix),
+    )
+    test_path = plot_dataset_samples(
+        test_loader,
+        output_dir=output_dir,
+        filename="test_samples.png",
+        per_label=per_label,
+        seed=seed,
+        title=_prefixed("Test loader samples", title_prefix),
+    )
+    return train_path, test_path
 
 
 def plot_mistakes(model, loader, output_dir=DEFAULT_REPORT_DIR, filename="test_mistakes.png", count=10, columns=5,
-                  seed=None):
-    class_names = getattr(_base_dataset(loader.dataset), "classes", None)
+                  seed=None, class_names=None, title_prefix=None):
+    class_names = _get_class_names(loader, model=model, class_names=class_names)
     rng = random.Random(seed)
     picked, seen = [], 0
     device = next(model.parameters()).device
@@ -227,7 +284,7 @@ def plot_mistakes(model, loader, output_dir=DEFAULT_REPORT_DIR, filename="test_m
         ax.imshow(_to_image(image))
         ax.set_title(f"Predicted: {_class_name(class_names, prediction)}\nActual: {_class_name(class_names, label)}",
                      fontsize=9)
-    fig.suptitle(f"{len(picked)} of {seen} misclassified test images")
+    fig.suptitle(_prefixed(f"{len(picked)} of {seen} misclassified test images", title_prefix))
     _save(fig, output_dir, filename)
     return seen
 
@@ -243,16 +300,22 @@ def _mix(color, other, amount):
                  for a, b in zip(matplotlib.colors.to_rgb(color), matplotlib.colors.to_rgb(other)))
 
 
-def _benchmark_table(ax, title, results, accent):
+def _active_benchmark_columns(results):
+    active = tuple((key, title) for key, title in BENCHMARK_COLUMNS if any(key in row for row in results))
+    return active or BENCHMARK_COLUMNS
+
+
+def _benchmark_table(ax, title, results, accent, columns):
     ax.axis("off")
-    cells = [[f"{row[key]:.2f}" if key == "accuracy" else str(row.get(key, "")) for key, _ in BENCHMARK_COLUMNS]
+    cells = [[f"{row[key]:.2f}" if key == "accuracy" and isinstance(row.get(key), (int, float))
+              else str(row.get(key, "")) for key, _ in columns]
              for row in results]
     best = max(range(len(results)), key=lambda i: results[i]["accuracy"])
-    table = ax.table(cellText=cells, colLabels=[title for _, title in BENCHMARK_COLUMNS], bbox=[0, 0, 1, 1],
+    table = ax.table(cellText=cells, colLabels=[col_title for _, col_title in columns], bbox=[0, 0, 1, 1],
                      cellLoc="center")
     table.auto_set_font_size(False)
     table.set_fontsize(10)
-    table.auto_set_column_width(range(len(BENCHMARK_COLUMNS)))
+    table.auto_set_column_width(range(len(columns)))
     for (row, _), cell in table.get_celld().items():
         cell.PAD = 0.3
         cell.set_edgecolor(BENCHMARK_BACKGROUND)
@@ -274,64 +337,164 @@ def plot_benchmark(results, output_dir=DEFAULT_REPORT_DIR, filename="benchmark.p
         raise ValueError("No benchmark results to plot")
     groups = {}
     for row in results:
-        groups.setdefault(row["mode"], []).append(row)
+        group = row.get("mode", row.get("classification", "Benchmark"))
+        groups.setdefault(group, []).append(row)
 
+    columns = _active_benchmark_columns(results)
     sizes = [len(rows) + 1 for rows in groups.values()]
-    widest = sum(max(len(title), *(len(f"{row.get(key, '')}") for row in results)) for key, title in BENCHMARK_COLUMNS)
+    widest = sum(max(len(title), *(len(f"{row.get(key, '')}") for row in results)) for key, title in columns)
     fig, axes = plt.subplots(len(groups), 1, figsize=(max(10, 0.14 * widest), 0.42 * sum(sizes) + 0.8 * len(groups)),
                              gridspec_kw={"height_ratios": sizes}, squeeze=False, facecolor=BENCHMARK_BACKGROUND,
                              layout="constrained")
     fig.get_layout_engine().set(h_pad=0.25)
     for index, (ax, (mode, rows)) in enumerate(zip(axes[:, 0], groups.items())):
-        _benchmark_table(ax, str(mode), rows, BENCHMARK_ACCENTS[index % len(BENCHMARK_ACCENTS)])
+        _benchmark_table(ax, str(mode), rows, BENCHMARK_ACCENTS[index % len(BENCHMARK_ACCENTS)], columns)
     fig.suptitle("Benchmark results", weight="bold", fontsize=15, color=BENCHMARK_TEXT)
-    _save(fig, output_dir, filename)
+    return _save(fig, output_dir, filename)
+
+
+class RunVisualizer:
+    """Collects metrics from train/test hooks and saves all plots for a model run.
+
+    Can be used in two ways:
+    1. All-in-one via `run(...)` (or `train_and_plot(...)`), which calls
+       `model_evaluation.train` and `model_evaluation.test` internally.
+    2. Hooked into your own `train(..., on_epoch_end=...)` and
+       `test(..., on_batch_end=...)` calls, followed by `save_report(...)`.
+    """
+
+    def __init__(self, output_dir=DEFAULT_REPORT_DIR, class_names=None, validation_loader=None,
+                 criterion=None, seed=42, title_prefix=None):
+        self.output_dir = Path(output_dir)
+        self.class_names = list(class_names) if class_names is not None else None
+        self.validation_loader = validation_loader
+        self.criterion = criterion or torch.nn.CrossEntropyLoss()
+        self.seed = seed
+        self.title_prefix = title_prefix
+        self.history = []
+        self.test_metrics = _new_metrics()
+
+    def make_epoch_callback(self, model, on_epoch_end=None):
+        def record_epoch(metrics):
+            entry = dict(metrics)
+            if self.validation_loader is not None:
+                val_loss, val_accuracy = evaluate_validation(model, self.validation_loader, self.criterion)
+                entry["val_loss"] = val_loss
+                entry["val_accuracy"] = val_accuracy
+                print(f"[TRAIN] VALIDATION: Loss: {val_loss}, Accuracy: {val_accuracy}%")
+            self.history.append(entry)
+            if on_epoch_end is not None:
+                on_epoch_end(entry)
+
+        return record_epoch
+
+    def on_test_batch(self, outputs, labels):
+        _collect_batch(self.test_metrics, outputs, labels, self.criterion, collect_predictions=True)
+
+    def save_report(self, model, test_loader, test_accuracy=None):
+        self.output_dir.mkdir(parents=True, exist_ok=True)
+        class_names = _get_class_names(test_loader, model=model, class_names=self.class_names)
+
+        if self.history:
+            plot_curves(self.history, self.output_dir, title_prefix=self.title_prefix)
+
+        confusion = None
+        if self.test_metrics["targets"]:
+            cm_title = _prefixed("Final test confusion matrix", self.title_prefix)
+            confusion = plot_confusion_matrix(
+                self.test_metrics["targets"],
+                self.test_metrics["predictions"],
+                class_names,
+                self.output_dir / "confusion_matrix.png",
+                title=f"{cm_title}\nRow percentages; counts in parentheses",
+            )
+
+        mistakes_count = plot_mistakes(
+            model,
+            test_loader,
+            self.output_dir,
+            seed=self.seed,
+            class_names=class_names,
+            title_prefix=self.title_prefix,
+        )
+
+        total = self.test_metrics["total"]
+        if test_accuracy is None and total > 0:
+            test_accuracy = 100 * self.test_metrics["correct"] / total
+        test_loss = self.test_metrics["loss_sum"] / total if total > 0 else None
+
+        report = {
+            "history": self.history,
+            "test": {
+                "loss": test_loss,
+                "accuracy": test_accuracy,
+                "sample_count": total,
+                "mistakes_count": mistakes_count,
+                "confusion_matrix": confusion,
+            },
+        }
+        (self.output_dir / "metrics.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+        print(f"[PLOT]: Saved curves, confusion matrix, mistakes and metrics to {self.output_dir.resolve()}")
+        return report
+
+    def run(self, model, train_loader, test_loader, epochs=10, validation_fraction=0.2,
+            train_fn=model_evaluation.train, test_fn=model_evaluation.test, on_epoch_end=None, **train_kwargs):
+        active_train_loader = train_loader
+        if self.validation_loader is None and validation_fraction:
+            active_train_loader, self.validation_loader = split_validation(
+                train_loader, test_loader, validation_fraction, self.seed
+            )
+
+        if "criterion_type" in train_kwargs:
+            self.criterion = train_kwargs["criterion_type"]()
+
+        self.history = []
+        self.test_metrics = _new_metrics()
+
+        train_fn(
+            model,
+            active_train_loader,
+            epochs=epochs,
+            on_epoch_end=self.make_epoch_callback(model, on_epoch_end=on_epoch_end),
+            **train_kwargs,
+        )
+        test_accuracy = test_fn(model, test_loader, on_batch_end=self.on_test_batch)
+        return self.save_report(model, test_loader, test_accuracy=test_accuracy)
 
 
 def train_and_plot(model, train_loader, test_loader, epochs=10, output_dir=DEFAULT_REPORT_DIR,
-                   validation_loader=None, validation_fraction=0.2, seed=42, class_names=None, **train_kwargs):
-    """Train once, validate each epoch, then test once and save a static report.
+                   validation_loader=None, validation_fraction=0.2, seed=42, class_names=None,
+                   train_fn=model_evaluation.train, test_fn=model_evaluation.test, on_epoch_end=None,
+                   title_prefix=None, **train_kwargs):
+    """Train and test a model using model_evaluation methods and save all visualizations.
 
-    Returns the history and final test metrics also written to metrics.json.
-    When no validation loader is supplied, reserve 20% of the training dataset.
+    Set `validation_fraction=0` (or `None`) with `validation_loader=None` to skip
+    the validation split and plot training-only curves.
+    Returns the report dict (including `report["test"]["accuracy"]`) also written to metrics.json.
     """
-    if validation_loader is None:
-        train_loader, validation_loader = split_validation(train_loader, test_loader, validation_fraction, seed)
-    output_dir = Path(output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
     criterion = train_kwargs.get("criterion_type", torch.nn.CrossEntropyLoss)()
-    history = []
-
-    def record_epoch(metrics):
-        val_loss, val_accuracy = evaluate_validation(model, validation_loader, criterion)
-        history.append({**metrics, "val_loss": val_loss, "val_accuracy": val_accuracy})
-        print(f'[VALIDATION]: Loss: {val_loss}, Accuracy: {val_accuracy}%')
-
-    model_evaluation.train(model, train_loader, epochs=epochs, on_epoch_end=record_epoch, **train_kwargs)
-    test_metrics = _new_metrics()
-
-    def record_test_batch(outputs, labels):
-        _collect_batch(test_metrics, outputs, labels, criterion, collect_predictions=True)
-
-    test_accuracy = model_evaluation.test(model, test_loader, on_batch_end=record_test_batch)
-    if class_names is None:
-        class_names = getattr(_base_dataset(test_loader.dataset), "classes", None)
-    plot_curves(history, output_dir)
-    confusion = plot_confusion_matrix(
-        test_metrics["targets"], test_metrics["predictions"], class_names, output_dir / "confusion_matrix.png"
+    visualizer = RunVisualizer(
+        output_dir=output_dir,
+        class_names=class_names,
+        validation_loader=validation_loader,
+        criterion=criterion,
+        seed=seed,
+        title_prefix=title_prefix,
     )
-    plot_mistakes(model, test_loader, output_dir, seed=seed)
-    report = {
-        "history": history,
-        "test": {"loss": test_metrics["loss_sum"] / test_metrics["total"], "accuracy": test_accuracy,
-                 "sample_count": test_metrics["total"], "confusion_matrix": confusion},
-    }
-    (output_dir / "metrics.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
-    print(f"[PLOT]: Saved curves, confusion matrix and metrics to {output_dir.resolve()}")
-    return report
+    return visualizer.run(
+        model,
+        train_loader,
+        test_loader,
+        epochs=epochs,
+        validation_fraction=validation_fraction,
+        train_fn=train_fn,
+        test_fn=test_fn,
+        on_epoch_end=on_epoch_end,
+        **train_kwargs,
+    )
 
 
-def visualize(model, input_shape=(3, 128, 128), max_height=16):
+def visualize(model, input_shape=(3, 224, 224), max_height=16):
     x = torch.zeros(1, *input_shape, device=next(model.parameters()).device)
     largest = max(input_shape[1:])
     slabs = []  # (name, shape, color, height)

@@ -9,7 +9,7 @@ def train(model, train_loader, criterion_type=nn.CrossEntropyLoss, optimizer_typ
     if epochs < 1:
         raise ValueError("epochs must be at least 1")
 
-    print("==== Beginning Training ====")
+    print(f"[TRAIN] TRAINING MODEL {model.get_name()}")
     criterion = criterion_type()
     optimizer = optimizer_type(model.parameters(), lr=learning_rate)
 
@@ -39,16 +39,18 @@ def train(model, train_loader, criterion_type=nn.CrossEntropyLoss, optimizer_typ
 
         epoch_loss = running_loss / total
         LAST_TRAIN_ACCURACY = 100 * correct / total
-        print(f'Epoch {epoch + 1}, Loss: {epoch_loss}, Accuracy: {LAST_TRAIN_ACCURACY}%')
+        print(f'[TRAIN] Epoch {epoch + 1}, Loss: {epoch_loss}, Accuracy: {LAST_TRAIN_ACCURACY}%')
 
         if on_epoch_end is not None:
             on_epoch_end({"epoch": epoch + 1, "train_loss": epoch_loss, "train_accuracy": LAST_TRAIN_ACCURACY})
 
-    print("==== Finished Training ==== ")
+    print("[TRAIN] FINISHED")
 
 def test(model, test_loader, on_batch_end=None):
     correct = 0
     total = 0
+
+    print(f"[TEST] TESTING MODEL {model.get_name()}")
 
     device = next(model.parameters()).device
     model.eval()
@@ -68,13 +70,13 @@ def test(model, test_loader, on_batch_end=None):
         raise ValueError("The test loader contains no samples")
 
     accuracy = 100 * correct / total
-    print(f'Accuracy: {accuracy}%')
+    print(f'[TEST] Accuracy: {accuracy}%')
 
     if LAST_TRAIN_ACCURACY >= 90 and accuracy <= 30:
-        print(f"WARNING, THE MODEL SEEMS TO SUFFER OVERFITTING (LAST TRAINING EPOCH ACCURACY {LAST_TRAIN_ACCURACY}, TEST ACCURACY {accuracy})")
+        print(f"[TEST] WARNING, THE MODEL SEEMS TO SUFFER OVERFITTING (LAST TRAINING EPOCH ACCURACY {LAST_TRAIN_ACCURACY}, TEST ACCURACY {accuracy})")
 
     elif LAST_TRAIN_ACCURACY <= 30 and accuracy <= 30:
-        print(f"WARNING, THE MODEL SEEMS TO SUFFER UNDERFITTING (LAST TRAINING EPOCH ACCURACY {LAST_TRAIN_ACCURACY}, TEST ACCURACY {accuracy})")
+        print(f"[TEST] WARNING, THE MODEL SEEMS TO SUFFER UNDERFITTING (LAST TRAINING EPOCH ACCURACY {LAST_TRAIN_ACCURACY}, TEST ACCURACY {accuracy})")
 
     return accuracy
 

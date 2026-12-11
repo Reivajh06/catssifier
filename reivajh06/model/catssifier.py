@@ -11,11 +11,11 @@ from reivajh06.model.layer_types import *
 class Catssifier(nn.Module):
 
     @classmethod
-    def from_resnet(cls, resnet_type:Literal["resnet18", "resnet34"], out_labels, name="Resnet Catssifier", freeze=True, device:Union[str | torch.device]=torch.device("cpu")):
+    def from_resnet(cls, resnet_type:Literal["resnet18", "resnet34"], out_labels, name=None, freeze=True, device:Union[str | torch.device]=torch.device("cpu")):
         if resnet_type != "resnet18" and resnet_type != "resnet34":
             raise NameError(f"Resnet model {resnet_type} is not supported. Supported models are resnet18 and resnet34")
 
-        catssifier = cls(name)
+        catssifier = cls(f"{resnet_type} catssifier" if not name else name)
         resnet = models.resnet18(weights=ResNet18_Weights.DEFAULT) \
             if resnet_type == "resnet18"\
             else models.resnet34(weights=ResNet34_Weights.DEFAULT)

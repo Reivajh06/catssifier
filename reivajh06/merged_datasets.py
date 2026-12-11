@@ -69,7 +69,7 @@ def _is_image(path):
         return False
 
 
-def _download_cats(destination, breeds):
+def _download_cats(destination, breeds, messages=False):
     marker = destination / ".complete"
     if marker.exists():
         return
@@ -97,13 +97,14 @@ def _download_cats(destination, breeds):
         else:
             partial.unlink()
 
-    print(f"[DATASET]: Downloading {len(files)} cat images from github.com/{CAT_REPOSITORY} into {destination}")
+    if messages:
+        print(f"[DATASET]: Downloading {len(files)} cat images from github.com/{CAT_REPOSITORY} into {destination}")
     with ThreadPoolExecutor(16) as pool:
         list(pool.map(fetch, files))
     marker.touch()
 
 
-def _download_dogs(destination, folders):
+def _download_dogs(destination, folders, messages=False):
     marker = destination / ".complete"
     if marker.exists():
         return
@@ -111,7 +112,8 @@ def _download_dogs(destination, folders):
     destination.mkdir(parents=True, exist_ok=True)
     archive = destination / "images.tar"
     if not archive.exists():
-        print(f"[DATASET]: Downloading Stanford Dogs (about 800 MB) into {destination}")
+        if messages:
+            print(f"[DATASET]: Downloading Stanford Dogs (about 800 MB) into {destination}")
         download_url(DOG_ARCHIVE, str(destination), "images.tar.part")
         (destination / "images.tar.part").replace(archive)
 
@@ -123,16 +125,16 @@ def _download_dogs(destination, folders):
     marker.touch()
 
 
-def _external_samples(species, classes, root):
+def _external_samples(species, classes, root, messages=False):
     indices = {name: index for index, name in enumerate(classes)}
     if species == "cat":
         folder = root / "merged" / "cats"
-        _download_cats(folder, set(indices))
+        _download_cats(folder, set(indices), messages=messages)
         sources = {name: folder / name for name in indices}
     else:
         folder = root / "merged" / "stanford-dogs"
         mapping = {name: DOG_FOLDERS[name] for name in indices if name in DOG_FOLDERS}
-        _download_dogs(folder, set(mapping.values()))
+        _download_dogs(folder, set(mapping.values()), messages=messages)
         sources = {name: folder / "Images" / subfolder for name, subfolder in mapping.items()}
 
     return [(path, indices[name])
@@ -140,21 +142,22 @@ def _external_samples(species, classes, root):
             for path in sorted(directory.iterdir()) if path.suffix.lower() in IMAGE_SUFFIXES]
 
 
-def prepare_merged_breed_dataset(species: Literal["cat", "dog"] = "cat", training_size=64, test_size=64, root="../datasets"):
-    oxford_train_loader, test_loader = prepare_breed_dataset(species, training_size, test_size)
+def prepare_merged_breed_dataset(species: Literal["cat", "dog"] = "cat", training_size=64, test_size=64, root="../datasets", messages=False):
+    oxford_train_loader, test_loader = prepare_breed_dataset(species, training_size, test_size, messages=messages)
     oxford_train = oxford_train_loader.dataset
     classes = oxford_train.dataset.classes
 
-    samples = _external_samples(species, classes, Path(root))
+    samples = _external_samples(species, classes, Path(root), messages=messages)
     external = ExternalBreedImages(samples, SPECIES_ID[species], _train_transform)
     merged = ConcatDataset([oxford_train, external])
     merged.classes = classes
 
-    counts = Counter(label for _, label in samples)
-    oxford_only = [name for index, name in enumerate(classes) if counts[index] == 0]
-    print(f"[DATASET]: Merged {len(oxford_train)} Oxford and {len(external)} external {species} training images")
-    print(f"[DATASET]: Breeds without external images: {', '.join(oxford_only) or 'none'}")
-    print(f"[DATASET]: Test set unchanged: {len(test_loader.dataset)} Oxford images")
+    if messages:
+        counts = Counter(label for _, label in samples)
+        oxford_only = [name for index, name in enumerate(classes) if counts[index] == 0]
+        print(f"[DATASET]: Merged {len(oxford_train)} Oxford and {len(external)} external {species} training images")
+        print(f"[DATASET]: Breeds without external images: {', '.join(oxford_only) or 'none'}")
+        print(f"[DATASET]: Test set unchanged: {len(test_loader.dataset)} Oxford images")
 
     train_loader = DataLoader(merged, batch_size=training_size, shuffle=True, collate_fn=keep_breed)
     return train_loader, test_loader

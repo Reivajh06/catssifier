@@ -28,7 +28,7 @@ _train_transform = transforms.Compose([
 _test_transform = transforms.Compose(
     [transforms.Resize((224, 224)), transforms.ToTensor(), transforms.Normalize((0.5,), (0.5,))])
 
-def prepare_species_dataset(training_size=64, test_size=64):
+def prepare_species_dataset(training_size=64, test_size=64, messages=False):
     train_data = OxfordIIITPet(
         root="../datasets",
         split="trainval",
@@ -45,26 +45,27 @@ def prepare_species_dataset(training_size=64, test_size=64):
         transform=_test_transform
     )
 
-    print("[DATASET]: Downloaded dataset and normalized images")
     train_data.classes = ["cat", "dog"]
     test_data.classes = ["cat", "dog"]
 
     train_loaded = DataLoader(train_data, batch_size=training_size, shuffle=True)
     test_loaded = DataLoader(test_data, batch_size=test_size, shuffle=False)
 
-    print("[DATASET]: Prepared training and test_data batches")
-    print(f"[DATASET]: Train batch size {training_size}")
-    print(f"[DATASET]: Test batch size {test_size}")
+    if messages:
+        print("[DATASET]: Prepared training and test_data batches")
+        print(f"[DATASET]: Train batch size {training_size}")
+        print(f"[DATASET]: Test batch size {test_size}")
 
-    for images, labels in train_loaded:
-        print(f"[DATASET]: Training shape {images.shape}")
-        break
+        for images, labels in train_loaded:
+            print(f"[DATASET]: Training shape {images.shape}")
+            break
 
-    print("==========================")
+        print("[DATASET] FINISHED DATASET PREPARATION")
+
     return train_loaded, test_loaded
 
-def prepare_breed_dataset(species:Literal["cat", "dog"]= "cat", training_size=64, test_size=64, view=False):
-    print("==== Preparing dataset ====")
+def prepare_breed_dataset(species:Literal["cat", "dog"]= "cat", training_size=64, test_size=64, messages=False, view=False):
+    if messages: print("[DATASET] PREPARING DATASET")
 
     train_data = OxfordIIITPet(
         root="../datasets",
@@ -97,20 +98,22 @@ def prepare_breed_dataset(species:Literal["cat", "dog"]= "cat", training_size=64
 
     train = Subset(train_data, train_data_indices)
     test = Subset(test_data, test_cat_indices)
-    print(f"[DATASET]: Filtered {"dog" if species == "cat" else "cat"} images")
+
+    if messages: print(f"[DATASET]: Filtered {"dog" if species == "cat" else "cat"} images")
 
     train_loaded = DataLoader(train, batch_size=training_size, shuffle=True, collate_fn=keep_breed)
     test_loaded = DataLoader(test, batch_size=test_size, shuffle=False, collate_fn=keep_breed)
 
-    print("[DATASET]: Prepared training and test_data batches")
-    print(f"[DATASET]: Train batch size {training_size}")
-    print(f"[DATASET]: Test batch size {test_size}")
+    if messages:
+        print("[DATASET]: Prepared training and test_data batches")
+        print(f"[DATASET]: Train batch size {training_size}")
+        print(f"[DATASET]: Test batch size {test_size}")
 
-    for images, labels in train_loaded:
-        print(f"[DATASET]: Training shape {images.shape}")
-        break
+        for images, labels in train_loaded:
+            print(f"[DATASET]: Training shape {images.shape}")
+            break
 
-    print("==========================")
+        print("[DATASET] FINISHED DATASET PREPARATION")
 
     if view:
         inputs, classes = next(iter(train_loaded))
