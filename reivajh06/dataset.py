@@ -8,7 +8,7 @@ from torchvision.transforms import transforms
 
 _train_transform = transforms.Compose([
     transforms.RandomResizedCrop(
-        (128, 128),
+        (224, 224),
         scale=(0.75, 1.0),
         ratio=(0.85, 1.15)
     ),
@@ -26,7 +26,7 @@ _train_transform = transforms.Compose([
 ])
 
 _test_transform = transforms.Compose(
-    [transforms.Resize((128, 128)), transforms.ToTensor(), transforms.Normalize((0.5,), (0.5,))])
+    [transforms.Resize((224, 224)), transforms.ToTensor(), transforms.Normalize((0.5,), (0.5,))])
 
 def prepare_species_dataset(training_size=64, test_size=64):
     train_data = OxfordIIITPet(

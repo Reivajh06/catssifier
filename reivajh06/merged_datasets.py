@@ -140,7 +140,7 @@ def _external_samples(species, classes, root):
             for path in sorted(directory.iterdir()) if path.suffix.lower() in IMAGE_SUFFIXES]
 
 
-def prepare_merged_dataset(species: Literal["cat", "dog"] = "cat", training_size=64, test_size=64, root="../datasets"):
+def prepare_merged_breed_dataset(species: Literal["cat", "dog"] = "cat", training_size=64, test_size=64, root="../datasets"):
     oxford_train_loader, test_loader = prepare_breed_dataset(species, training_size, test_size)
     oxford_train = oxford_train_loader.dataset
     classes = oxford_train.dataset.classes

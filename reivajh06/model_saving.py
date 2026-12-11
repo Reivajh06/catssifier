@@ -55,8 +55,8 @@ def save_model_architecture(model:Catssifier, filename=None, parent_directory=".
 
     json_model = json.dumps(architecture, indent=2)
 
-    if not os.path.exists(Path(parent_directory) / filename):
-        os.makedirs(Path(parent_directory) / filename)
+    if not os.path.exists(Path(parent_directory)):
+        os.makedirs(parent_directory)
 
     filename = model.get_name() if not filename else filename
 
@@ -118,8 +118,8 @@ def load_model_architecture(filename, parent_directory="../temp/models", device=
 def save_model_parameters(model:Catssifier, filename=None, parent_directory="../temp/models"):
     filename = model.get_name() if not filename else filename
 
-    if not os.path.exists(Path(parent_directory) / filename):
-        os.makedirs(Path(parent_directory) / filename)
+    if not os.path.exists(Path(parent_directory)):
+        os.makedirs(Path(parent_directory))
 
     torch.save(model.state_dict(), Path(parent_directory) / f"{filename}.pt")
     print(f"[INFO]: MODEL PARAMETERS OF {model.get_name()} SAVED TO {Path(parent_directory) / f"{filename}.pt"}")
