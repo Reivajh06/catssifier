@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import List
 from copy import deepcopy
 
+from torch.utils.data import Subset
 
 from model_saving import save_model_architecture, save_model_parameters
 from dataset import prepare_breed_dataset, prepare_species_dataset
@@ -30,14 +31,25 @@ def _classification_loaders(classification) -> tuple:
     if classification == "merged_dogs":
         return prepare_merged_breed_dataset(species="dog")
 
+def _get_loader_classes(train_loader):
+    dataset = train_loader.dataset
+
+    while isinstance(dataset, Subset):
+        dataset = dataset.dataset
+
+    return dataset.classes
+
 def benchmark(
         models:List[Catssifier],
         epochs_run:List[int],
         classifications:List[str],
         benchmark_parent="../benchmarks",
-        name=f"{datetime.now(timezone.utc):%Y-%m-%d_%H-%M-%S}"
+        name=None
 ):
     print("[BENCHMARK] PREPARING BENCHMARK")
+
+    if name is None:
+        name = f"{datetime.now(timezone.utc):%Y-%m-%d_%H-%M-%S}"
 
     best = None
     best_accuracy = 0
@@ -53,14 +65,17 @@ def benchmark(
         train_loader, test_loader = _classification_loaders(classification)
         plot_loaders_samples(train_loader, test_loader, output_dir=dir_classification, title_prefix=classification)
 
-        for model in models:
-            print(f"[BENCHMARK] MODEL: {model.get_name()}")
+        class_names = _get_loader_classes(train_loader)
 
-            model_dir = Path(dir_classification) / model.get_name()
-            save_model_architecture(model, parent_dir=model_dir)
+        for model in models:
+            base_model = deepcopy(model).classes(class_names)
+            print(f"[BENCHMARK] MODEL: {base_model.get_name()}")
+
+            model_dir = Path(dir_classification) / base_model.get_name()
+            save_model_architecture(base_model, parent_dir=model_dir)
 
             for epochs in epochs_run:
-                run_model = deepcopy(model)
+                run_model = deepcopy(base_model)
                 print(f"[BENCHMARK] EPOCHS RUN: {epochs}")
 
                 run_dir = dir_classification / run_model.get_name() / f"epochs_{epochs}"
@@ -91,7 +106,7 @@ def benchmark(
                     if best is not None:
                         print(f"[BENCHMARK] MODEL {run_model.get_name()} HAS SURPASSED ")
 
-                save_model_parameters(model, f"{model.get_name()} [EPOCH={epochs}]", run_dir)
+                save_model_parameters(run_model, f"{run_model.get_name()} [EPOCH={epochs}]", run_dir)
 
     plot_benchmark(results, output_dir=benchmark_dir)
 

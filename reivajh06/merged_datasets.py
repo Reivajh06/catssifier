@@ -1,3 +1,4 @@
+import hashlib
 import json
 import tarfile
 import urllib.parse
@@ -11,7 +12,7 @@ from PIL import Image
 from torch.utils.data import ConcatDataset, DataLoader, Dataset
 from torchvision.datasets.utils import download_url
 
-from reivajh06.dataset import _train_transform, keep_breed, prepare_breed_dataset
+from reivajh06.dataset import TRAIN_TRANSFORM, keep_breed, prepare_breed_dataset
 
 CAT_REPOSITORY = "Aml-Hassan-Abd-El-hamid/datasets"
 CAT_FOLDER = "cat dataset"
@@ -142,22 +143,47 @@ def _external_samples(species, classes, root, messages=False):
             for path in sorted(directory.iterdir()) if path.suffix.lower() in IMAGE_SUFFIXES]
 
 
+def _file_md5(path):
+    return hashlib.md5(Path(path).read_bytes()).hexdigest()
+
+
+def _dedupe_samples(samples, oxford_subsets):
+    """Drop external samples that duplicate Oxford train/test images or each other."""
+    seen = {
+        _file_md5(subset.dataset._images[index])
+        for subset in oxford_subsets
+        for index in subset.indices
+    }
+    unique = []
+    for path, label in samples:
+        digest = _file_md5(path)
+        if digest in seen:
+            continue
+        seen.add(digest)
+        unique.append((path, label))
+    return unique
+
+
 def prepare_merged_breed_dataset(species: Literal["cat", "dog"] = "cat", training_size=64, test_size=64, root="../datasets", messages=False):
     oxford_train_loader, test_loader = prepare_breed_dataset(species, training_size, test_size, messages=messages)
     oxford_train = oxford_train_loader.dataset
+    oxford_test = test_loader.dataset
     classes = oxford_train.dataset.classes
 
-    samples = _external_samples(species, classes, Path(root), messages=messages)
-    external = ExternalBreedImages(samples, SPECIES_ID[species], _train_transform)
+    raw_samples = _external_samples(species, classes, Path(root), messages=messages)
+    samples = _dedupe_samples(raw_samples, (oxford_train, oxford_test))
+    dropped = len(raw_samples) - len(samples)
+    external = ExternalBreedImages(samples, SPECIES_ID[species], TRAIN_TRANSFORM)
     merged = ConcatDataset([oxford_train, external])
     merged.classes = classes
 
     if messages:
         counts = Counter(label for _, label in samples)
         oxford_only = [name for index, name in enumerate(classes) if counts[index] == 0]
-        print(f"[DATASET]: Merged {len(oxford_train)} Oxford and {len(external)} external {species} training images")
+        print(f"[DATASET]: Dropped {dropped} duplicate external {species} images (including any Oxford test/train overlap)")
+        print(f"[DATASET]: Merged {len(oxford_train)} Oxford and {len(external)} unique external {species} training images")
         print(f"[DATASET]: Breeds without external images: {', '.join(oxford_only) or 'none'}")
-        print(f"[DATASET]: Test set unchanged: {len(test_loader.dataset)} Oxford images")
+        print(f"[DATASET]: Test set unchanged: {len(oxford_test)} Oxford images")
 
     train_loader = DataLoader(merged, batch_size=training_size, shuffle=True, collate_fn=keep_breed)
     return train_loader, test_loader

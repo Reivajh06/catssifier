@@ -6,7 +6,7 @@ from torch.utils.data import Subset, DataLoader, default_collate
 from torchvision.datasets import OxfordIIITPet
 from torchvision.transforms import transforms
 
-_train_transform = transforms.Compose([
+TRAIN_TRANSFORM = transforms.Compose([
     transforms.RandomResizedCrop(
         (224, 224),
         scale=(0.75, 1.0),
@@ -25,7 +25,7 @@ _train_transform = transforms.Compose([
     transforms.RandomErasing(p=0.15,scale=(0.02, 0.10))
 ])
 
-_test_transform = transforms.Compose(
+TEST_TRANSFORM = transforms.Compose(
     [transforms.Resize((224, 224)), transforms.ToTensor(), transforms.Normalize((0.5,), (0.5,))])
 
 def prepare_species_dataset(training_size=64, test_size=64, messages=False):
@@ -34,7 +34,7 @@ def prepare_species_dataset(training_size=64, test_size=64, messages=False):
         split="trainval",
         target_types="binary-category",
         download=True,
-        transform=_train_transform
+        transform=TRAIN_TRANSFORM
     )
 
     test_data = OxfordIIITPet(
@@ -42,7 +42,7 @@ def prepare_species_dataset(training_size=64, test_size=64, messages=False):
         split="test",
         target_types="binary-category",
         download=False,
-        transform=_test_transform
+        transform=TEST_TRANSFORM
     )
 
     train_data.classes = ["cat", "dog"]
@@ -72,7 +72,7 @@ def prepare_breed_dataset(species:Literal["cat", "dog"]= "cat", training_size=64
         split="trainval",
         target_types=("category", "binary-category"),
         download=True,
-        transform=_train_transform
+        transform=TRAIN_TRANSFORM
     )
 
     test_data = OxfordIIITPet(
@@ -80,7 +80,7 @@ def prepare_breed_dataset(species:Literal["cat", "dog"]= "cat", training_size=64
         split="test",
         target_types=("category", "binary-category"),
         download=False,
-        transform=_test_transform
+        transform=TEST_TRANSFORM
     )
 
     train_data_indices = [i for i in range(len(train_data)) if train_data[i][1][1] == (0 if species == "cat" else 1)]

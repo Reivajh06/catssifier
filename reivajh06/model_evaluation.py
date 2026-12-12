@@ -3,6 +3,19 @@ from torch import nn, optim
 
 LAST_TRAIN_ACCURACY = 0
 
+def classify(model, images, device):
+    model.eval()
+
+    if images.ndim == 3:
+        images = images.unsqueeze(0)
+
+    with torch.no_grad():
+        images = images.to(device)
+        outputs = model(images)
+        index = outputs.argmax(dim=1).item()
+
+    return model.get_classes()[index] if model.get_classes() is not None else index
+
 def train(model, train_loader, criterion_type=nn.CrossEntropyLoss, optimizer_type=optim.Adam, learning_rate=0.001, epochs=10, on_epoch_end=None):
     global LAST_TRAIN_ACCURACY
 
