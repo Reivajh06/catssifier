@@ -1,0 +1,21 @@
+{
+  "name": "resnet18_fine_tuned",
+  "layers": [
+    {
+      "type": "flatten"
+    },
+    {
+      "type": "linear",
+      "in_features": 512,
+      "out_features": 2
+    }
+  ],
+  "classes": [
+    "cat",
+    "dog"
+  ],
+  "base": "resnet18",
+  "freeze": false,
+  "device": "cuda",
+  "out_labels": 2
+}

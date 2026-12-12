@@ -107,11 +107,11 @@ class Catssifier(nn.Module):
     def conv_hyperparameters(self, hyperparameters:ConvHyperparameters):
         self.conv(
             hyperparameters.type,
-            hyperparameters.in_channels,
             hyperparameters.out_channels,
             hyperparameters.kernel_size,
             hyperparameters.stride,
-            hyperparameters.padding
+            hyperparameters.padding,
+            hyperparameters.in_channels
         )
 
         return self
@@ -126,7 +126,10 @@ class Catssifier(nn.Module):
 
         return self
 
-    def conv(self, conv_type:ConvType, in_channels, out_channels, kernel_size, stride, padding):
+    def conv(self, conv_type:ConvType, out_channels, kernel_size, stride, padding, in_channels=None):
+        if not in_channels:
+            in_channels = self._out_channel
+
         self._net.append(
             conv_type.value(
                 in_channels,

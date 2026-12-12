@@ -1,0 +1,1312 @@
+[BENCHMARK] PREPARING BENCHMARK
+[BENCHMARK] CLASSIFICATION: CATS
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\train_samples.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\test_samples.png
+[BENCHMARK] MODEL: scratch_conv_maxpool
+[INFO]: MODEL ARCHITECTURE OF scratch_conv_maxpool SAVED TO ..\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool\scratch_conv_maxpool.json
+[BENCHMARK] EPOCHS RUN: 10
+[TRAIN] TRAINING MODEL scratch_conv_maxpool
+[TRAIN] Epoch 1, Loss: 2.49047281664378, Accuracy: 7.360672975814932%
+[TRAIN] VALIDATION: Loss: 2.4876870153322503, Accuracy: 9.282700421940929%
+[TRAIN] Epoch 2, Loss: 2.485029762601, Accuracy: 8.201892744479496%
+[TRAIN] VALIDATION: Loss: 2.4856753148107087, Accuracy: 13.924050632911392%
+[TRAIN] Epoch 3, Loss: 2.46975265266266, Accuracy: 12.618296529968454%
+[TRAIN] VALIDATION: Loss: 2.4380664282207247, Accuracy: 14.345991561181435%
+[TRAIN] Epoch 4, Loss: 2.3536544252269276, Accuracy: 17.034700315457414%
+[TRAIN] VALIDATION: Loss: 2.3635270545251257, Accuracy: 17.29957805907173%
+[TRAIN] Epoch 5, Loss: 2.226872199968083, Accuracy: 20.189274447949526%
+[TRAIN] VALIDATION: Loss: 2.253424419129448, Accuracy: 18.565400843881857%
+[TRAIN] Epoch 6, Loss: 2.111907220538608, Accuracy: 26.182965299684543%
+[TRAIN] VALIDATION: Loss: 2.3112963724739943, Accuracy: 23.628691983122362%
+[TRAIN] Epoch 7, Loss: 2.045183710996786, Accuracy: 28.391167192429023%
+[TRAIN] VALIDATION: Loss: 2.299904458130462, Accuracy: 18.9873417721519%
+[TRAIN] Epoch 8, Loss: 2.016857980804363, Accuracy: 29.652996845425868%
+[TRAIN] VALIDATION: Loss: 2.146823334794507, Accuracy: 24.47257383966245%
+[TRAIN] Epoch 9, Loss: 1.9664022716939387, Accuracy: 31.019978969505782%
+[TRAIN] VALIDATION: Loss: 2.119232700846869, Accuracy: 27.0042194092827%
+[TRAIN] Epoch 10, Loss: 1.9167371663636088, Accuracy: 33.333333333333336%
+[TRAIN] VALIDATION: Loss: 2.1279904087887536, Accuracy: 26.160337552742615%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL scratch_conv_maxpool
+[TEST] Accuracy: 26.035502958579883%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool\epochs_10\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool\epochs_10\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool\epochs_10\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool\epochs_10\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool\epochs_10
+[BENCHMARK] MODEL scratch_conv_maxpool ACCURACY 26.035502958579883
+[INFO]: MODEL PARAMETERS OF scratch_conv_maxpool SAVED TO ..\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool\epochs_10\scratch_conv_maxpool [EPOCH=10].pt
+[BENCHMARK] EPOCHS RUN: 20
+[TRAIN] TRAINING MODEL scratch_conv_maxpool
+[TRAIN] Epoch 1, Loss: 2.4860468397130475, Accuracy: 8.517350157728707%
+[TRAIN] VALIDATION: Loss: 2.484103700782679, Accuracy: 7.594936708860759%
+[TRAIN] Epoch 2, Loss: 2.4028482783103966, Accuracy: 15.457413249211356%
+[TRAIN] VALIDATION: Loss: 2.296394045342876, Accuracy: 18.9873417721519%
+[TRAIN] Epoch 3, Loss: 2.2510594592109463, Accuracy: 19.978969505783386%
+[TRAIN] VALIDATION: Loss: 2.3010965731576527, Accuracy: 20.253164556962027%
+[TRAIN] Epoch 4, Loss: 2.1832403639012203, Accuracy: 23.44900105152471%
+[TRAIN] VALIDATION: Loss: 2.144553249898339, Accuracy: 24.89451476793249%
+[TRAIN] Epoch 5, Loss: 2.0948539341787185, Accuracy: 27.86540483701367%
+[TRAIN] VALIDATION: Loss: 2.161100740674176, Accuracy: 26.160337552742615%
+[TRAIN] Epoch 6, Loss: 2.0518165236391854, Accuracy: 27.97055730809674%
+[TRAIN] VALIDATION: Loss: 2.1289546157740338, Accuracy: 27.426160337552744%
+[TRAIN] Epoch 7, Loss: 1.982125056153467, Accuracy: 29.232386961093585%
+[TRAIN] VALIDATION: Loss: 2.1898687670502484, Accuracy: 25.31645569620253%
+[TRAIN] Epoch 8, Loss: 1.9571934828121453, Accuracy: 32.07150368033649%
+[TRAIN] VALIDATION: Loss: 2.1827792839661933, Accuracy: 23.206751054852322%
+[TRAIN] Epoch 9, Loss: 1.883957923148082, Accuracy: 33.4384858044164%
+[TRAIN] VALIDATION: Loss: 2.130602277280912, Accuracy: 29.11392405063291%
+[TRAIN] Epoch 10, Loss: 1.86681525551809, Accuracy: 35.01577287066246%
+[TRAIN] VALIDATION: Loss: 2.113687609821432, Accuracy: 27.848101265822784%
+[TRAIN] Epoch 11, Loss: 1.7890718562369843, Accuracy: 37.11882229232387%
+[TRAIN] VALIDATION: Loss: 2.1537973478373598, Accuracy: 29.11392405063291%
+[TRAIN] Epoch 12, Loss: 1.7992157265465594, Accuracy: 36.69821240799159%
+[TRAIN] VALIDATION: Loss: 2.0043898564350755, Accuracy: 28.270042194092827%
+[TRAIN] Epoch 13, Loss: 1.7164815691868716, Accuracy: 40.37854889589905%
+[TRAIN] VALIDATION: Loss: 2.096929785571521, Accuracy: 28.270042194092827%
+[TRAIN] Epoch 14, Loss: 1.686802169878024, Accuracy: 39.53732912723449%
+[TRAIN] VALIDATION: Loss: 2.0152912572466373, Accuracy: 32.06751054852321%
+[TRAIN] Epoch 15, Loss: 1.6480865646486653, Accuracy: 42.6919032597266%
+[TRAIN] VALIDATION: Loss: 1.9323182971165653, Accuracy: 27.0042194092827%
+[TRAIN] Epoch 16, Loss: 1.6104302578042609, Accuracy: 44.05888538380652%
+[TRAIN] VALIDATION: Loss: 2.0977645544060173, Accuracy: 33.333333333333336%
+[TRAIN] Epoch 17, Loss: 1.5297883386742304, Accuracy: 45.5310199789695%
+[TRAIN] VALIDATION: Loss: 2.066855533213555, Accuracy: 27.426160337552744%
+[TRAIN] Epoch 18, Loss: 1.4985058676181156, Accuracy: 47.52891692954785%
+[TRAIN] VALIDATION: Loss: 1.95682051614367, Accuracy: 33.333333333333336%
+[TRAIN] Epoch 19, Loss: 1.3817580152385243, Accuracy: 51.41955835962145%
+[TRAIN] VALIDATION: Loss: 2.0966854145758265, Accuracy: 33.755274261603375%
+[TRAIN] Epoch 20, Loss: 1.3518186585760268, Accuracy: 53.41745531019979%
+[TRAIN] VALIDATION: Loss: 2.070992626721346, Accuracy: 30.80168776371308%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL scratch_conv_maxpool
+[TEST] Accuracy: 28.571428571428573%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool\epochs_20\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool\epochs_20\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool\epochs_20\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool\epochs_20\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool\epochs_20
+[BENCHMARK] MODEL scratch_conv_maxpool ACCURACY 28.571428571428573
+[INFO]: MODEL PARAMETERS OF scratch_conv_maxpool SAVED TO ..\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool\epochs_20\scratch_conv_maxpool [EPOCH=20].pt
+[BENCHMARK] MODEL: scratch_multi_conv_maxpool
+[INFO]: MODEL ARCHITECTURE OF scratch_multi_conv_maxpool SAVED TO ..\benchmarks\fsi_benchmark\cats\scratch_multi_conv_maxpool\scratch_multi_conv_maxpool.json
+[BENCHMARK] EPOCHS RUN: 10
+[TRAIN] TRAINING MODEL scratch_multi_conv_maxpool
+[TRAIN] Epoch 1, Loss: 2.4888335394934527, Accuracy: 6.519453207150368%
+[TRAIN] VALIDATION: Loss: 2.487346377553819, Accuracy: 8.438818565400844%
+[TRAIN] Epoch 2, Loss: 2.4853296347597045, Accuracy: 8.412197686645635%
+[TRAIN] VALIDATION: Loss: 2.487232889304181, Accuracy: 8.438818565400844%
+[TRAIN] Epoch 3, Loss: 2.485177356236615, Accuracy: 8.412197686645635%
+[TRAIN] VALIDATION: Loss: 2.4872407852848872, Accuracy: 8.438818565400844%
+[TRAIN] Epoch 4, Loss: 2.4850989844646114, Accuracy: 8.412197686645635%
+[TRAIN] VALIDATION: Loss: 2.487213403363771, Accuracy: 8.438818565400844%
+[TRAIN] Epoch 5, Loss: 2.484999092595434, Accuracy: 8.412197686645635%
+[TRAIN] VALIDATION: Loss: 2.487295936431563, Accuracy: 8.438818565400844%
+[TRAIN] Epoch 6, Loss: 2.4849403120115103, Accuracy: 8.096740273396424%
+[TRAIN] VALIDATION: Loss: 2.4873240466862288, Accuracy: 7.172995780590718%
+[TRAIN] Epoch 7, Loss: 2.484793019470231, Accuracy: 8.727655099894848%
+[TRAIN] VALIDATION: Loss: 2.4873199301932933, Accuracy: 7.172995780590718%
+[TRAIN] Epoch 8, Loss: 2.484764072546573, Accuracy: 8.727655099894848%
+[TRAIN] VALIDATION: Loss: 2.487437784420287, Accuracy: 7.172995780590718%
+[TRAIN] Epoch 9, Loss: 2.4846881351009653, Accuracy: 8.727655099894848%
+[TRAIN] VALIDATION: Loss: 2.4873675746756767, Accuracy: 7.172995780590718%
+[TRAIN] Epoch 10, Loss: 2.484689812805625, Accuracy: 8.727655099894848%
+[TRAIN] VALIDATION: Loss: 2.4875187501625673, Accuracy: 7.172995780590718%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL scratch_multi_conv_maxpool
+[TEST] Accuracy: 8.4530853761623%
+[TEST] WARNING, THE MODEL SEEMS TO SUFFER UNDERFITTING (LAST TRAINING EPOCH ACCURACY 8.727655099894848, TEST ACCURACY 8.4530853761623)
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_multi_conv_maxpool\epochs_10\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_multi_conv_maxpool\epochs_10\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_multi_conv_maxpool\epochs_10\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_multi_conv_maxpool\epochs_10\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_multi_conv_maxpool\epochs_10
+[BENCHMARK] MODEL scratch_multi_conv_maxpool ACCURACY 8.4530853761623
+[INFO]: MODEL PARAMETERS OF scratch_multi_conv_maxpool SAVED TO ..\benchmarks\fsi_benchmark\cats\scratch_multi_conv_maxpool\epochs_10\scratch_multi_conv_maxpool [EPOCH=10].pt
+[BENCHMARK] EPOCHS RUN: 20
+[TRAIN] TRAINING MODEL scratch_multi_conv_maxpool
+[TRAIN] Epoch 1, Loss: 2.4877614037346265, Accuracy: 8.517350157728707%
+[TRAIN] VALIDATION: Loss: 2.4870357402769323, Accuracy: 7.172995780590718%
+[TRAIN] Epoch 2, Loss: 2.485448486296035, Accuracy: 7.781282860147213%
+[TRAIN] VALIDATION: Loss: 2.4871227489745062, Accuracy: 8.438818565400844%
+[TRAIN] Epoch 3, Loss: 2.485220119404116, Accuracy: 8.412197686645635%
+[TRAIN] VALIDATION: Loss: 2.4871388195939206, Accuracy: 8.438818565400844%
+[TRAIN] Epoch 4, Loss: 2.485101838467876, Accuracy: 8.412197686645635%
+[TRAIN] VALIDATION: Loss: 2.4870934013575945, Accuracy: 8.438818565400844%
+[TRAIN] Epoch 5, Loss: 2.4850300436390937, Accuracy: 8.412197686645635%
+[TRAIN] VALIDATION: Loss: 2.48711985777199, Accuracy: 8.438818565400844%
+[TRAIN] Epoch 6, Loss: 2.485005411314538, Accuracy: 8.096740273396424%
+[TRAIN] VALIDATION: Loss: 2.487208329172577, Accuracy: 7.172995780590718%
+[TRAIN] Epoch 7, Loss: 2.4848912183418634, Accuracy: 7.465825446898002%
+[TRAIN] VALIDATION: Loss: 2.487252028179571, Accuracy: 8.016877637130802%
+[TRAIN] Epoch 8, Loss: 2.484719999205051, Accuracy: 8.201892744479496%
+[TRAIN] VALIDATION: Loss: 2.4872619995084997, Accuracy: 7.172995780590718%
+[TRAIN] Epoch 9, Loss: 2.484671441037071, Accuracy: 8.727655099894848%
+[TRAIN] VALIDATION: Loss: 2.4872544898262507, Accuracy: 7.172995780590718%
+[TRAIN] Epoch 10, Loss: 2.4846131829182556, Accuracy: 8.727655099894848%
+[TRAIN] VALIDATION: Loss: 2.4873765923302886, Accuracy: 7.172995780590718%
+[TRAIN] Epoch 11, Loss: 2.4845843021801968, Accuracy: 8.727655099894848%
+[TRAIN] VALIDATION: Loss: 2.4874606987595054, Accuracy: 7.172995780590718%
+[TRAIN] Epoch 12, Loss: 2.4845778144872526, Accuracy: 8.727655099894848%
+[TRAIN] VALIDATION: Loss: 2.4874521207205857, Accuracy: 7.172995780590718%
+[TRAIN] Epoch 13, Loss: 2.484517484307916, Accuracy: 8.727655099894848%
+[TRAIN] VALIDATION: Loss: 2.4875676531328934, Accuracy: 7.172995780590718%
+[TRAIN] Epoch 14, Loss: 2.4844905891378346, Accuracy: 8.727655099894848%
+[TRAIN] VALIDATION: Loss: 2.487668456910532, Accuracy: 7.172995780590718%
+[TRAIN] Epoch 15, Loss: 2.484521814199903, Accuracy: 8.727655099894848%
+[TRAIN] VALIDATION: Loss: 2.487743841444893, Accuracy: 7.172995780590718%
+[TRAIN] Epoch 16, Loss: 2.4845051517245897, Accuracy: 8.727655099894848%
+[TRAIN] VALIDATION: Loss: 2.48786312417139, Accuracy: 7.172995780590718%
+[TRAIN] Epoch 17, Loss: 2.4845482154850203, Accuracy: 8.727655099894848%
+[TRAIN] VALIDATION: Loss: 2.487890207314793, Accuracy: 7.172995780590718%
+[TRAIN] Epoch 18, Loss: 2.4844269501799414, Accuracy: 8.727655099894848%
+[TRAIN] VALIDATION: Loss: 2.4878648806221877, Accuracy: 7.172995780590718%
+[TRAIN] Epoch 19, Loss: 2.484400511790776, Accuracy: 8.727655099894848%
+[TRAIN] VALIDATION: Loss: 2.4877891912742003, Accuracy: 7.172995780590718%
+[TRAIN] Epoch 20, Loss: 2.484442609341739, Accuracy: 8.727655099894848%
+[TRAIN] VALIDATION: Loss: 2.487895198009185, Accuracy: 7.172995780590718%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL scratch_multi_conv_maxpool
+[TEST] Accuracy: 8.4530853761623%
+[TEST] WARNING, THE MODEL SEEMS TO SUFFER UNDERFITTING (LAST TRAINING EPOCH ACCURACY 8.727655099894848, TEST ACCURACY 8.4530853761623)
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_multi_conv_maxpool\epochs_20\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_multi_conv_maxpool\epochs_20\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_multi_conv_maxpool\epochs_20\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_multi_conv_maxpool\epochs_20\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_multi_conv_maxpool\epochs_20
+[BENCHMARK] MODEL scratch_multi_conv_maxpool ACCURACY 8.4530853761623
+[INFO]: MODEL PARAMETERS OF scratch_multi_conv_maxpool SAVED TO ..\benchmarks\fsi_benchmark\cats\scratch_multi_conv_maxpool\epochs_20\scratch_multi_conv_maxpool [EPOCH=20].pt
+[BENCHMARK] MODEL: scratch_conv_maxpool_dropout
+[INFO]: MODEL ARCHITECTURE OF scratch_conv_maxpool_dropout SAVED TO ..\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool_dropout\scratch_conv_maxpool_dropout.json
+[BENCHMARK] EPOCHS RUN: 10
+[TRAIN] TRAINING MODEL scratch_conv_maxpool_dropout
+[TRAIN] Epoch 1, Loss: 2.489291793791152, Accuracy: 8.307045215562566%
+[TRAIN] VALIDATION: Loss: 2.483898676900421, Accuracy: 9.282700421940929%
+[TRAIN] Epoch 2, Loss: 2.446490372518385, Accuracy: 11.77707676130389%
+[TRAIN] VALIDATION: Loss: 2.4097047334984887, Accuracy: 13.924050632911392%
+[TRAIN] Epoch 3, Loss: 2.308800384699985, Accuracy: 20.39957939011567%
+[TRAIN] VALIDATION: Loss: 2.335599093497554, Accuracy: 14.345991561181435%
+[TRAIN] Epoch 4, Loss: 2.244728267631571, Accuracy: 21.03049421661409%
+[TRAIN] VALIDATION: Loss: 2.1987633584420894, Accuracy: 19.831223628691983%
+[TRAIN] Epoch 5, Loss: 2.165071782504221, Accuracy: 21.661409043112513%
+[TRAIN] VALIDATION: Loss: 2.2696545888602984, Accuracy: 18.565400843881857%
+[TRAIN] Epoch 6, Loss: 2.138909445701463, Accuracy: 23.55415352260778%
+[TRAIN] VALIDATION: Loss: 2.1493161589787477, Accuracy: 22.78481012658228%
+[TRAIN] Epoch 7, Loss: 2.0722401570822537, Accuracy: 26.813880126182966%
+[TRAIN] VALIDATION: Loss: 2.0917039802808803, Accuracy: 24.050632911392405%
+[TRAIN] Epoch 8, Loss: 2.004083045273549, Accuracy: 31.545741324921135%
+[TRAIN] VALIDATION: Loss: 2.072380838514883, Accuracy: 24.050632911392405%
+[TRAIN] Epoch 9, Loss: 1.9512731096345919, Accuracy: 31.019978969505782%
+[TRAIN] VALIDATION: Loss: 2.053315910105967, Accuracy: 26.160337552742615%
+[TRAIN] Epoch 10, Loss: 1.8990021089148696, Accuracy: 34.27970557308097%
+[TRAIN] VALIDATION: Loss: 2.069177573240256, Accuracy: 28.270042194092827%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL scratch_conv_maxpool_dropout
+[TEST] Accuracy: 27.218934911242602%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool_dropout\epochs_10\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool_dropout\epochs_10\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool_dropout\epochs_10\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool_dropout\epochs_10\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool_dropout\epochs_10
+[BENCHMARK] MODEL scratch_conv_maxpool_dropout ACCURACY 27.218934911242602
+[INFO]: MODEL PARAMETERS OF scratch_conv_maxpool_dropout SAVED TO ..\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool_dropout\epochs_10\scratch_conv_maxpool_dropout [EPOCH=10].pt
+[BENCHMARK] EPOCHS RUN: 20
+[TRAIN] TRAINING MODEL scratch_conv_maxpool_dropout
+[TRAIN] Epoch 1, Loss: 2.4831518367261918, Accuracy: 9.35856992639327%
+[TRAIN] VALIDATION: Loss: 2.4315044034885456, Accuracy: 12.236286919831224%
+[TRAIN] Epoch 2, Loss: 2.346107601743391, Accuracy: 16.08832807570978%
+[TRAIN] VALIDATION: Loss: 2.2850686326811585, Accuracy: 21.09704641350211%
+[TRAIN] Epoch 3, Loss: 2.204497899918902, Accuracy: 22.71293375394322%
+[TRAIN] VALIDATION: Loss: 2.1768785931390044, Accuracy: 21.518987341772153%
+[TRAIN] Epoch 4, Loss: 2.159418319928784, Accuracy: 22.187171398527866%
+[TRAIN] VALIDATION: Loss: 2.1356948055798495, Accuracy: 19.40928270042194%
+[TRAIN] Epoch 5, Loss: 2.090164141449392, Accuracy: 29.127234490010515%
+[TRAIN] VALIDATION: Loss: 2.1989609581508716, Accuracy: 21.518987341772153%
+[TRAIN] Epoch 6, Loss: 2.0568389142976073, Accuracy: 28.496319663512093%
+[TRAIN] VALIDATION: Loss: 2.122779280827518, Accuracy: 27.426160337552744%
+[TRAIN] Epoch 7, Loss: 2.001570317020677, Accuracy: 30.809674027339643%
+[TRAIN] VALIDATION: Loss: 2.1818286185526143, Accuracy: 22.362869198312236%
+[TRAIN] Epoch 8, Loss: 1.9381336544089012, Accuracy: 30.07360672975815%
+[TRAIN] VALIDATION: Loss: 2.0708231704647533, Accuracy: 25.738396624472575%
+[TRAIN] Epoch 9, Loss: 1.9006215233657389, Accuracy: 32.07150368033649%
+[TRAIN] VALIDATION: Loss: 2.0704685474749858, Accuracy: 24.47257383966245%
+[TRAIN] Epoch 10, Loss: 1.8620875682740556, Accuracy: 33.543638275499475%
+[TRAIN] VALIDATION: Loss: 2.0246440680218147, Accuracy: 26.582278481012658%
+[TRAIN] Epoch 11, Loss: 1.7958183332447248, Accuracy: 37.64458464773922%
+[TRAIN] VALIDATION: Loss: 2.0164053741889663, Accuracy: 29.535864978902953%
+[TRAIN] Epoch 12, Loss: 1.7566781735946704, Accuracy: 40.37854889589905%
+[TRAIN] VALIDATION: Loss: 2.007743657389774, Accuracy: 29.11392405063291%
+[TRAIN] Epoch 13, Loss: 1.6573572956049103, Accuracy: 40.483701366982125%
+[TRAIN] VALIDATION: Loss: 1.9513338105085027, Accuracy: 31.645569620253166%
+[TRAIN] Epoch 14, Loss: 1.6958268393226728, Accuracy: 39.53732912723449%
+[TRAIN] VALIDATION: Loss: 1.9200892860879375, Accuracy: 33.755274261603375%
+[TRAIN] Epoch 15, Loss: 1.6037758581269803, Accuracy: 43.11251314405889%
+[TRAIN] VALIDATION: Loss: 1.9042046879917258, Accuracy: 33.333333333333336%
+[TRAIN] Epoch 16, Loss: 1.5678185561728653, Accuracy: 43.11251314405889%
+[TRAIN] VALIDATION: Loss: 1.8837081254283083, Accuracy: 32.06751054852321%
+[TRAIN] Epoch 17, Loss: 1.5018855462440306, Accuracy: 47.003154574132495%
+[TRAIN] VALIDATION: Loss: 2.0541401965708674, Accuracy: 27.0042194092827%
+[TRAIN] Epoch 18, Loss: 1.4542013717625295, Accuracy: 48.89589905362776%
+[TRAIN] VALIDATION: Loss: 1.9935351685632634, Accuracy: 35.44303797468354%
+[TRAIN] Epoch 19, Loss: 1.3909228689161635, Accuracy: 50.99894847528917%
+[TRAIN] VALIDATION: Loss: 1.9257854499897373, Accuracy: 37.130801687763714%
+[TRAIN] Epoch 20, Loss: 1.3764143420067996, Accuracy: 49.8422712933754%
+[TRAIN] VALIDATION: Loss: 1.9973986762485423, Accuracy: 32.06751054852321%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL scratch_conv_maxpool_dropout
+[TEST] Accuracy: 32.544378698224854%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool_dropout\epochs_20\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool_dropout\epochs_20\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool_dropout\epochs_20\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool_dropout\epochs_20\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool_dropout\epochs_20
+[BENCHMARK] MODEL scratch_conv_maxpool_dropout ACCURACY 32.544378698224854
+[INFO]: MODEL PARAMETERS OF scratch_conv_maxpool_dropout SAVED TO ..\benchmarks\fsi_benchmark\cats\scratch_conv_maxpool_dropout\epochs_20\scratch_conv_maxpool_dropout [EPOCH=20].pt
+[BENCHMARK] MODEL: resnet18_frozen
+[INFO]: MODEL ARCHITECTURE OF resnet18_frozen SAVED TO ..\benchmarks\fsi_benchmark\cats\resnet18_frozen\resnet18_frozen.json
+[BENCHMARK] EPOCHS RUN: 10
+[TRAIN] TRAINING MODEL resnet18_frozen
+[TRAIN] Epoch 1, Loss: 2.297650271535045, Accuracy: 20.39957939011567%
+[TRAIN] VALIDATION: Loss: 1.9256445254957626, Accuracy: 40.92827004219409%
+[TRAIN] Epoch 2, Loss: 1.6401570506401744, Accuracy: 57.83385909568875%
+[TRAIN] VALIDATION: Loss: 1.4459543439406384, Accuracy: 65.40084388185655%
+[TRAIN] Epoch 3, Loss: 1.233598957427794, Accuracy: 74.97371188222924%
+[TRAIN] VALIDATION: Loss: 1.1751427061950104, Accuracy: 74.26160337552743%
+[TRAIN] Epoch 4, Loss: 0.9815495383977639, Accuracy: 81.70347003154573%
+[TRAIN] VALIDATION: Loss: 1.0108280614458558, Accuracy: 75.9493670886076%
+[TRAIN] Epoch 5, Loss: 0.8243312348702728, Accuracy: 84.22712933753944%
+[TRAIN] VALIDATION: Loss: 0.8790401675530124, Accuracy: 78.48101265822785%
+[TRAIN] Epoch 6, Loss: 0.7270430893050635, Accuracy: 84.96319663512092%
+[TRAIN] VALIDATION: Loss: 0.7997802697153534, Accuracy: 81.0126582278481%
+[TRAIN] Epoch 7, Loss: 0.6573485814810551, Accuracy: 86.1198738170347%
+[TRAIN] VALIDATION: Loss: 0.7647516244574438, Accuracy: 82.27848101265823%
+[TRAIN] Epoch 8, Loss: 0.5828336659039358, Accuracy: 86.85594111461619%
+[TRAIN] VALIDATION: Loss: 0.6606116018214809, Accuracy: 84.81012658227849%
+[TRAIN] Epoch 9, Loss: 0.5383580298829906, Accuracy: 87.48685594111461%
+[TRAIN] VALIDATION: Loss: 0.6302828491991582, Accuracy: 84.81012658227849%
+[TRAIN] Epoch 10, Loss: 0.5103470151607421, Accuracy: 89.16929547844374%
+[TRAIN] VALIDATION: Loss: 0.6406787985990822, Accuracy: 83.54430379746836%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL resnet18_frozen
+[TEST] Accuracy: 77.76838546069315%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\resnet18_frozen\epochs_10\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\resnet18_frozen\epochs_10\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\resnet18_frozen\epochs_10\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\resnet18_frozen\epochs_10\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\resnet18_frozen\epochs_10
+[BENCHMARK] MODEL resnet18_frozen ACCURACY 77.76838546069315
+[INFO]: MODEL PARAMETERS OF resnet18_frozen SAVED TO ..\benchmarks\fsi_benchmark\cats\resnet18_frozen\epochs_10\resnet18_frozen [EPOCH=10].pt
+[BENCHMARK] EPOCHS RUN: 20
+[TRAIN] TRAINING MODEL resnet18_frozen
+[TRAIN] Epoch 1, Loss: 2.2655347437763314, Accuracy: 23.34384858044164%
+[TRAIN] VALIDATION: Loss: 1.8609671039420341, Accuracy: 48.9451476793249%
+[TRAIN] Epoch 2, Loss: 1.6182343816907625, Accuracy: 59.516298633017875%
+[TRAIN] VALIDATION: Loss: 1.448110844515547, Accuracy: 68.77637130801688%
+[TRAIN] Epoch 3, Loss: 1.197749543641268, Accuracy: 76.76130389064143%
+[TRAIN] VALIDATION: Loss: 1.1317054838067873, Accuracy: 75.9493670886076%
+[TRAIN] Epoch 4, Loss: 0.975252056848865, Accuracy: 79.39011566771819%
+[TRAIN] VALIDATION: Loss: 0.9838056486367174, Accuracy: 79.74683544303798%
+[TRAIN] Epoch 5, Loss: 0.818897059161831, Accuracy: 84.12197686645636%
+[TRAIN] VALIDATION: Loss: 0.8772647207296347, Accuracy: 78.05907172995781%
+[TRAIN] Epoch 6, Loss: 0.7253349168318178, Accuracy: 83.07045215562566%
+[TRAIN] VALIDATION: Loss: 0.814785297661391, Accuracy: 81.43459915611814%
+[TRAIN] Epoch 7, Loss: 0.6231600014819958, Accuracy: 87.80231335436383%
+[TRAIN] VALIDATION: Loss: 0.6866190554220465, Accuracy: 84.38818565400844%
+[TRAIN] Epoch 8, Loss: 0.5495213443172466, Accuracy: 88.74868559411146%
+[TRAIN] VALIDATION: Loss: 0.6878817539174849, Accuracy: 81.43459915611814%
+[TRAIN] Epoch 9, Loss: 0.5226271497839758, Accuracy: 88.85383806519454%
+[TRAIN] VALIDATION: Loss: 0.6166531071381227, Accuracy: 86.49789029535864%
+[TRAIN] Epoch 10, Loss: 0.4982235343298325, Accuracy: 88.53838065194532%
+[TRAIN] VALIDATION: Loss: 0.5968395290495474, Accuracy: 86.07594936708861%
+[TRAIN] Epoch 11, Loss: 0.4616367828520064, Accuracy: 88.64353312302839%
+[TRAIN] VALIDATION: Loss: 0.5787686672894764, Accuracy: 86.07594936708861%
+[TRAIN] Epoch 12, Loss: 0.44053208122870147, Accuracy: 90.64143007360673%
+[TRAIN] VALIDATION: Loss: 0.581618842193346, Accuracy: 84.81012658227849%
+[TRAIN] Epoch 13, Loss: 0.4067868255352999, Accuracy: 90.22082018927445%
+[TRAIN] VALIDATION: Loss: 0.5531613882080915, Accuracy: 84.81012658227849%
+[TRAIN] Epoch 14, Loss: 0.39336184403623065, Accuracy: 90.32597266035752%
+[TRAIN] VALIDATION: Loss: 0.5378525279745271, Accuracy: 86.91983122362869%
+[TRAIN] Epoch 15, Loss: 0.38385437374109976, Accuracy: 91.37749737118823%
+[TRAIN] VALIDATION: Loss: 0.5334267073039767, Accuracy: 84.81012658227849%
+[TRAIN] Epoch 16, Loss: 0.36765303502699553, Accuracy: 91.27234490010515%
+[TRAIN] VALIDATION: Loss: 0.509813197428667, Accuracy: 86.07594936708861%
+[TRAIN] Epoch 17, Loss: 0.3461128505559875, Accuracy: 91.37749737118823%
+[TRAIN] VALIDATION: Loss: 0.49383185860476914, Accuracy: 87.34177215189874%
+[TRAIN] Epoch 18, Loss: 0.3305235413284081, Accuracy: 92.53417455310199%
+[TRAIN] VALIDATION: Loss: 0.48191367649327854, Accuracy: 87.34177215189874%
+[TRAIN] Epoch 19, Loss: 0.32479468389139066, Accuracy: 91.27234490010515%
+[TRAIN] VALIDATION: Loss: 0.5132478540959741, Accuracy: 84.38818565400844%
+[TRAIN] Epoch 20, Loss: 0.3135356359363981, Accuracy: 93.05993690851734%
+[TRAIN] VALIDATION: Loss: 0.4687986244380726, Accuracy: 86.91983122362869%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL resnet18_frozen
+[TEST] Accuracy: 78.52916314454777%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\resnet18_frozen\epochs_20\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\resnet18_frozen\epochs_20\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\resnet18_frozen\epochs_20\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\resnet18_frozen\epochs_20\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\resnet18_frozen\epochs_20
+[BENCHMARK] MODEL resnet18_frozen ACCURACY 78.52916314454777
+[INFO]: MODEL PARAMETERS OF resnet18_frozen SAVED TO ..\benchmarks\fsi_benchmark\cats\resnet18_frozen\epochs_20\resnet18_frozen [EPOCH=20].pt
+[BENCHMARK] MODEL: resnet18_fine_tuned
+[INFO]: MODEL ARCHITECTURE OF resnet18_fine_tuned SAVED TO ..\benchmarks\fsi_benchmark\cats\resnet18_fine_tuned\resnet18_fine_tuned.json
+[BENCHMARK] EPOCHS RUN: 10
+[TRAIN] TRAINING MODEL resnet18_fine_tuned
+[TRAIN] Epoch 1, Loss: 1.7496390945653184, Accuracy: 45.74132492113565%
+[TRAIN] VALIDATION: Loss: 0.9458758390905485, Accuracy: 75.9493670886076%
+[TRAIN] Epoch 2, Loss: 0.623378375100538, Accuracy: 88.01261829652996%
+[TRAIN] VALIDATION: Loss: 0.46357116832511835, Accuracy: 88.60759493670886%
+[TRAIN] Epoch 3, Loss: 0.3190782162920032, Accuracy: 94.3217665615142%
+[TRAIN] VALIDATION: Loss: 0.41244018605992766, Accuracy: 90.29535864978902%
+[TRAIN] Epoch 4, Loss: 0.2000406334327473, Accuracy: 96.52996845425868%
+[TRAIN] VALIDATION: Loss: 0.369445476350905, Accuracy: 90.71729957805907%
+[TRAIN] Epoch 5, Loss: 0.13912580557927473, Accuracy: 98.10725552050474%
+[TRAIN] VALIDATION: Loss: 0.28796269043588435, Accuracy: 92.82700421940929%
+[TRAIN] Epoch 6, Loss: 0.08957551871783852, Accuracy: 99.36908517350157%
+[TRAIN] VALIDATION: Loss: 0.29554137398925007, Accuracy: 91.56118143459915%
+[TRAIN] Epoch 7, Loss: 0.06573614231325474, Accuracy: 99.36908517350157%
+[TRAIN] VALIDATION: Loss: 0.29532804116921085, Accuracy: 94.51476793248945%
+[TRAIN] Epoch 8, Loss: 0.05014155146623761, Accuracy: 99.57939011566772%
+[TRAIN] VALIDATION: Loss: 0.27629131921233, Accuracy: 91.56118143459915%
+[TRAIN] Epoch 9, Loss: 0.04535705730961449, Accuracy: 99.57939011566772%
+[TRAIN] VALIDATION: Loss: 0.24545086568166435, Accuracy: 91.56118143459915%
+[TRAIN] Epoch 10, Loss: 0.040337619488249946, Accuracy: 99.6845425867508%
+[TRAIN] VALIDATION: Loss: 0.2926557802198305, Accuracy: 89.0295358649789%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL resnet18_fine_tuned
+[TEST] Accuracy: 85.46069315300085%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\resnet18_fine_tuned\epochs_10\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\resnet18_fine_tuned\epochs_10\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\resnet18_fine_tuned\epochs_10\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\resnet18_fine_tuned\epochs_10\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\resnet18_fine_tuned\epochs_10
+[BENCHMARK] MODEL resnet18_fine_tuned ACCURACY 85.46069315300085
+[INFO]: MODEL PARAMETERS OF resnet18_fine_tuned SAVED TO ..\benchmarks\fsi_benchmark\cats\resnet18_fine_tuned\epochs_10\resnet18_fine_tuned [EPOCH=10].pt
+[BENCHMARK] EPOCHS RUN: 20
+[TRAIN] TRAINING MODEL resnet18_fine_tuned
+[TRAIN] Epoch 1, Loss: 1.7369301301573103, Accuracy: 50.1577287066246%
+[TRAIN] VALIDATION: Loss: 0.9229751101023034, Accuracy: 77.21518987341773%
+[TRAIN] Epoch 2, Loss: 0.6276534805789229, Accuracy: 86.43533123028391%
+[TRAIN] VALIDATION: Loss: 0.4833598824744486, Accuracy: 85.23206751054852%
+[TRAIN] Epoch 3, Loss: 0.3209006228218821, Accuracy: 93.37539432176656%
+[TRAIN] VALIDATION: Loss: 0.3662638064426712, Accuracy: 92.40506329113924%
+[TRAIN] Epoch 4, Loss: 0.20326633571199562, Accuracy: 96.4248159831756%
+[TRAIN] VALIDATION: Loss: 0.36095874470497485, Accuracy: 89.45147679324894%
+[TRAIN] Epoch 5, Loss: 0.13974805058741044, Accuracy: 97.89695057833859%
+[TRAIN] VALIDATION: Loss: 0.3306697669914503, Accuracy: 90.71729957805907%
+[TRAIN] Epoch 6, Loss: 0.09422273827338695, Accuracy: 98.63301787592009%
+[TRAIN] VALIDATION: Loss: 0.30660438939991885, Accuracy: 91.9831223628692%
+[TRAIN] Epoch 7, Loss: 0.06960549507952138, Accuracy: 99.2639327024185%
+[TRAIN] VALIDATION: Loss: 0.27220894729537803, Accuracy: 92.82700421940929%
+[TRAIN] Epoch 8, Loss: 0.05292573973505153, Accuracy: 99.57939011566772%
+[TRAIN] VALIDATION: Loss: 0.23898445044640249, Accuracy: 93.24894514767932%
+[TRAIN] Epoch 9, Loss: 0.04619447897128628, Accuracy: 99.57939011566772%
+[TRAIN] VALIDATION: Loss: 0.33139513011723126, Accuracy: 87.34177215189874%
+[TRAIN] Epoch 10, Loss: 0.041790985131144646, Accuracy: 99.36908517350157%
+[TRAIN] VALIDATION: Loss: 0.25944263912454435, Accuracy: 91.13924050632912%
+[TRAIN] Epoch 11, Loss: 0.030128118563463008, Accuracy: 99.6845425867508%
+[TRAIN] VALIDATION: Loss: 0.2623592418331637, Accuracy: 91.9831223628692%
+[TRAIN] Epoch 12, Loss: 0.0292578985489568, Accuracy: 99.57939011566772%
+[TRAIN] VALIDATION: Loss: 0.27715284097546766, Accuracy: 91.56118143459915%
+[TRAIN] Epoch 13, Loss: 0.02580108590909798, Accuracy: 99.78969505783385%
+[TRAIN] VALIDATION: Loss: 0.288249347657594, Accuracy: 91.13924050632912%
+[TRAIN] Epoch 14, Loss: 0.024627414209813223, Accuracy: 99.6845425867508%
+[TRAIN] VALIDATION: Loss: 0.26631389313106296, Accuracy: 91.56118143459915%
+[TRAIN] Epoch 15, Loss: 0.026653892085441905, Accuracy: 99.47423764458465%
+[TRAIN] VALIDATION: Loss: 0.3086673105567819, Accuracy: 90.29535864978902%
+[TRAIN] Epoch 16, Loss: 0.016884456681465626, Accuracy: 100.0%
+[TRAIN] VALIDATION: Loss: 0.2921582035374541, Accuracy: 89.45147679324894%
+[TRAIN] Epoch 17, Loss: 0.014737479205583109, Accuracy: 100.0%
+[TRAIN] VALIDATION: Loss: 0.24346377508801248, Accuracy: 92.40506329113924%
+[TRAIN] Epoch 18, Loss: 0.015835657310363623, Accuracy: 99.78969505783385%
+[TRAIN] VALIDATION: Loss: 0.300937046355839, Accuracy: 91.13924050632912%
+[TRAIN] Epoch 19, Loss: 0.010738455861822538, Accuracy: 100.0%
+[TRAIN] VALIDATION: Loss: 0.2857434669124426, Accuracy: 91.56118143459915%
+[TRAIN] Epoch 20, Loss: 0.012272530089433135, Accuracy: 99.89484752891693%
+[TRAIN] VALIDATION: Loss: 0.31574190341973607, Accuracy: 91.56118143459915%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL resnet18_fine_tuned
+[TEST] Accuracy: 84.69991546914623%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\resnet18_fine_tuned\epochs_20\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\resnet18_fine_tuned\epochs_20\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\resnet18_fine_tuned\epochs_20\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\resnet18_fine_tuned\epochs_20\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\resnet18_fine_tuned\epochs_20
+[BENCHMARK] MODEL resnet18_fine_tuned ACCURACY 84.69991546914623
+[INFO]: MODEL PARAMETERS OF resnet18_fine_tuned SAVED TO ..\benchmarks\fsi_benchmark\cats\resnet18_fine_tuned\epochs_20\resnet18_fine_tuned [EPOCH=20].pt
+[BENCHMARK] CLASSIFICATION: MERGED_CATS
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\train_samples.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\test_samples.png
+[BENCHMARK] MODEL: scratch_conv_maxpool
+[INFO]: MODEL ARCHITECTURE OF scratch_conv_maxpool SAVED TO ..\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool\scratch_conv_maxpool.json
+[BENCHMARK] EPOCHS RUN: 10
+[TRAIN] TRAINING MODEL scratch_conv_maxpool
+[TRAIN] Epoch 1, Loss: 2.4878214028830947, Accuracy: 8.016717325227964%
+[TRAIN] VALIDATION: Loss: 2.469682565213699, Accuracy: 12.462006079027356%
+[TRAIN] Epoch 2, Loss: 2.3548512545762454, Accuracy: 15.957446808510639%
+[TRAIN] VALIDATION: Loss: 2.322763737211836, Accuracy: 16.26139817629179%
+[TRAIN] Epoch 3, Loss: 2.271569251289484, Accuracy: 19.45288753799392%
+[TRAIN] VALIDATION: Loss: 2.257321472225943, Accuracy: 18.693009118541035%
+[TRAIN] Epoch 4, Loss: 2.212227610831565, Accuracy: 21.08662613981763%
+[TRAIN] VALIDATION: Loss: 2.2299971370349176, Accuracy: 21.124620060790274%
+[TRAIN] Epoch 5, Loss: 2.152840272996201, Accuracy: 24.924012158054712%
+[TRAIN] VALIDATION: Loss: 2.1404741527824056, Accuracy: 22.64437689969605%
+[TRAIN] Epoch 6, Loss: 2.0616243367499494, Accuracy: 26.861702127659573%
+[TRAIN] VALIDATION: Loss: 2.0354006583929785, Accuracy: 28.571428571428573%
+[TRAIN] Epoch 7, Loss: 1.9540593740063235, Accuracy: 31.572948328267476%
+[TRAIN] VALIDATION: Loss: 2.016571797860792, Accuracy: 29.635258358662615%
+[TRAIN] Epoch 8, Loss: 1.9062961158781428, Accuracy: 33.70060790273556%
+[TRAIN] VALIDATION: Loss: 1.855147884247151, Accuracy: 35.41033434650456%
+[TRAIN] Epoch 9, Loss: 1.8128157527975761, Accuracy: 36.20820668693009%
+[TRAIN] VALIDATION: Loss: 1.890921468430377, Accuracy: 32.066869300911854%
+[TRAIN] Epoch 10, Loss: 1.802145139062296, Accuracy: 36.51215805471124%
+[TRAIN] VALIDATION: Loss: 1.8626985111497456, Accuracy: 33.43465045592705%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL scratch_conv_maxpool
+[TEST] Accuracy: 36.51732882502113%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool\epochs_10\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool\epochs_10\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool\epochs_10\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool\epochs_10\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool\epochs_10
+[BENCHMARK] MODEL scratch_conv_maxpool ACCURACY 36.51732882502113
+[INFO]: MODEL PARAMETERS OF scratch_conv_maxpool SAVED TO ..\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool\epochs_10\scratch_conv_maxpool [EPOCH=10].pt
+[BENCHMARK] EPOCHS RUN: 20
+[TRAIN] TRAINING MODEL scratch_conv_maxpool
+[TRAIN] Epoch 1, Loss: 2.4009586561776946, Accuracy: 12.272036474164134%
+[TRAIN] VALIDATION: Loss: 2.3308919700808075, Accuracy: 16.26139817629179%
+[TRAIN] Epoch 2, Loss: 2.2890137075290853, Accuracy: 18.9209726443769%
+[TRAIN] VALIDATION: Loss: 2.234050277518646, Accuracy: 22.64437689969605%
+[TRAIN] Epoch 3, Loss: 2.1805229411661444, Accuracy: 22.83434650455927%
+[TRAIN] VALIDATION: Loss: 2.250819807719315, Accuracy: 25.683890577507597%
+[TRAIN] Epoch 4, Loss: 2.1056393149413597, Accuracy: 25.189969604863222%
+[TRAIN] VALIDATION: Loss: 2.015204291937924, Accuracy: 29.179331306990882%
+[TRAIN] Epoch 5, Loss: 1.9522601996511675, Accuracy: 31.762917933130698%
+[TRAIN] VALIDATION: Loss: 1.9671929940626613, Accuracy: 28.11550151975684%
+[TRAIN] Epoch 6, Loss: 1.926433580986997, Accuracy: 31.648936170212767%
+[TRAIN] VALIDATION: Loss: 1.8598711961670849, Accuracy: 33.58662613981763%
+[TRAIN] Epoch 7, Loss: 1.790234032735274, Accuracy: 36.89209726443769%
+[TRAIN] VALIDATION: Loss: 1.8250858990254735, Accuracy: 35.41033434650456%
+[TRAIN] Epoch 8, Loss: 1.718458324580207, Accuracy: 40.38753799392097%
+[TRAIN] VALIDATION: Loss: 1.8460908443369763, Accuracy: 33.890577507598785%
+[TRAIN] Epoch 9, Loss: 1.6980593222615203, Accuracy: 40.08358662613982%
+[TRAIN] VALIDATION: Loss: 1.7949298587613556, Accuracy: 34.04255319148936%
+[TRAIN] Epoch 10, Loss: 1.6572894144203163, Accuracy: 41.37537993920973%
+[TRAIN] VALIDATION: Loss: 1.8878973363743001, Accuracy: 36.474164133738604%
+[TRAIN] Epoch 11, Loss: 1.642641195772629, Accuracy: 42.819148936170215%
+[TRAIN] VALIDATION: Loss: 1.720405458316977, Accuracy: 35.56231003039514%
+[TRAIN] Epoch 12, Loss: 1.5553310468204116, Accuracy: 44.90881458966565%
+[TRAIN] VALIDATION: Loss: 1.7579867582553064, Accuracy: 38.753799392097264%
+[TRAIN] Epoch 13, Loss: 1.5193751510515763, Accuracy: 45.02279635258358%
+[TRAIN] VALIDATION: Loss: 1.8066291986627783, Accuracy: 37.234042553191486%
+[TRAIN] Epoch 14, Loss: 1.4718606790873054, Accuracy: 47.682370820668694%
+[TRAIN] VALIDATION: Loss: 1.7188783503593283, Accuracy: 38.60182370820669%
+[TRAIN] Epoch 15, Loss: 1.4288369683509177, Accuracy: 48.70820668693009%
+[TRAIN] VALIDATION: Loss: 1.7766908798536631, Accuracy: 39.817629179331306%
+[TRAIN] Epoch 16, Loss: 1.3386223457504551, Accuracy: 53.191489361702125%
+[TRAIN] VALIDATION: Loss: 1.7443588852520047, Accuracy: 40.121580547112465%
+[TRAIN] Epoch 17, Loss: 1.290575700871488, Accuracy: 55.81306990881459%
+[TRAIN] VALIDATION: Loss: 1.849866197464314, Accuracy: 37.993920972644375%
+[TRAIN] Epoch 18, Loss: 1.2554623013571766, Accuracy: 56.724924012158056%
+[TRAIN] VALIDATION: Loss: 1.6868586790235571, Accuracy: 45.2887537993921%
+[TRAIN] Epoch 19, Loss: 1.1575949927593798, Accuracy: 59.04255319148936%
+[TRAIN] VALIDATION: Loss: 1.6236108813242347, Accuracy: 46.20060790273556%
+[TRAIN] Epoch 20, Loss: 1.2132133919417314, Accuracy: 57.21884498480243%
+[TRAIN] VALIDATION: Loss: 1.727005375917197, Accuracy: 44.07294832826748%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL scratch_conv_maxpool
+[TEST] Accuracy: 40.743871513102285%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool\epochs_20\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool\epochs_20\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool\epochs_20\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool\epochs_20\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool\epochs_20
+[BENCHMARK] MODEL scratch_conv_maxpool ACCURACY 40.743871513102285
+[INFO]: MODEL PARAMETERS OF scratch_conv_maxpool SAVED TO ..\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool\epochs_20\scratch_conv_maxpool [EPOCH=20].pt
+[BENCHMARK] MODEL: scratch_multi_conv_maxpool
+[INFO]: MODEL ARCHITECTURE OF scratch_multi_conv_maxpool SAVED TO ..\benchmarks\fsi_benchmark\merged_cats\scratch_multi_conv_maxpool\scratch_multi_conv_maxpool.json
+[BENCHMARK] EPOCHS RUN: 10
+[TRAIN] TRAINING MODEL scratch_multi_conv_maxpool
+[TRAIN] Epoch 1, Loss: 2.4878137749379166, Accuracy: 8.092705167173252%
+[TRAIN] VALIDATION: Loss: 2.4853398466545036, Accuracy: 7.90273556231003%
+[TRAIN] Epoch 2, Loss: 2.4854701261027605, Accuracy: 8.130699088145896%
+[TRAIN] VALIDATION: Loss: 2.4859823289250893, Accuracy: 7.90273556231003%
+[TRAIN] Epoch 3, Loss: 2.4850244217730584, Accuracy: 7.864741641337386%
+[TRAIN] VALIDATION: Loss: 2.4866199754291753, Accuracy: 7.90273556231003%
+[TRAIN] Epoch 4, Loss: 2.484130776761875, Accuracy: 8.206686930091186%
+[TRAIN] VALIDATION: Loss: 2.4311491747395246, Accuracy: 16.565349544072948%
+[TRAIN] Epoch 5, Loss: 2.3819778414845105, Accuracy: 15.425531914893616%
+[TRAIN] VALIDATION: Loss: 2.360159672502326, Accuracy: 17.02127659574468%
+[TRAIN] Epoch 6, Loss: 2.262993563272308, Accuracy: 18.958966565349545%
+[TRAIN] VALIDATION: Loss: 2.291965660715538, Accuracy: 16.869300911854104%
+[TRAIN] Epoch 7, Loss: 2.2092225442903746, Accuracy: 21.162613981762917%
+[TRAIN] VALIDATION: Loss: 2.227623450357501, Accuracy: 22.340425531914892%
+[TRAIN] Epoch 8, Loss: 2.198813042017464, Accuracy: 21.390577507598785%
+[TRAIN] VALIDATION: Loss: 2.182062015345031, Accuracy: 21.124620060790274%
+[TRAIN] Epoch 9, Loss: 2.1263890780938794, Accuracy: 24.354103343465045%
+[TRAIN] VALIDATION: Loss: 2.1234996539843483, Accuracy: 24.164133738601823%
+[TRAIN] Epoch 10, Loss: 2.0925408627124544, Accuracy: 26.519756838905774%
+[TRAIN] VALIDATION: Loss: 2.0943026553533723, Accuracy: 26.747720364741642%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL scratch_multi_conv_maxpool
+[TEST] Accuracy: 26.62721893491124%
+[TEST] WARNING, THE MODEL SEEMS TO SUFFER UNDERFITTING (LAST TRAINING EPOCH ACCURACY 26.519756838905774, TEST ACCURACY 26.62721893491124)
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_multi_conv_maxpool\epochs_10\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_multi_conv_maxpool\epochs_10\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_multi_conv_maxpool\epochs_10\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_multi_conv_maxpool\epochs_10\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_multi_conv_maxpool\epochs_10
+[BENCHMARK] MODEL scratch_multi_conv_maxpool ACCURACY 26.62721893491124
+[INFO]: MODEL PARAMETERS OF scratch_multi_conv_maxpool SAVED TO ..\benchmarks\fsi_benchmark\merged_cats\scratch_multi_conv_maxpool\epochs_10\scratch_multi_conv_maxpool [EPOCH=10].pt
+[BENCHMARK] EPOCHS RUN: 20
+[TRAIN] TRAINING MODEL scratch_multi_conv_maxpool
+[TRAIN] Epoch 1, Loss: 2.4861748885238786, Accuracy: 7.826747720364741%
+[TRAIN] VALIDATION: Loss: 2.4851897081705574, Accuracy: 7.90273556231003%
+[TRAIN] Epoch 2, Loss: 2.485137073464669, Accuracy: 8.434650455927052%
+[TRAIN] VALIDATION: Loss: 2.485748917136149, Accuracy: 8.814589665653495%
+[TRAIN] Epoch 3, Loss: 2.4849569985931765, Accuracy: 8.24468085106383%
+[TRAIN] VALIDATION: Loss: 2.486365990798162, Accuracy: 7.90273556231003%
+[TRAIN] Epoch 4, Loss: 2.484867492345329, Accuracy: 7.9787234042553195%
+[TRAIN] VALIDATION: Loss: 2.4870299169720127, Accuracy: 8.358662613981762%
+[TRAIN] Epoch 5, Loss: 2.484640369299335, Accuracy: 8.548632218844984%
+[TRAIN] VALIDATION: Loss: 2.487909951833244, Accuracy: 6.382978723404255%
+[TRAIN] Epoch 6, Loss: 2.4846403852422188, Accuracy: 8.814589665653495%
+[TRAIN] VALIDATION: Loss: 2.4883831025619276, Accuracy: 6.382978723404255%
+[TRAIN] Epoch 7, Loss: 2.484582923465949, Accuracy: 8.814589665653495%
+[TRAIN] VALIDATION: Loss: 2.488282516734578, Accuracy: 6.382978723404255%
+[TRAIN] Epoch 8, Loss: 2.484576949957294, Accuracy: 7.712765957446808%
+[TRAIN] VALIDATION: Loss: 2.488482440496288, Accuracy: 7.90273556231003%
+[TRAIN] Epoch 9, Loss: 2.4846180615816436, Accuracy: 8.586626139817628%
+[TRAIN] VALIDATION: Loss: 2.4891362958403707, Accuracy: 6.382978723404255%
+[TRAIN] Epoch 10, Loss: 2.484440287558141, Accuracy: 8.814589665653495%
+[TRAIN] VALIDATION: Loss: 2.4893267176433898, Accuracy: 6.382978723404255%
+[TRAIN] Epoch 11, Loss: 2.484567084935661, Accuracy: 8.206686930091186%
+[TRAIN] VALIDATION: Loss: 2.489262304045147, Accuracy: 6.382978723404255%
+[TRAIN] Epoch 12, Loss: 2.4844975355548335, Accuracy: 8.814589665653495%
+[TRAIN] VALIDATION: Loss: 2.4888214862093014, Accuracy: 6.382978723404255%
+[TRAIN] Epoch 13, Loss: 2.4845145487857807, Accuracy: 8.814589665653495%
+[TRAIN] VALIDATION: Loss: 2.489046725096311, Accuracy: 6.382978723404255%
+[TRAIN] Epoch 14, Loss: 2.484514664009349, Accuracy: 8.814589665653495%
+[TRAIN] VALIDATION: Loss: 2.4894962165855707, Accuracy: 6.382978723404255%
+[TRAIN] Epoch 15, Loss: 2.484472905973533, Accuracy: 8.814589665653495%
+[TRAIN] VALIDATION: Loss: 2.4894465189936676, Accuracy: 6.382978723404255%
+[TRAIN] Epoch 16, Loss: 2.4845047692759783, Accuracy: 8.814589665653495%
+[TRAIN] VALIDATION: Loss: 2.4896207913801662, Accuracy: 6.382978723404255%
+[TRAIN] Epoch 17, Loss: 2.4844318602947477, Accuracy: 8.814589665653495%
+[TRAIN] VALIDATION: Loss: 2.489610614022948, Accuracy: 6.382978723404255%
+[TRAIN] Epoch 18, Loss: 2.4844377693071915, Accuracy: 8.814589665653495%
+[TRAIN] VALIDATION: Loss: 2.4897226222017976, Accuracy: 6.382978723404255%
+[TRAIN] Epoch 19, Loss: 2.48443759828353, Accuracy: 8.814589665653495%
+[TRAIN] VALIDATION: Loss: 2.490044256836448, Accuracy: 6.382978723404255%
+[TRAIN] Epoch 20, Loss: 2.484480312167692, Accuracy: 8.814589665653495%
+[TRAIN] VALIDATION: Loss: 2.490404708769546, Accuracy: 6.382978723404255%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL scratch_multi_conv_maxpool
+[TEST] Accuracy: 8.19949281487743%
+[TEST] WARNING, THE MODEL SEEMS TO SUFFER UNDERFITTING (LAST TRAINING EPOCH ACCURACY 8.814589665653495, TEST ACCURACY 8.19949281487743)
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_multi_conv_maxpool\epochs_20\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_multi_conv_maxpool\epochs_20\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_multi_conv_maxpool\epochs_20\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_multi_conv_maxpool\epochs_20\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_multi_conv_maxpool\epochs_20
+[BENCHMARK] MODEL scratch_multi_conv_maxpool ACCURACY 8.19949281487743
+[INFO]: MODEL PARAMETERS OF scratch_multi_conv_maxpool SAVED TO ..\benchmarks\fsi_benchmark\merged_cats\scratch_multi_conv_maxpool\epochs_20\scratch_multi_conv_maxpool [EPOCH=20].pt
+[BENCHMARK] MODEL: scratch_conv_maxpool_dropout
+[INFO]: MODEL ARCHITECTURE OF scratch_conv_maxpool_dropout SAVED TO ..\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool_dropout\scratch_conv_maxpool_dropout.json
+[BENCHMARK] EPOCHS RUN: 10
+[TRAIN] TRAINING MODEL scratch_conv_maxpool_dropout
+[TRAIN] Epoch 1, Loss: 2.457212852489622, Accuracy: 10.600303951367781%
+[TRAIN] VALIDATION: Loss: 2.360179877933398, Accuracy: 18.085106382978722%
+[TRAIN] Epoch 2, Loss: 2.3029183406597937, Accuracy: 18.275075987841944%
+[TRAIN] VALIDATION: Loss: 2.356252781163595, Accuracy: 18.996960486322187%
+[TRAIN] Epoch 3, Loss: 2.2678805495467955, Accuracy: 19.072948328267476%
+[TRAIN] VALIDATION: Loss: 2.2483269334926432, Accuracy: 20.51671732522796%
+[TRAIN] Epoch 4, Loss: 2.2328135380266647, Accuracy: 20.66869300911854%
+[TRAIN] VALIDATION: Loss: 2.2371760726337375, Accuracy: 22.340425531914892%
+[TRAIN] Epoch 5, Loss: 2.1854610993869397, Accuracy: 22.492401215805472%
+[TRAIN] VALIDATION: Loss: 2.198934136915352, Accuracy: 23.404255319148938%
+[TRAIN] Epoch 6, Loss: 2.149363816327962, Accuracy: 23.328267477203646%
+[TRAIN] VALIDATION: Loss: 2.1507250849599173, Accuracy: 22.188449848024316%
+[TRAIN] Epoch 7, Loss: 2.052487464661294, Accuracy: 28.267477203647417%
+[TRAIN] VALIDATION: Loss: 2.0005809981772242, Accuracy: 28.11550151975684%
+[TRAIN] Epoch 8, Loss: 1.9455247675394214, Accuracy: 28.837386018237083%
+[TRAIN] VALIDATION: Loss: 1.9489988719076372, Accuracy: 31.003039513677813%
+[TRAIN] Epoch 9, Loss: 1.9151581369997157, Accuracy: 31.15501519756839%
+[TRAIN] VALIDATION: Loss: 1.951963152204241, Accuracy: 27.35562310030395%
+[TRAIN] Epoch 10, Loss: 1.8712020144998847, Accuracy: 32.1048632218845%
+[TRAIN] VALIDATION: Loss: 1.8983540002335892, Accuracy: 30.091185410334347%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL scratch_conv_maxpool_dropout
+[TEST] Accuracy: 30.938292476754015%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool_dropout\epochs_10\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool_dropout\epochs_10\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool_dropout\epochs_10\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool_dropout\epochs_10\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool_dropout\epochs_10
+[BENCHMARK] MODEL scratch_conv_maxpool_dropout ACCURACY 30.938292476754015
+[INFO]: MODEL PARAMETERS OF scratch_conv_maxpool_dropout SAVED TO ..\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool_dropout\epochs_10\scratch_conv_maxpool_dropout [EPOCH=10].pt
+[BENCHMARK] EPOCHS RUN: 20
+[TRAIN] TRAINING MODEL scratch_conv_maxpool_dropout
+[TRAIN] Epoch 1, Loss: 2.4119322886945267, Accuracy: 13.44984802431611%
+[TRAIN] VALIDATION: Loss: 2.318026617305257, Accuracy: 18.085106382978722%
+[TRAIN] Epoch 2, Loss: 2.2910808922671984, Accuracy: 18.617021276595743%
+[TRAIN] VALIDATION: Loss: 2.193133313605126, Accuracy: 21.732522796352583%
+[TRAIN] Epoch 3, Loss: 2.1365988754573926, Accuracy: 23.93617021276596%
+[TRAIN] VALIDATION: Loss: 1.9997509308499044, Accuracy: 29.027355623100306%
+[TRAIN] Epoch 4, Loss: 2.002756090149691, Accuracy: 29.52127659574468%
+[TRAIN] VALIDATION: Loss: 1.9744334822367753, Accuracy: 26.13981762917933%
+[TRAIN] Epoch 5, Loss: 1.897324680557367, Accuracy: 32.97872340425532%
+[TRAIN] VALIDATION: Loss: 1.9289174416869608, Accuracy: 31.458966565349545%
+[TRAIN] Epoch 6, Loss: 1.8465600876097983, Accuracy: 34.99240121580547%
+[TRAIN] VALIDATION: Loss: 1.8667198872493755, Accuracy: 34.954407294832826%
+[TRAIN] Epoch 7, Loss: 1.832735259482201, Accuracy: 35.67629179331307%
+[TRAIN] VALIDATION: Loss: 1.8651620117001984, Accuracy: 32.52279635258358%
+[TRAIN] Epoch 8, Loss: 1.7446902754821314, Accuracy: 37.651975683890576%
+[TRAIN] VALIDATION: Loss: 1.7250686633912988, Accuracy: 38.60182370820669%
+[TRAIN] Epoch 9, Loss: 1.696389029815929, Accuracy: 39.285714285714285%
+[TRAIN] VALIDATION: Loss: 1.734011346083644, Accuracy: 38.44984802431611%
+[TRAIN] Epoch 10, Loss: 1.642100928402237, Accuracy: 42.62917933130699%
+[TRAIN] VALIDATION: Loss: 1.6930834073063812, Accuracy: 42.09726443768997%
+[TRAIN] Epoch 11, Loss: 1.6047578017400028, Accuracy: 43.19908814589666%
+[TRAIN] VALIDATION: Loss: 1.6701798819481057, Accuracy: 43.00911854103344%
+[TRAIN] Epoch 12, Loss: 1.5666618260206784, Accuracy: 45.55471124620061%
+[TRAIN] VALIDATION: Loss: 1.7584008413245251, Accuracy: 38.753799392097264%
+[TRAIN] Epoch 13, Loss: 1.5230004483080926, Accuracy: 46.12462006079027%
+[TRAIN] VALIDATION: Loss: 1.6233085100411644, Accuracy: 42.24924012158055%
+[TRAIN] Epoch 14, Loss: 1.4638030079722766, Accuracy: 47.72036474164134%
+[TRAIN] VALIDATION: Loss: 1.6572469012715534, Accuracy: 44.07294832826748%
+[TRAIN] Epoch 15, Loss: 1.4173563428925164, Accuracy: 51.21580547112462%
+[TRAIN] VALIDATION: Loss: 1.5930707965578352, Accuracy: 42.5531914893617%
+[TRAIN] Epoch 16, Loss: 1.3807802258291506, Accuracy: 51.329787234042556%
+[TRAIN] VALIDATION: Loss: 1.8981007515115942, Accuracy: 36.01823708206687%
+[TRAIN] Epoch 17, Loss: 1.311552511884811, Accuracy: 53.26747720364742%
+[TRAIN] VALIDATION: Loss: 1.6732134083484083, Accuracy: 42.401215805471125%
+[TRAIN] Epoch 18, Loss: 1.313821054519491, Accuracy: 52.88753799392097%
+[TRAIN] VALIDATION: Loss: 1.5853055501781337, Accuracy: 43.76899696048632%
+[TRAIN] Epoch 19, Loss: 1.2337569864325248, Accuracy: 56.306990881458965%
+[TRAIN] VALIDATION: Loss: 1.5985188147217306, Accuracy: 45.440729483282674%
+[TRAIN] Epoch 20, Loss: 1.2449481606845798, Accuracy: 54.97720364741642%
+[TRAIN] VALIDATION: Loss: 1.6068866995692614, Accuracy: 44.37689969604863%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL scratch_conv_maxpool_dropout
+[TEST] Accuracy: 43.70245139475909%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool_dropout\epochs_20\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool_dropout\epochs_20\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool_dropout\epochs_20\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool_dropout\epochs_20\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool_dropout\epochs_20
+[BENCHMARK] MODEL scratch_conv_maxpool_dropout ACCURACY 43.70245139475909
+[INFO]: MODEL PARAMETERS OF scratch_conv_maxpool_dropout SAVED TO ..\benchmarks\fsi_benchmark\merged_cats\scratch_conv_maxpool_dropout\epochs_20\scratch_conv_maxpool_dropout [EPOCH=20].pt
+[BENCHMARK] MODEL: resnet18_frozen
+[INFO]: MODEL ARCHITECTURE OF resnet18_frozen SAVED TO ..\benchmarks\fsi_benchmark\merged_cats\resnet18_frozen\resnet18_frozen.json
+[BENCHMARK] EPOCHS RUN: 10
+[TRAIN] TRAINING MODEL resnet18_frozen
+[TRAIN] Epoch 1, Loss: 1.9613211303496434, Accuracy: 38.867781155015194%
+[TRAIN] VALIDATION: Loss: 1.4180291394694597, Accuracy: 62.1580547112462%
+[TRAIN] Epoch 2, Loss: 1.2070046204926395, Accuracy: 69.11094224924013%
+[TRAIN] VALIDATION: Loss: 1.0935234019821538, Accuracy: 68.9969604863222%
+[TRAIN] Epoch 3, Loss: 0.9501098622667029, Accuracy: 74.62006079027356%
+[TRAIN] VALIDATION: Loss: 0.9294897698341532, Accuracy: 70.66869300911854%
+[TRAIN] Epoch 4, Loss: 0.8198536927939186, Accuracy: 76.2917933130699%
+[TRAIN] VALIDATION: Loss: 0.8424267317748722, Accuracy: 75.07598784194529%
+[TRAIN] Epoch 5, Loss: 0.7638012998734564, Accuracy: 77.73556231003039%
+[TRAIN] VALIDATION: Loss: 0.8088498006838071, Accuracy: 72.94832826747721%
+[TRAIN] Epoch 6, Loss: 0.6976455294252529, Accuracy: 79.52127659574468%
+[TRAIN] VALIDATION: Loss: 0.7519181580891363, Accuracy: 76.44376899696049%
+[TRAIN] Epoch 7, Loss: 0.6680920886776005, Accuracy: 79.0273556231003%
+[TRAIN] VALIDATION: Loss: 0.7378820354815312, Accuracy: 75.37993920972644%
+[TRAIN] Epoch 8, Loss: 0.641597002472921, Accuracy: 79.90121580547113%
+[TRAIN] VALIDATION: Loss: 0.709024686581458, Accuracy: 76.89969604863222%
+[TRAIN] Epoch 9, Loss: 0.627295200223256, Accuracy: 80.20516717325228%
+[TRAIN] VALIDATION: Loss: 0.6727351774560645, Accuracy: 78.419452887538%
+[TRAIN] Epoch 10, Loss: 0.6089881551664289, Accuracy: 81.19300911854103%
+[TRAIN] VALIDATION: Loss: 0.6598974562343493, Accuracy: 78.26747720364742%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL resnet18_frozen
+[TEST] Accuracy: 80.38884192730346%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\resnet18_frozen\epochs_10\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\resnet18_frozen\epochs_10\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\resnet18_frozen\epochs_10\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\resnet18_frozen\epochs_10\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\resnet18_frozen\epochs_10
+[BENCHMARK] MODEL resnet18_frozen ACCURACY 80.38884192730346
+[INFO]: MODEL PARAMETERS OF resnet18_frozen SAVED TO ..\benchmarks\fsi_benchmark\merged_cats\resnet18_frozen\epochs_10\resnet18_frozen [EPOCH=10].pt
+[BENCHMARK] EPOCHS RUN: 20
+[TRAIN] TRAINING MODEL resnet18_frozen
+[TRAIN] Epoch 1, Loss: 1.9620820660721567, Accuracy: 38.525835866261396%
+[TRAIN] VALIDATION: Loss: 1.4315694262553855, Accuracy: 60.48632218844985%
+[TRAIN] Epoch 2, Loss: 1.2028996868336455, Accuracy: 68.95896656534954%
+[TRAIN] VALIDATION: Loss: 1.0785620212554932, Accuracy: 68.9969604863222%
+[TRAIN] Epoch 3, Loss: 0.9457246355010384, Accuracy: 75.6838905775076%
+[TRAIN] VALIDATION: Loss: 0.9281581611256469, Accuracy: 72.64437689969606%
+[TRAIN] Epoch 4, Loss: 0.8264954738703905, Accuracy: 76.67173252279635%
+[TRAIN] VALIDATION: Loss: 0.8448212344233388, Accuracy: 74.46808510638297%
+[TRAIN] Epoch 5, Loss: 0.7508258618482341, Accuracy: 77.77355623100304%
+[TRAIN] VALIDATION: Loss: 0.7936355486104554, Accuracy: 75.6838905775076%
+[TRAIN] Epoch 6, Loss: 0.6978565365710157, Accuracy: 79.0273556231003%
+[TRAIN] VALIDATION: Loss: 0.7284909463218643, Accuracy: 77.96352583586626%
+[TRAIN] Epoch 7, Loss: 0.6682248064812194, Accuracy: 81.0030395136778%
+[TRAIN] VALIDATION: Loss: 0.7245166055337274, Accuracy: 77.65957446808511%
+[TRAIN] Epoch 8, Loss: 0.6482753492778558, Accuracy: 80.01519756838906%
+[TRAIN] VALIDATION: Loss: 0.707943197804019, Accuracy: 77.96352583586626%
+[TRAIN] Epoch 9, Loss: 0.6320581700664161, Accuracy: 79.74924012158054%
+[TRAIN] VALIDATION: Loss: 0.7002154461880947, Accuracy: 77.50759878419453%
+[TRAIN] Epoch 10, Loss: 0.5964641324654901, Accuracy: 81.61094224924013%
+[TRAIN] VALIDATION: Loss: 0.6595882735353835, Accuracy: 79.0273556231003%
+[TRAIN] Epoch 11, Loss: 0.5888027566906892, Accuracy: 80.47112462006079%
+[TRAIN] VALIDATION: Loss: 0.6882607396975114, Accuracy: 75.83586626139818%
+[TRAIN] Epoch 12, Loss: 0.5724975658767492, Accuracy: 80.62310030395136%
+[TRAIN] VALIDATION: Loss: 0.6648010669508241, Accuracy: 79.33130699088146%
+[TRAIN] Epoch 13, Loss: 0.5695343840085989, Accuracy: 81.4209726443769%
+[TRAIN] VALIDATION: Loss: 0.6863488357480174, Accuracy: 78.26747720364742%
+[TRAIN] Epoch 14, Loss: 0.5650572926711891, Accuracy: 81.38297872340425%
+[TRAIN] VALIDATION: Loss: 0.6716965735864494, Accuracy: 79.0273556231003%
+[TRAIN] Epoch 15, Loss: 0.5575022501786067, Accuracy: 81.57294832826747%
+[TRAIN] VALIDATION: Loss: 0.6472580947412183, Accuracy: 77.96352583586626%
+[TRAIN] Epoch 16, Loss: 0.5336037360154386, Accuracy: 81.7629179331307%
+[TRAIN] VALIDATION: Loss: 0.6515403850100323, Accuracy: 79.7872340425532%
+[TRAIN] Epoch 17, Loss: 0.524503856082093, Accuracy: 82.94072948328268%
+[TRAIN] VALIDATION: Loss: 0.6314509447584761, Accuracy: 79.33130699088146%
+[TRAIN] Epoch 18, Loss: 0.5189118912517119, Accuracy: 83.09270516717325%
+[TRAIN] VALIDATION: Loss: 0.6541765460852069, Accuracy: 79.33130699088146%
+[TRAIN] Epoch 19, Loss: 0.49989174555500226, Accuracy: 83.24468085106383%
+[TRAIN] VALIDATION: Loss: 0.612410006008612, Accuracy: 79.7872340425532%
+[TRAIN] Epoch 20, Loss: 0.49327374736588775, Accuracy: 83.32066869300913%
+[TRAIN] VALIDATION: Loss: 0.6156568605124407, Accuracy: 79.17933130699087%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL resnet18_frozen
+[TEST] Accuracy: 80.21978021978022%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\resnet18_frozen\epochs_20\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\resnet18_frozen\epochs_20\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\resnet18_frozen\epochs_20\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\resnet18_frozen\epochs_20\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\resnet18_frozen\epochs_20
+[BENCHMARK] MODEL resnet18_frozen ACCURACY 80.21978021978022
+[INFO]: MODEL PARAMETERS OF resnet18_frozen SAVED TO ..\benchmarks\fsi_benchmark\merged_cats\resnet18_frozen\epochs_20\resnet18_frozen [EPOCH=20].pt
+[BENCHMARK] MODEL: resnet18_fine_tuned
+[INFO]: MODEL ARCHITECTURE OF resnet18_fine_tuned SAVED TO ..\benchmarks\fsi_benchmark\merged_cats\resnet18_fine_tuned\resnet18_fine_tuned.json
+[BENCHMARK] EPOCHS RUN: 10
+[TRAIN] TRAINING MODEL resnet18_fine_tuned
+[TRAIN] Epoch 1, Loss: 1.2382546290075889, Accuracy: 60.22036474164134%
+[TRAIN] VALIDATION: Loss: 0.5987236800527138, Accuracy: 82.37082066869301%
+[TRAIN] Epoch 2, Loss: 0.5105616185802819, Accuracy: 84.72644376899696%
+[TRAIN] VALIDATION: Loss: 0.5455899068287441, Accuracy: 82.97872340425532%
+[TRAIN] Epoch 3, Loss: 0.3639152655123215, Accuracy: 89.28571428571429%
+[TRAIN] VALIDATION: Loss: 0.4918142031753679, Accuracy: 83.1306990881459%
+[TRAIN] Epoch 4, Loss: 0.26291390574087126, Accuracy: 92.2872340425532%
+[TRAIN] VALIDATION: Loss: 0.4518065836654246, Accuracy: 84.19452887537994%
+[TRAIN] Epoch 5, Loss: 0.2100094146913308, Accuracy: 93.5790273556231%
+[TRAIN] VALIDATION: Loss: 0.46631302387881063, Accuracy: 83.58662613981762%
+[TRAIN] Epoch 6, Loss: 0.17558893081265017, Accuracy: 95.13677811550151%
+[TRAIN] VALIDATION: Loss: 0.45596560772429123, Accuracy: 84.04255319148936%
+[TRAIN] Epoch 7, Loss: 0.14079903831597881, Accuracy: 96.20060790273556%
+[TRAIN] VALIDATION: Loss: 0.5357798216553082, Accuracy: 81.45896656534954%
+[TRAIN] Epoch 8, Loss: 0.1077008418580319, Accuracy: 97.34042553191489%
+[TRAIN] VALIDATION: Loss: 0.49112995145531047, Accuracy: 83.28267477203647%
+[TRAIN] Epoch 9, Loss: 0.10257126377346305, Accuracy: 97.22644376899696%
+[TRAIN] VALIDATION: Loss: 0.46419009466664046, Accuracy: 84.04255319148936%
+[TRAIN] Epoch 10, Loss: 0.07019523653487666, Accuracy: 98.55623100303951%
+[TRAIN] VALIDATION: Loss: 0.5566759790693011, Accuracy: 82.67477203647417%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL resnet18_fine_tuned
+[TEST] Accuracy: 85.12256973795435%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\resnet18_fine_tuned\epochs_10\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\resnet18_fine_tuned\epochs_10\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\resnet18_fine_tuned\epochs_10\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\resnet18_fine_tuned\epochs_10\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\resnet18_fine_tuned\epochs_10
+[BENCHMARK] MODEL resnet18_fine_tuned ACCURACY 85.12256973795435
+[INFO]: MODEL PARAMETERS OF resnet18_fine_tuned SAVED TO ..\benchmarks\fsi_benchmark\merged_cats\resnet18_fine_tuned\epochs_10\resnet18_fine_tuned [EPOCH=10].pt
+[BENCHMARK] EPOCHS RUN: 20
+[TRAIN] TRAINING MODEL resnet18_fine_tuned
+[TRAIN] Epoch 1, Loss: 1.2215313393294267, Accuracy: 61.01823708206687%
+[TRAIN] VALIDATION: Loss: 0.6007767239964842, Accuracy: 81.45896656534954%
+[TRAIN] Epoch 2, Loss: 0.5084327530897135, Accuracy: 84.34650455927051%
+[TRAIN] VALIDATION: Loss: 0.5031973683363036, Accuracy: 82.82674772036474%
+[TRAIN] Epoch 3, Loss: 0.36114587809177157, Accuracy: 88.25987841945289%
+[TRAIN] VALIDATION: Loss: 0.5134635843042182, Accuracy: 81.45896656534954%
+[TRAIN] Epoch 4, Loss: 0.2627255123074656, Accuracy: 92.51519756838906%
+[TRAIN] VALIDATION: Loss: 0.47108496594211613, Accuracy: 83.1306990881459%
+[TRAIN] Epoch 5, Loss: 0.20831766480008157, Accuracy: 93.88297872340425%
+[TRAIN] VALIDATION: Loss: 0.4721958726010424, Accuracy: 83.89057750759878%
+[TRAIN] Epoch 6, Loss: 0.18099808249067753, Accuracy: 94.87082066869301%
+[TRAIN] VALIDATION: Loss: 0.48985777183868967, Accuracy: 81.7629179331307%
+[TRAIN] Epoch 7, Loss: 0.13139679824146455, Accuracy: 96.23860182370821%
+[TRAIN] VALIDATION: Loss: 0.4590765547607445, Accuracy: 84.04255319148936%
+[TRAIN] Epoch 8, Loss: 0.09138854857998416, Accuracy: 98.06231003039514%
+[TRAIN] VALIDATION: Loss: 0.468678137451682, Accuracy: 82.37082066869301%
+[TRAIN] Epoch 9, Loss: 0.11476122363722432, Accuracy: 96.65653495440729%
+[TRAIN] VALIDATION: Loss: 0.4575129073441572, Accuracy: 84.80243161094225%
+[TRAIN] Epoch 10, Loss: 0.0730608746545293, Accuracy: 98.36626139817629%
+[TRAIN] VALIDATION: Loss: 0.4519258067238295, Accuracy: 85.86626139817629%
+[TRAIN] Epoch 11, Loss: 0.07193397809850409, Accuracy: 98.17629179331307%
+[TRAIN] VALIDATION: Loss: 0.4882950543632623, Accuracy: 83.73860182370821%
+[TRAIN] Epoch 12, Loss: 0.05493456926932813, Accuracy: 98.55623100303951%
+[TRAIN] VALIDATION: Loss: 0.49050934861858564, Accuracy: 82.37082066869301%
+[TRAIN] Epoch 13, Loss: 0.052214729976146776, Accuracy: 98.67021276595744%
+[TRAIN] VALIDATION: Loss: 0.5261901555452666, Accuracy: 83.73860182370821%
+[TRAIN] Epoch 14, Loss: 0.04831275615648658, Accuracy: 99.01215805471125%
+[TRAIN] VALIDATION: Loss: 0.5444514267712741, Accuracy: 81.91489361702128%
+[TRAIN] Epoch 15, Loss: 0.03515786865561929, Accuracy: 99.3161094224924%
+[TRAIN] VALIDATION: Loss: 0.48930796808747173, Accuracy: 84.95440729483283%
+[TRAIN] Epoch 16, Loss: 0.03442151434606332, Accuracy: 99.27811550151975%
+[TRAIN] VALIDATION: Loss: 0.5022311580217356, Accuracy: 83.58662613981762%
+[TRAIN] Epoch 17, Loss: 0.03871782205568621, Accuracy: 99.3161094224924%
+[TRAIN] VALIDATION: Loss: 0.548967054730853, Accuracy: 82.67477203647417%
+[TRAIN] Epoch 18, Loss: 0.027255643436566314, Accuracy: 99.69604863221885%
+[TRAIN] VALIDATION: Loss: 0.5212638475974642, Accuracy: 84.95440729483283%
+[TRAIN] Epoch 19, Loss: 0.024291929092518646, Accuracy: 99.50607902735563%
+[TRAIN] VALIDATION: Loss: 0.5452876627264052, Accuracy: 84.04255319148936%
+[TRAIN] Epoch 20, Loss: 0.021342137018869712, Accuracy: 99.58206686930092%
+[TRAIN] VALIDATION: Loss: 0.5288727609582222, Accuracy: 84.19452887537994%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL resnet18_fine_tuned
+[TEST] Accuracy: 88.84192730346577%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\resnet18_fine_tuned\epochs_20\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\resnet18_fine_tuned\epochs_20\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\resnet18_fine_tuned\epochs_20\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\resnet18_fine_tuned\epochs_20\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\resnet18_fine_tuned\epochs_20
+[BENCHMARK] MODEL resnet18_fine_tuned ACCURACY 88.84192730346577
+[INFO]: MODEL PARAMETERS OF resnet18_fine_tuned SAVED TO ..\benchmarks\fsi_benchmark\merged_cats\resnet18_fine_tuned\epochs_20\resnet18_fine_tuned [EPOCH=20].pt
+[BENCHMARK] CLASSIFICATION: SPECIES
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\train_samples.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\test_samples.png
+[BENCHMARK] MODEL: scratch_conv_maxpool
+[INFO]: MODEL ARCHITECTURE OF scratch_conv_maxpool SAVED TO ..\benchmarks\fsi_benchmark\species\scratch_conv_maxpool\scratch_conv_maxpool.json
+[BENCHMARK] EPOCHS RUN: 10
+[TRAIN] TRAINING MODEL scratch_conv_maxpool
+[TRAIN] Epoch 1, Loss: 0.6477214240509531, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.633168303448221, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 2, Loss: 0.6260873688303906, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6321399574694426, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 3, Loss: 0.6224980937397998, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6146751046180725, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 4, Loss: 0.6138576502385347, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.622687824394392, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 5, Loss: 0.6036579842152803, Accuracy: 68.07065217391305%
+[TRAIN] VALIDATION: Loss: 0.5831762448601101, Accuracy: 69.29347826086956%
+[TRAIN] Epoch 6, Loss: 0.5654337244189304, Accuracy: 70.48233695652173%
+[TRAIN] VALIDATION: Loss: 0.5469757137091263, Accuracy: 71.19565217391305%
+[TRAIN] Epoch 7, Loss: 0.5617719558270081, Accuracy: 71.46739130434783%
+[TRAIN] VALIDATION: Loss: 0.5776201667992965, Accuracy: 71.875%
+[TRAIN] Epoch 8, Loss: 0.524411216378212, Accuracy: 74.62635869565217%
+[TRAIN] VALIDATION: Loss: 0.5030070361883744, Accuracy: 76.08695652173913%
+[TRAIN] Epoch 9, Loss: 0.5243720580702242, Accuracy: 74.08288043478261%
+[TRAIN] VALIDATION: Loss: 0.5050933361053467, Accuracy: 75.81521739130434%
+[TRAIN] Epoch 10, Loss: 0.49758903099142987, Accuracy: 76.32472826086956%
+[TRAIN] VALIDATION: Loss: 0.48681792746419494, Accuracy: 76.90217391304348%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL scratch_conv_maxpool
+[TEST] Accuracy: 78.46824747887707%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_conv_maxpool\epochs_10\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_conv_maxpool\epochs_10\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_conv_maxpool\epochs_10\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_conv_maxpool\epochs_10\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_conv_maxpool\epochs_10
+[BENCHMARK] MODEL scratch_conv_maxpool ACCURACY 78.46824747887707
+[INFO]: MODEL PARAMETERS OF scratch_conv_maxpool SAVED TO ..\benchmarks\fsi_benchmark\species\scratch_conv_maxpool\epochs_10\scratch_conv_maxpool [EPOCH=10].pt
+[BENCHMARK] EPOCHS RUN: 20
+[TRAIN] TRAINING MODEL scratch_conv_maxpool
+[TRAIN] Epoch 1, Loss: 0.6307663865711378, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6246598518413046, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 2, Loss: 0.6144425719976425, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6155492481978043, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 3, Loss: 0.613130303180736, Accuracy: 67.52717391304348%
+[TRAIN] VALIDATION: Loss: 0.6092720057653345, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 4, Loss: 0.593987577635309, Accuracy: 68.27445652173913%
+[TRAIN] VALIDATION: Loss: 0.5864655608716218, Accuracy: 69.70108695652173%
+[TRAIN] Epoch 5, Loss: 0.5902513174907021, Accuracy: 68.13858695652173%
+[TRAIN] VALIDATION: Loss: 0.5953949119733728, Accuracy: 67.79891304347827%
+[TRAIN] Epoch 6, Loss: 0.5798687785863876, Accuracy: 69.22554347826087%
+[TRAIN] VALIDATION: Loss: 0.5773830828459366, Accuracy: 70.78804347826087%
+[TRAIN] Epoch 7, Loss: 0.5487353030754172, Accuracy: 72.92798913043478%
+[TRAIN] VALIDATION: Loss: 0.5563851335774297, Accuracy: 70.1086956521739%
+[TRAIN] Epoch 8, Loss: 0.5211854039326959, Accuracy: 74.83016304347827%
+[TRAIN] VALIDATION: Loss: 0.520394301932791, Accuracy: 76.3586956521739%
+[TRAIN] Epoch 9, Loss: 0.5138609331587086, Accuracy: 74.55842391304348%
+[TRAIN] VALIDATION: Loss: 0.5147804462391398, Accuracy: 75.0%
+[TRAIN] Epoch 10, Loss: 0.509906644406526, Accuracy: 76.08695652173913%
+[TRAIN] VALIDATION: Loss: 0.5369873072790063, Accuracy: 73.3695652173913%
+[TRAIN] Epoch 11, Loss: 0.4652631541957026, Accuracy: 78.0570652173913%
+[TRAIN] VALIDATION: Loss: 0.4932812530061473, Accuracy: 77.03804347826087%
+[TRAIN] Epoch 12, Loss: 0.47883877968010696, Accuracy: 77.20788043478261%
+[TRAIN] VALIDATION: Loss: 0.4989287231279456, Accuracy: 76.22282608695652%
+[TRAIN] Epoch 13, Loss: 0.45759709956853284, Accuracy: 79.27989130434783%
+[TRAIN] VALIDATION: Loss: 0.45733133347138116, Accuracy: 79.07608695652173%
+[TRAIN] Epoch 14, Loss: 0.4372227998531383, Accuracy: 80.02717391304348%
+[TRAIN] VALIDATION: Loss: 0.44651041341864545, Accuracy: 78.94021739130434%
+[TRAIN] Epoch 15, Loss: 0.41126392976097437, Accuracy: 81.48777173913044%
+[TRAIN] VALIDATION: Loss: 0.42790328419726825, Accuracy: 80.70652173913044%
+[TRAIN] Epoch 16, Loss: 0.3987045592587927, Accuracy: 82.33695652173913%
+[TRAIN] VALIDATION: Loss: 0.4046295648035796, Accuracy: 81.79347826086956%
+[TRAIN] Epoch 17, Loss: 0.39865276865337207, Accuracy: 81.69157608695652%
+[TRAIN] VALIDATION: Loss: 0.4531595473704131, Accuracy: 79.8913043478261%
+[TRAIN] Epoch 18, Loss: 0.38665592540865357, Accuracy: 82.67663043478261%
+[TRAIN] VALIDATION: Loss: 0.40852754012398096, Accuracy: 81.92934782608695%
+[TRAIN] Epoch 19, Loss: 0.35371744665114774, Accuracy: 84.61277173913044%
+[TRAIN] VALIDATION: Loss: 0.3727302862250287, Accuracy: 81.92934782608695%
+[TRAIN] Epoch 20, Loss: 0.33265645445688913, Accuracy: 85.59782608695652%
+[TRAIN] VALIDATION: Loss: 0.33513394127721374, Accuracy: 84.23913043478261%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL scratch_conv_maxpool
+[TEST] Accuracy: 84.19187789588443%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_conv_maxpool\epochs_20\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_conv_maxpool\epochs_20\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_conv_maxpool\epochs_20\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_conv_maxpool\epochs_20\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_conv_maxpool\epochs_20
+[BENCHMARK] MODEL scratch_conv_maxpool ACCURACY 84.19187789588443
+[INFO]: MODEL PARAMETERS OF scratch_conv_maxpool SAVED TO ..\benchmarks\fsi_benchmark\species\scratch_conv_maxpool\epochs_20\scratch_conv_maxpool [EPOCH=20].pt
+[BENCHMARK] MODEL: scratch_multi_conv_maxpool
+[INFO]: MODEL ARCHITECTURE OF scratch_multi_conv_maxpool SAVED TO ..\benchmarks\fsi_benchmark\species\scratch_multi_conv_maxpool\scratch_multi_conv_maxpool.json
+[BENCHMARK] EPOCHS RUN: 10
+[TRAIN] TRAINING MODEL scratch_multi_conv_maxpool
+[TRAIN] Epoch 1, Loss: 0.6355175751706829, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6324605915857398, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 2, Loss: 0.6316016199796096, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6324296023534692, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 3, Loss: 0.6360339042933091, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6462325997974562, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 4, Loss: 0.6309029161930084, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6315769838250201, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 5, Loss: 0.6308355512826339, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6314314111419346, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 6, Loss: 0.6296706653159597, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6316356192464414, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 7, Loss: 0.6307393817797952, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6326054516045944, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 8, Loss: 0.6327600893766984, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6344493627548218, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 9, Loss: 0.6308532059192657, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6348957108414691, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 10, Loss: 0.6297395022019096, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6318463864533798, Accuracy: 67.3913043478261%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL scratch_multi_conv_maxpool
+[TEST] Accuracy: 67.75688198419188%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_multi_conv_maxpool\epochs_10\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_multi_conv_maxpool\epochs_10\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_multi_conv_maxpool\epochs_10\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_multi_conv_maxpool\epochs_10\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_multi_conv_maxpool\epochs_10
+[BENCHMARK] MODEL scratch_multi_conv_maxpool ACCURACY 67.75688198419188
+[INFO]: MODEL PARAMETERS OF scratch_multi_conv_maxpool SAVED TO ..\benchmarks\fsi_benchmark\species\scratch_multi_conv_maxpool\epochs_10\scratch_multi_conv_maxpool [EPOCH=10].pt
+[BENCHMARK] EPOCHS RUN: 20
+[TRAIN] TRAINING MODEL scratch_multi_conv_maxpool
+[TRAIN] Epoch 1, Loss: 0.6348632910977239, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6358744268832, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 2, Loss: 0.6314104160536891, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6316029584926107, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 3, Loss: 0.6365164194418036, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.634184630020805, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 4, Loss: 0.6303048107935034, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6314063590505848, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 5, Loss: 0.6302642900010814, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6313738874767137, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 6, Loss: 0.6322866963303607, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6320114990939265, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 7, Loss: 0.6292333447414896, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6332811583643374, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 8, Loss: 0.6296319210011027, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6316612285116444, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 9, Loss: 0.6297881382962932, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6338099578152532, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 10, Loss: 0.6297821260016897, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6314388254414434, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 11, Loss: 0.6297585199708524, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6334328755088474, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 12, Loss: 0.6305016667946525, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6325369891913041, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 13, Loss: 0.6297007604785587, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6317369030869525, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 14, Loss: 0.6297904862009961, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6319933533668518, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 15, Loss: 0.6297614587389905, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6334182697793712, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 16, Loss: 0.6295574955318285, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6320197841395503, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 17, Loss: 0.6303158532018247, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6330143627913102, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 18, Loss: 0.6292998933273813, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6313829007356063, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 19, Loss: 0.6308383008708125, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6314621619556261, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 20, Loss: 0.6350857239702473, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6340549743693807, Accuracy: 67.3913043478261%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL scratch_multi_conv_maxpool
+[TEST] Accuracy: 67.75688198419188%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_multi_conv_maxpool\epochs_20\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_multi_conv_maxpool\epochs_20\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_multi_conv_maxpool\epochs_20\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_multi_conv_maxpool\epochs_20\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_multi_conv_maxpool\epochs_20
+[BENCHMARK] MODEL scratch_multi_conv_maxpool ACCURACY 67.75688198419188
+[INFO]: MODEL PARAMETERS OF scratch_multi_conv_maxpool SAVED TO ..\benchmarks\fsi_benchmark\species\scratch_multi_conv_maxpool\epochs_20\scratch_multi_conv_maxpool [EPOCH=20].pt
+[BENCHMARK] MODEL: scratch_conv_maxpool_dropout
+[INFO]: MODEL ARCHITECTURE OF scratch_conv_maxpool_dropout SAVED TO ..\benchmarks\fsi_benchmark\species\scratch_conv_maxpool_dropout\scratch_conv_maxpool_dropout.json
+[BENCHMARK] EPOCHS RUN: 10
+[TRAIN] TRAINING MODEL scratch_conv_maxpool_dropout
+[TRAIN] Epoch 1, Loss: 0.6562776423018911, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6286854432976764, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 2, Loss: 0.6215290245802506, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6190220091653906, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 3, Loss: 0.6124767071526983, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6133070069810619, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 4, Loss: 0.6111890038718348, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6029638855353646, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 5, Loss: 0.6009086513000986, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.589984188909116, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 6, Loss: 0.5917389723269836, Accuracy: 68.0366847826087%
+[TRAIN] VALIDATION: Loss: 0.5792582942091901, Accuracy: 68.47826086956522%
+[TRAIN] Epoch 7, Loss: 0.5707509465839552, Accuracy: 69.83695652173913%
+[TRAIN] VALIDATION: Loss: 0.5644450213598169, Accuracy: 70.3804347826087%
+[TRAIN] Epoch 8, Loss: 0.5568407462990802, Accuracy: 70.34646739130434%
+[TRAIN] VALIDATION: Loss: 0.562383480693983, Accuracy: 71.33152173913044%
+[TRAIN] Epoch 9, Loss: 0.5397779941558838, Accuracy: 73.02989130434783%
+[TRAIN] VALIDATION: Loss: 0.5443824425987576, Accuracy: 73.09782608695652%
+[TRAIN] Epoch 10, Loss: 0.5202993705220844, Accuracy: 74.04891304347827%
+[TRAIN] VALIDATION: Loss: 0.5177176983460136, Accuracy: 75.67934782608695%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL scratch_conv_maxpool_dropout
+[TEST] Accuracy: 75.9607522485691%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_conv_maxpool_dropout\epochs_10\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_conv_maxpool_dropout\epochs_10\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_conv_maxpool_dropout\epochs_10\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_conv_maxpool_dropout\epochs_10\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_conv_maxpool_dropout\epochs_10
+[BENCHMARK] MODEL scratch_conv_maxpool_dropout ACCURACY 75.9607522485691
+[INFO]: MODEL PARAMETERS OF scratch_conv_maxpool_dropout SAVED TO ..\benchmarks\fsi_benchmark\species\scratch_conv_maxpool_dropout\epochs_10\scratch_conv_maxpool_dropout [EPOCH=10].pt
+[BENCHMARK] EPOCHS RUN: 20
+[TRAIN] TRAINING MODEL scratch_conv_maxpool_dropout
+[TRAIN] Epoch 1, Loss: 0.6473672338154005, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6282855479613595, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 2, Loss: 0.6252218523751134, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6337537117626356, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 3, Loss: 0.6194608211517334, Accuracy: 67.79891304347827%
+[TRAIN] VALIDATION: Loss: 0.6090605129366335, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 4, Loss: 0.6067201248977495, Accuracy: 67.83288043478261%
+[TRAIN] VALIDATION: Loss: 0.6028408822805985, Accuracy: 67.3913043478261%
+[TRAIN] Epoch 5, Loss: 0.5968718088191488, Accuracy: 67.86684782608695%
+[TRAIN] VALIDATION: Loss: 0.599746426810389, Accuracy: 67.52717391304348%
+[TRAIN] Epoch 6, Loss: 0.585628096824107, Accuracy: 68.75%
+[TRAIN] VALIDATION: Loss: 0.5896244049072266, Accuracy: 66.84782608695652%
+[TRAIN] Epoch 7, Loss: 0.5655679650928663, Accuracy: 69.97282608695652%
+[TRAIN] VALIDATION: Loss: 0.5501996537913447, Accuracy: 73.77717391304348%
+[TRAIN] Epoch 8, Loss: 0.5401046561158221, Accuracy: 72.69021739130434%
+[TRAIN] VALIDATION: Loss: 0.5303743481636047, Accuracy: 74.45652173913044%
+[TRAIN] Epoch 9, Loss: 0.5413608317789824, Accuracy: 73.40353260869566%
+[TRAIN] VALIDATION: Loss: 0.5603434935860012, Accuracy: 71.05978260869566%
+[TRAIN] Epoch 10, Loss: 0.5156468217787535, Accuracy: 73.74320652173913%
+[TRAIN] VALIDATION: Loss: 0.5230550247689952, Accuracy: 75.40760869565217%
+[TRAIN] Epoch 11, Loss: 0.5006874780292097, Accuracy: 76.5625%
+[TRAIN] VALIDATION: Loss: 0.5045205121454985, Accuracy: 74.32065217391305%
+[TRAIN] Epoch 12, Loss: 0.4966274461020594, Accuracy: 76.01902173913044%
+[TRAIN] VALIDATION: Loss: 0.4957873328872349, Accuracy: 75.40760869565217%
+[TRAIN] Epoch 13, Loss: 0.4727093596821246, Accuracy: 77.51358695652173%
+[TRAIN] VALIDATION: Loss: 0.4949746468792791, Accuracy: 76.4945652173913%
+[TRAIN] Epoch 14, Loss: 0.46221807987793634, Accuracy: 77.95516304347827%
+[TRAIN] VALIDATION: Loss: 0.4880032098811606, Accuracy: 76.6304347826087%
+[TRAIN] Epoch 15, Loss: 0.44810372914956964, Accuracy: 79.85733695652173%
+[TRAIN] VALIDATION: Loss: 0.48023041694060614, Accuracy: 77.03804347826087%
+[TRAIN] Epoch 16, Loss: 0.42058792580728943, Accuracy: 80.97826086956522%
+[TRAIN] VALIDATION: Loss: 0.4815490790035414, Accuracy: 78.125%
+[TRAIN] Epoch 17, Loss: 0.40923858336780383, Accuracy: 81.92934782608695%
+[TRAIN] VALIDATION: Loss: 0.42969327387602435, Accuracy: 80.29891304347827%
+[TRAIN] Epoch 18, Loss: 0.4091979388309562, Accuracy: 82.0991847826087%
+[TRAIN] VALIDATION: Loss: 0.4436928344809491, Accuracy: 80.70652173913044%
+[TRAIN] Epoch 19, Loss: 0.3785589466924253, Accuracy: 83.05027173913044%
+[TRAIN] VALIDATION: Loss: 0.4165212667506674, Accuracy: 81.65760869565217%
+[TRAIN] Epoch 20, Loss: 0.37354516043611197, Accuracy: 83.25407608695652%
+[TRAIN] VALIDATION: Loss: 0.37992188464040344, Accuracy: 82.7445652173913%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL scratch_conv_maxpool_dropout
+[TEST] Accuracy: 84.38266557645134%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_conv_maxpool_dropout\epochs_20\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_conv_maxpool_dropout\epochs_20\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_conv_maxpool_dropout\epochs_20\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_conv_maxpool_dropout\epochs_20\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\scratch_conv_maxpool_dropout\epochs_20
+[BENCHMARK] MODEL scratch_conv_maxpool_dropout ACCURACY 84.38266557645134
+[INFO]: MODEL PARAMETERS OF scratch_conv_maxpool_dropout SAVED TO ..\benchmarks\fsi_benchmark\species\scratch_conv_maxpool_dropout\epochs_20\scratch_conv_maxpool_dropout [EPOCH=20].pt
+[BENCHMARK] MODEL: resnet18_frozen
+[INFO]: MODEL ARCHITECTURE OF resnet18_frozen SAVED TO ..\benchmarks\fsi_benchmark\species\resnet18_frozen\resnet18_frozen.json
+[BENCHMARK] EPOCHS RUN: 10
+[TRAIN] TRAINING MODEL resnet18_frozen
+[TRAIN] Epoch 1, Loss: 0.264414782271437, Accuracy: 91.06657608695652%
+[TRAIN] VALIDATION: Loss: 0.14779032702031342, Accuracy: 94.15760869565217%
+[TRAIN] Epoch 2, Loss: 0.12428740233830783, Accuracy: 95.99184782608695%
+[TRAIN] VALIDATION: Loss: 0.1081981103381385, Accuracy: 96.73913043478261%
+[TRAIN] Epoch 3, Loss: 0.10087302796866583, Accuracy: 96.97690217391305%
+[TRAIN] VALIDATION: Loss: 0.08658513523962187, Accuracy: 97.14673913043478%
+[TRAIN] Epoch 4, Loss: 0.0870714117165493, Accuracy: 97.01086956521739%
+[TRAIN] VALIDATION: Loss: 0.08150721041728622, Accuracy: 97.14673913043478%
+[TRAIN] Epoch 5, Loss: 0.07783586588566718, Accuracy: 97.48641304347827%
+[TRAIN] VALIDATION: Loss: 0.0665479525923729, Accuracy: 97.82608695652173%
+[TRAIN] Epoch 6, Loss: 0.06003036483636369, Accuracy: 98.30163043478261%
+[TRAIN] VALIDATION: Loss: 0.07752478539781726, Accuracy: 97.28260869565217%
+[TRAIN] Epoch 7, Loss: 0.06352819668372041, Accuracy: 97.62228260869566%
+[TRAIN] VALIDATION: Loss: 0.06845414792389973, Accuracy: 97.14673913043478%
+[TRAIN] Epoch 8, Loss: 0.060968186321627836, Accuracy: 97.69021739130434%
+[TRAIN] VALIDATION: Loss: 0.07036110305267831, Accuracy: 97.28260869565217%
+[TRAIN] Epoch 9, Loss: 0.06665949701615002, Accuracy: 97.4524456521739%
+[TRAIN] VALIDATION: Loss: 0.06408911720728097, Accuracy: 97.55434782608695%
+[TRAIN] Epoch 10, Loss: 0.05670774466884525, Accuracy: 97.92798913043478%
+[TRAIN] VALIDATION: Loss: 0.05519807326566914, Accuracy: 97.28260869565217%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL resnet18_frozen
+[TEST] Accuracy: 98.09212319433088%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\resnet18_frozen\epochs_10\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\resnet18_frozen\epochs_10\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\resnet18_frozen\epochs_10\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\resnet18_frozen\epochs_10\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\resnet18_frozen\epochs_10
+[BENCHMARK] MODEL resnet18_frozen ACCURACY 98.09212319433088
+[INFO]: MODEL PARAMETERS OF resnet18_frozen SAVED TO ..\benchmarks\fsi_benchmark\species\resnet18_frozen\epochs_10\resnet18_frozen [EPOCH=10].pt
+[BENCHMARK] EPOCHS RUN: 20
+[TRAIN] TRAINING MODEL resnet18_frozen
+[TRAIN] Epoch 1, Loss: 0.2973933802998584, Accuracy: 88.96059782608695%
+[TRAIN] VALIDATION: Loss: 0.1611973857102187, Accuracy: 94.29347826086956%
+[TRAIN] Epoch 2, Loss: 0.14160841330885887, Accuracy: 95.72010869565217%
+[TRAIN] VALIDATION: Loss: 0.11309273184641548, Accuracy: 96.73913043478261%
+[TRAIN] Epoch 3, Loss: 0.10814066960111908, Accuracy: 96.84103260869566%
+[TRAIN] VALIDATION: Loss: 0.09586433985311052, Accuracy: 97.41847826086956%
+[TRAIN] Epoch 4, Loss: 0.09072917845586072, Accuracy: 96.875%
+[TRAIN] VALIDATION: Loss: 0.08510084369260332, Accuracy: 97.14673913043478%
+[TRAIN] Epoch 5, Loss: 0.07808038487058619, Accuracy: 97.5883152173913%
+[TRAIN] VALIDATION: Loss: 0.08484916518563809, Accuracy: 97.28260869565217%
+[TRAIN] Epoch 6, Loss: 0.07231935380917529, Accuracy: 97.48641304347827%
+[TRAIN] VALIDATION: Loss: 0.07122239567663359, Accuracy: 97.69021739130434%
+[TRAIN] Epoch 7, Loss: 0.06879709786533014, Accuracy: 97.5883152173913%
+[TRAIN] VALIDATION: Loss: 0.07253630086779594, Accuracy: 97.28260869565217%
+[TRAIN] Epoch 8, Loss: 0.0625530501584644, Accuracy: 97.79211956521739%
+[TRAIN] VALIDATION: Loss: 0.0677009375522966, Accuracy: 97.96195652173913%
+[TRAIN] Epoch 9, Loss: 0.06540645152816306, Accuracy: 97.89402173913044%
+[TRAIN] VALIDATION: Loss: 0.06590082868933678, Accuracy: 97.69021739130434%
+[TRAIN] Epoch 10, Loss: 0.05984859184726425, Accuracy: 97.99592391304348%
+[TRAIN] VALIDATION: Loss: 0.07723103299655992, Accuracy: 97.41847826086956%
+[TRAIN] Epoch 11, Loss: 0.06036836615480159, Accuracy: 98.06385869565217%
+[TRAIN] VALIDATION: Loss: 0.0627698127342307, Accuracy: 97.01086956521739%
+[TRAIN] Epoch 12, Loss: 0.05160923300149, Accuracy: 98.47146739130434%
+[TRAIN] VALIDATION: Loss: 0.07070468706281288, Accuracy: 97.41847826086956%
+[TRAIN] Epoch 13, Loss: 0.0502453684280424, Accuracy: 98.33559782608695%
+[TRAIN] VALIDATION: Loss: 0.05551387248155863, Accuracy: 97.69021739130434%
+[TRAIN] Epoch 14, Loss: 0.04714182689381034, Accuracy: 98.40353260869566%
+[TRAIN] VALIDATION: Loss: 0.06979876780963462, Accuracy: 97.28260869565217%
+[TRAIN] Epoch 15, Loss: 0.05124534055104722, Accuracy: 97.8600543478261%
+[TRAIN] VALIDATION: Loss: 0.055047247072924736, Accuracy: 98.09782608695652%
+[TRAIN] Epoch 16, Loss: 0.05561177677515408, Accuracy: 97.8600543478261%
+[TRAIN] VALIDATION: Loss: 0.05516235421047262, Accuracy: 97.69021739130434%
+[TRAIN] Epoch 17, Loss: 0.05249178751736232, Accuracy: 98.2336956521739%
+[TRAIN] VALIDATION: Loss: 0.06466571035106546, Accuracy: 97.41847826086956%
+[TRAIN] Epoch 18, Loss: 0.04956901175698832, Accuracy: 97.96195652173913%
+[TRAIN] VALIDATION: Loss: 0.05209119786994289, Accuracy: 97.96195652173913%
+[TRAIN] Epoch 19, Loss: 0.04772394578701452, Accuracy: 98.26766304347827%
+[TRAIN] VALIDATION: Loss: 0.05061691432543423, Accuracy: 98.6413043478261%
+[TRAIN] Epoch 20, Loss: 0.04881962432283098, Accuracy: 98.6413043478261%
+[TRAIN] VALIDATION: Loss: 0.04452646693781666, Accuracy: 98.3695652173913%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL resnet18_frozen
+[TEST] Accuracy: 98.14663396020714%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\resnet18_frozen\epochs_20\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\resnet18_frozen\epochs_20\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\resnet18_frozen\epochs_20\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\resnet18_frozen\epochs_20\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\resnet18_frozen\epochs_20
+[BENCHMARK] MODEL resnet18_frozen ACCURACY 98.14663396020714
+[INFO]: MODEL PARAMETERS OF resnet18_frozen SAVED TO ..\benchmarks\fsi_benchmark\species\resnet18_frozen\epochs_20\resnet18_frozen [EPOCH=20].pt
+[BENCHMARK] MODEL: resnet18_fine_tuned
+[INFO]: MODEL ARCHITECTURE OF resnet18_fine_tuned SAVED TO ..\benchmarks\fsi_benchmark\species\resnet18_fine_tuned\resnet18_fine_tuned.json
+[BENCHMARK] EPOCHS RUN: 10
+[TRAIN] TRAINING MODEL resnet18_fine_tuned
+[TRAIN] Epoch 1, Loss: 0.11141552321572343, Accuracy: 95.55027173913044%
+[TRAIN] VALIDATION: Loss: 0.03636648898701305, Accuracy: 98.91304347826087%
+[TRAIN] Epoch 2, Loss: 0.02397282103724454, Accuracy: 99.18478260869566%
+[TRAIN] VALIDATION: Loss: 0.07221995798223045, Accuracy: 97.41847826086956%
+[TRAIN] Epoch 3, Loss: 0.022335987603899255, Accuracy: 99.32065217391305%
+[TRAIN] VALIDATION: Loss: 0.015903412364423275, Accuracy: 99.18478260869566%
+[TRAIN] Epoch 4, Loss: 0.010334910918533316, Accuracy: 99.66032608695652%
+[TRAIN] VALIDATION: Loss: 0.023851076657276437, Accuracy: 99.32065217391305%
+[TRAIN] Epoch 5, Loss: 0.005906772317045935, Accuracy: 99.7961956521739%
+[TRAIN] VALIDATION: Loss: 0.02910287579541783, Accuracy: 99.18478260869566%
+[TRAIN] Epoch 6, Loss: 0.007182700768285228, Accuracy: 99.7961956521739%
+[TRAIN] VALIDATION: Loss: 0.012632842347754733, Accuracy: 99.59239130434783%
+[TRAIN] Epoch 7, Loss: 0.006207632429837046, Accuracy: 99.76222826086956%
+[TRAIN] VALIDATION: Loss: 0.030513474373551813, Accuracy: 99.04891304347827%
+[TRAIN] Epoch 8, Loss: 0.011791818465217542, Accuracy: 99.59239130434783%
+[TRAIN] VALIDATION: Loss: 0.05488875026450209, Accuracy: 98.09782608695652%
+[TRAIN] Epoch 9, Loss: 0.009343889965194925, Accuracy: 99.69429347826087%
+[TRAIN] VALIDATION: Loss: 0.0352170797287608, Accuracy: 98.77717391304348%
+[TRAIN] Epoch 10, Loss: 0.008298045932821444, Accuracy: 99.76222826086956%
+[TRAIN] VALIDATION: Loss: 0.02194128210818314, Accuracy: 99.32065217391305%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL resnet18_fine_tuned
+[TEST] Accuracy: 98.50095393840283%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\resnet18_fine_tuned\epochs_10\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\resnet18_fine_tuned\epochs_10\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\resnet18_fine_tuned\epochs_10\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\resnet18_fine_tuned\epochs_10\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\resnet18_fine_tuned\epochs_10
+[BENCHMARK] MODEL resnet18_fine_tuned ACCURACY 98.50095393840283
+[INFO]: MODEL PARAMETERS OF resnet18_fine_tuned SAVED TO ..\benchmarks\fsi_benchmark\species\resnet18_fine_tuned\epochs_10\resnet18_fine_tuned [EPOCH=10].pt
+[BENCHMARK] EPOCHS RUN: 20
+[TRAIN] TRAINING MODEL resnet18_fine_tuned
+[TRAIN] Epoch 1, Loss: 0.10287161926617441, Accuracy: 96.22961956521739%
+[TRAIN] VALIDATION: Loss: 0.03121222729754189, Accuracy: 98.3695652173913%
+[TRAIN] Epoch 2, Loss: 0.02778575439815936, Accuracy: 98.94701086956522%
+[TRAIN] VALIDATION: Loss: 0.02915934465177681, Accuracy: 99.04891304347827%
+[TRAIN] Epoch 3, Loss: 0.012746235748003844, Accuracy: 99.62635869565217%
+[TRAIN] VALIDATION: Loss: 0.032437749611942665, Accuracy: 99.04891304347827%
+[TRAIN] Epoch 4, Loss: 0.01850435501166984, Accuracy: 99.35461956521739%
+[TRAIN] VALIDATION: Loss: 0.025395452945857593, Accuracy: 99.04891304347827%
+[TRAIN] Epoch 5, Loss: 0.01511336475959979, Accuracy: 99.35461956521739%
+[TRAIN] VALIDATION: Loss: 0.035513904036792075, Accuracy: 98.5054347826087%
+[TRAIN] Epoch 6, Loss: 0.014647578947124597, Accuracy: 99.59239130434783%
+[TRAIN] VALIDATION: Loss: 0.02619827676402486, Accuracy: 99.18478260869566%
+[TRAIN] Epoch 7, Loss: 0.007182921637887257, Accuracy: 99.72826086956522%
+[TRAIN] VALIDATION: Loss: 0.03061957017559072, Accuracy: 98.91304347826087%
+[TRAIN] Epoch 8, Loss: 0.007629394213638633, Accuracy: 99.7961956521739%
+[TRAIN] VALIDATION: Loss: 0.012445092110125266, Accuracy: 99.45652173913044%
+[TRAIN] Epoch 9, Loss: 0.008295345211872305, Accuracy: 99.69429347826087%
+[TRAIN] VALIDATION: Loss: 0.021151623719007424, Accuracy: 99.45652173913044%
+[TRAIN] Epoch 10, Loss: 0.007759975025850429, Accuracy: 99.76222826086956%
+[TRAIN] VALIDATION: Loss: 0.023740503977498283, Accuracy: 99.04891304347827%
+[TRAIN] Epoch 11, Loss: 0.004303260814239089, Accuracy: 99.86413043478261%
+[TRAIN] VALIDATION: Loss: 0.014502841773640324, Accuracy: 99.32065217391305%
+[TRAIN] Epoch 12, Loss: 0.008921792374799817, Accuracy: 99.66032608695652%
+[TRAIN] VALIDATION: Loss: 0.06164995955465281, Accuracy: 97.41847826086956%
+[TRAIN] Epoch 13, Loss: 0.008378323836950585, Accuracy: 99.72826086956522%
+[TRAIN] VALIDATION: Loss: 0.06406893662136534, Accuracy: 97.82608695652173%
+[TRAIN] Epoch 14, Loss: 0.010827268878726856, Accuracy: 99.55842391304348%
+[TRAIN] VALIDATION: Loss: 0.02640789787730445, Accuracy: 99.04891304347827%
+[TRAIN] Epoch 15, Loss: 0.011549096104990103, Accuracy: 99.69429347826087%
+[TRAIN] VALIDATION: Loss: 0.010577392136759085, Accuracy: 99.45652173913044%
+[TRAIN] Epoch 16, Loss: 0.006087797304169963, Accuracy: 99.86413043478261%
+[TRAIN] VALIDATION: Loss: 0.0442969084251672, Accuracy: 98.6413043478261%
+[TRAIN] Epoch 17, Loss: 0.006333487269369905, Accuracy: 99.83016304347827%
+[TRAIN] VALIDATION: Loss: 0.03356811028915336, Accuracy: 98.6413043478261%
+[TRAIN] Epoch 18, Loss: 0.005794641203069857, Accuracy: 99.69429347826087%
+[TRAIN] VALIDATION: Loss: 0.017454719555604715, Accuracy: 99.45652173913044%
+[TRAIN] Epoch 19, Loss: 0.008124051277421962, Accuracy: 99.66032608695652%
+[TRAIN] VALIDATION: Loss: 0.035129420327670545, Accuracy: 98.91304347826087%
+[TRAIN] Epoch 20, Loss: 0.00353470671752407, Accuracy: 99.89809782608695%
+[TRAIN] VALIDATION: Loss: 0.02119588359947438, Accuracy: 99.32065217391305%
+[TRAIN] FINISHED
+[TEST] TESTING MODEL resnet18_fine_tuned
+[TEST] Accuracy: 98.60997547015536%
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\resnet18_fine_tuned\epochs_20\loss_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\resnet18_fine_tuned\epochs_20\accuracy_curves.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\resnet18_fine_tuned\epochs_20\confusion_matrix.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\resnet18_fine_tuned\epochs_20\test_mistakes.png
+[PLOT]: Saved curves, confusion matrix, mistakes and metrics to C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\resnet18_fine_tuned\epochs_20
+[BENCHMARK] MODEL resnet18_fine_tuned ACCURACY 98.60997547015536
+[INFO]: MODEL PARAMETERS OF resnet18_fine_tuned SAVED TO ..\benchmarks\fsi_benchmark\species\resnet18_fine_tuned\epochs_20\resnet18_fine_tuned [EPOCH=20].pt
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\benchmark.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\cats\cats_benchmark.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\merged_cats\merged_cats_benchmark.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\species\species_benchmark.png
+[PLOT]: Saved C:\Users\ReivajH06\Desktop\dev\Python\catssifier\benchmarks\fsi_benchmark\benchmark_winners.png
+[BENCHMARK] FINISHED BENCHMARK OF CLASSIFICATIONS ['cats', 'merged_cats', 'species'] OF EPOCHS RUNS [10, 20]
+[BENCHMARK] BEST cat MODEL IS resnet18_fine_tuned OF ACCURACY 88.84192730346577
+[BENCHMARK] BEST species MODEL IS resnet18_fine_tuned OF ACCURACY 98.60997547015536

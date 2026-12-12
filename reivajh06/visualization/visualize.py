@@ -737,6 +737,46 @@ def plot_benchmark(results, output_dir=DEFAULT_REPORT_DIR, filename="benchmark.p
     return combined_path
 
 
+def plot_benchmark_winners(best_models, output_dir=DEFAULT_REPORT_DIR, filename="benchmark_winners.png"):
+    """Save one card per category from benchmark()'s {category: (model, accuracy)} dict; empty slots are skipped."""
+    winners = [(category, model, accuracy) for category, (model, accuracy) in best_models.items() if model is not None]
+    if not winners:
+        raise ValueError("No benchmark winners to plot")
+
+    card_w, card_h, gap = 3.4, 2.3, 0.35
+    total_w = len(winners) * card_w + (len(winners) - 1) * gap
+    fig, ax = plt.subplots(figsize=(max(4.5, total_w * 0.95 + 0.6), card_h * 0.95 + 1.0),
+                           facecolor=BENCHMARK_BACKGROUND, layout="constrained")
+    ax.set_xlim(0, total_w)
+    ax.set_ylim(0, card_h)
+    ax.set_aspect("equal")
+    ax.axis("off")
+
+    for index, (category, model, accuracy) in enumerate(winners):
+        accent = BENCHMARK_ACCENTS[index % len(BENCHMARK_ACCENTS)]
+        x = index * (card_w + gap)
+        ax.add_patch(matplotlib.patches.FancyBboxPatch(
+            (x, 0), card_w, card_h, boxstyle="round,pad=0,rounding_size=0.12",
+            facecolor=_mix(accent, BENCHMARK_SURFACE, 0.10), edgecolor=accent, linewidth=1.4,
+        ))
+        ax.add_patch(matplotlib.patches.Rectangle((x + 0.25, card_h - 0.30), 0.55, 0.06, facecolor=accent))
+        ax.text(x + 0.25, card_h - 0.55, _format_classification_title(category),
+                ha="left", va="center", fontsize=9, weight="bold", color=accent)
+        ax.text(x + 0.25, card_h - 0.95, model.get_name(),
+                ha="left", va="center", fontsize=10.5, weight="bold", color=BENCHMARK_TEXT)
+        ax.text(x + 0.25, 0.85, f"{accuracy:.2f}%",
+                ha="left", va="center", fontsize=24, weight="bold", color="white")
+
+        classes = model.get_classes()
+        if classes:
+            # chance level makes accuracies comparable across tasks with different class counts
+            ax.text(x + 0.25, 0.30, f"{len(classes)} classes · chance {100 / len(classes):.1f}%",
+                    ha="left", va="center", fontsize=8.5, color=BENCHMARK_MUTED)
+
+    fig.suptitle("Benchmark Winners", weight="bold", fontsize=15, color=BENCHMARK_TEXT)
+    return _save(fig, output_dir, filename)
+
+
 class RunVisualizer:
     """Collects metrics from train/test hooks and saves all plots for a model run.
 

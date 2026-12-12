@@ -1,0 +1,120 @@
+{
+  "name": "scratch_conv_maxpool",
+  "layers": [
+    {
+      "type": "Conv_d2",
+      "in_channels": 3,
+      "out_channels": 32,
+      "kernel_size": 3,
+      "stride": 1,
+      "padding": 1
+    },
+    {
+      "type": "ReLU"
+    },
+    {
+      "type": "Pool_d2",
+      "kernel_size": 2,
+      "stride": 2,
+      "padding": 0
+    },
+    {
+      "type": "Conv_d2",
+      "in_channels": 32,
+      "out_channels": 64,
+      "kernel_size": 3,
+      "stride": 1,
+      "padding": 1
+    },
+    {
+      "type": "ReLU"
+    },
+    {
+      "type": "Pool_d2",
+      "kernel_size": 2,
+      "stride": 2,
+      "padding": 0
+    },
+    {
+      "type": "Conv_d2",
+      "in_channels": 64,
+      "out_channels": 128,
+      "kernel_size": 3,
+      "stride": 1,
+      "padding": 1
+    },
+    {
+      "type": "ReLU"
+    },
+    {
+      "type": "Pool_d2",
+      "kernel_size": 2,
+      "stride": 2,
+      "padding": 0
+    },
+    {
+      "type": "Conv_d2",
+      "in_channels": 128,
+      "out_channels": 256,
+      "kernel_size": 3,
+      "stride": 1,
+      "padding": 1
+    },
+    {
+      "type": "ReLU"
+    },
+    {
+      "type": "Pool_d2",
+      "kernel_size": 2,
+      "stride": 2,
+      "padding": 0
+    },
+    {
+      "type": "Conv_d2",
+      "in_channels": 256,
+      "out_channels": 512,
+      "kernel_size": 3,
+      "stride": 1,
+      "padding": 1
+    },
+    {
+      "type": "ReLU"
+    },
+    {
+      "type": "Pool_d2",
+      "kernel_size": 2,
+      "stride": 2,
+      "padding": 0
+    },
+    {
+      "type": "flatten"
+    },
+    {
+      "type": "linear",
+      "in_features": 25088,
+      "out_features": 256
+    },
+    {
+      "type": "ReLU"
+    },
+    {
+      "type": "linear",
+      "in_features": 256,
+      "out_features": 12
+    }
+  ],
+  "classes": [
+    "Abyssinian",
+    "Bengal",
+    "Birman",
+    "Bombay",
+    "British Shorthair",
+    "Egyptian Mau",
+    "Maine Coon",
+    "Persian",
+    "Ragdoll",
+    "Russian Blue",
+    "Siamese",
+    "Sphynx"
+  ]
+}

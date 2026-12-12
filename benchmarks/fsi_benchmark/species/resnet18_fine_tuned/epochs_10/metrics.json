@@ -1,0 +1,100 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.11141552321572343,
+      "train_accuracy": 95.55027173913044,
+      "val_loss": 0.03636648898701305,
+      "val_accuracy": 98.91304347826087
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.02397282103724454,
+      "train_accuracy": 99.18478260869566,
+      "val_loss": 0.07221995798223045,
+      "val_accuracy": 97.41847826086956
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.022335987603899255,
+      "train_accuracy": 99.32065217391305,
+      "val_loss": 0.015903412364423275,
+      "val_accuracy": 99.18478260869566
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.010334910918533316,
+      "train_accuracy": 99.66032608695652,
+      "val_loss": 0.023851076657276437,
+      "val_accuracy": 99.32065217391305
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.005906772317045935,
+      "train_accuracy": 99.7961956521739,
+      "val_loss": 0.02910287579541783,
+      "val_accuracy": 99.18478260869566
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.007182700768285228,
+      "train_accuracy": 99.7961956521739,
+      "val_loss": 0.012632842347754733,
+      "val_accuracy": 99.59239130434783
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.006207632429837046,
+      "train_accuracy": 99.76222826086956,
+      "val_loss": 0.030513474373551813,
+      "val_accuracy": 99.04891304347827
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.011791818465217542,
+      "train_accuracy": 99.59239130434783,
+      "val_loss": 0.05488875026450209,
+      "val_accuracy": 98.09782608695652
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.009343889965194925,
+      "train_accuracy": 99.69429347826087,
+      "val_loss": 0.0352170797287608,
+      "val_accuracy": 98.77717391304348
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.008298045932821444,
+      "train_accuracy": 99.76222826086956,
+      "val_loss": 0.02194128210818314,
+      "val_accuracy": 99.32065217391305
+    }
+  ],
+  "test": {
+    "loss": 0.045850736258105235,
+    "accuracy": 98.50095393840283,
+    "sample_count": 3669,
+    "mistakes_count": 55,
+    "confusion_matrix": {
+      "class_ids": [
+        0,
+        1
+      ],
+      "class_names": [
+        "cat",
+        "dog"
+      ],
+      "counts": [
+        [
+          1131,
+          52
+        ],
+        [
+          3,
+          2483
+        ]
+      ]
+    }
+  }
+}

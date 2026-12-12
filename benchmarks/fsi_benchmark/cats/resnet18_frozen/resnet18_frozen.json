@@ -1,0 +1,31 @@
+{
+  "name": "resnet18_frozen",
+  "layers": [
+    {
+      "type": "flatten"
+    },
+    {
+      "type": "linear",
+      "in_features": 512,
+      "out_features": 12
+    }
+  ],
+  "classes": [
+    "Abyssinian",
+    "Bengal",
+    "Birman",
+    "Bombay",
+    "British Shorthair",
+    "Egyptian Mau",
+    "Maine Coon",
+    "Persian",
+    "Ragdoll",
+    "Russian Blue",
+    "Siamese",
+    "Sphynx"
+  ],
+  "base": "resnet18",
+  "freeze": true,
+  "device": "cuda",
+  "out_labels": 12
+}
