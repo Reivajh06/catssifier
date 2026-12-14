@@ -1,0 +1,49 @@
+Initially, this project was about making a classifier for cat breeds using OxfordIIIPet. However, throughout development ive noticed
+that scratch models hit low accuracies for any architecture which was worrying. My initial thought was that the models were badly built
+as the architecture used simple convolutional blocks with maxpooling.
+
+Nevertheless, this dataset also contains dog breeds and species labels so i tested those two domains and compared them with the results of the
+cat breeds. The results (basically training those models but with those dog and species labels) shown an interesting yet expected outcome:
+classifying between breeds of the same species is far more difficult to achieve than species. Another factor that greatly supports this is the amount
+of labels for those breeds, cats have 12 labels while dogs have 25 labels which are a lot of labels to distinguish from.
+
+Another determining factor is the dataset size. The dataset contains approximately 100 images per cat breed, so around 1200 images for cats,
+while dogs have almost 2500 images, which is a quite low amount of images for classifying breeds. The problem with classifying breed-based is that
+some features (a lot of them im afraid) are almost identical or very similar between breeds, which will be cumbersome to differentiate for simple models with
+this low amount of images.
+
+All of this is supported by this exact benchmark, as we can see that the scratch model "scratch_conv_maxpool" reached as its maximum accuracy peak
+84.19% on species classification and on cats dataset from OxfordIIIPet only 28.57% at its peak.
+
+An option to improve these scratch models accuracies was this: inject the dataset with more images
+to augment the amount of data to train with. Problem relied on the fact that i simply cant inject
+hundreds of images as that would augment the size of the project too which would have been cumbersome to work with.
+There was another option though, using transfer learning with resnet models with pretrained weights.
+
+As we can see on the benchmark, the models used are 3 scratch models and 2 resnet transfer learned.
+Note that resnet34 is also supported on the project, but due to the heavy amount of time used for this benchmark, and for the scope
+of this assignment, i just used resnet18 as it already shows great improvement over the scratch models.
+
+The merged cats run defines that dataset augmentation a little bit more images to the dataset, and it demonstrated that augmenting
+the dataset, if at least a little, has improved general models accuracy.
+
+However, we can appreciate that "scratch_multi_conv_maxpool" has extreme low accuracy. This is probably due to the low amount of epochs
+per run (i only use 10 and 20 epochs run to avoid great times running the benchmark) so the model cannot have time to properly start adjusting its weights
+and learn features (if we analyzed species run, we could say that this model has acceptable accuracy but that is a trap, dogs images are about 67% of the dataset images, which demonstrates
+that the model just predicts dog images, quite probably by randomly classifying them)
+
+Another interesting feature was the dropout layer: this layer, although not taught in class has improved significantly the accuracy of the scratch model
+"scratch_conv_maxpool_dropout" as it randomly deactivates some sections of the model to specifically trained the active ones, which may have avoided model memorization of the dataset.
+
+I say "may" because we cant know for sure if that has happened. During experiments on this project, i noticed that
+models tend to hit very high accuracies on training, whilst validation and test had significant differences. That was because models started
+memorizing training images, probably because the small size of the dataset contributed to that memorization. Dropout avoids that by deactivating some model sections and
+forcing actual learning feature process. The problem with dropout is that it RANDOMLY deactivates them, so it may deactivate good sections to adjust weights that may contribute a
+reduction of the model's accuracy.
+
+In conclusion, breed based classification has great challenges to overcome for simple scratch models, specially if defined using
+more than 5 classes and with only 100 images per breed. Species classification is less challenging as the differences between species are more clear, but it
+still fails when presented with low training data. However, using transfer learning we can overcome these challenges fairly easily, as resnet models have been trained
+with thousands of images, so the models start with a good base for training. Freezing resnet 18 let us maintain those adjusted weights in place and specialize the model into classifying
+the images on our domain (only the last linear layer is trained), whilst resnet fine tuned allows for little adjustments of those weights to specialize the model in general for our domain (
+for this to not worsen the model, i used a learning rate of 0.0001, while the rest of the models used 0.001)
